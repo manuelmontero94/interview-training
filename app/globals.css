@@ -43,10 +43,12 @@ body {
 }
 
 /* Keyboard focus is always visible; dark surfaces switch the ring to marker yellow. */
-:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
-  border-radius: 0.25rem;
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
 }
 
 .on-ink {
