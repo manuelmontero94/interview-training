@@ -29,3 +29,7 @@ Project skills in `.claude/skills/` (mirrored in `.agents/skills/`, locked in `s
 - `/spec <description>`: asks clarifying questions, then writes `specs/NN-slug.md` in `Draft` state from `.claude/skills/spec/template.md`. It writes no code.
 - `/spec-impl NN-slug`: runs only when the spec's state means "Approved". It creates branch `spec-NN-slug` and implements the plan one step at a time, pausing for review after each step. `specs/.spec-config.yml` controls `AutoCreateBranch` (default true) and `AutoCommitSteps` (default false).
 - Only the human moves a spec to Approved. `/spec-impl` needs a git repo, and this directory isn't one yet (`git init` first).
+
+## Skills
+
+Usa siempre /frontend-design para diseñar cualquier cambio de UI.
