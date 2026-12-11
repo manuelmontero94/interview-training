@@ -1,6 +1,6 @@
 # SPEC 01 — MVP: quiz de práctica para entrevistas a partir de una oferta laboral
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** —
 > **Fecha:** 2026-12-11
 > **Objetivo:** Una app web donde el usuario elige una oferta laboral, configura una sesión y responde preguntas de 4 opciones que, al contestar, muestran si acertó y una explicación para aprender.
@@ -129,24 +129,24 @@ Toda la UI se diseña con `/frontend-design`.
 
 ## Criterios de aceptación
 
-- [ ] `npm run build`, `npm run lint` y `npx tsc --noEmit` pasan sin errores.
-- [ ] `/` lista la oferta "Frontend Software Engineer II — Sumo Logic" con 45 preguntas.
-- [ ] `/practice/no-existe` devuelve 404.
-- [ ] El banco tiene exactamente 15 preguntas por dificultad, cada una con 4 opciones, un `correct` válido, `why` en cada opción y `explanation`.
-- [ ] Cada uno de los 8 temas tiene al menos 3 preguntas.
-- [ ] Hay preguntas de los 4 tipos (`concept`, `code`, `scenario`, `behavioral`).
-- [ ] Romper el banco a propósito (p. ej. `correct: 5`) hace fallar `npm run build`.
-- [ ] La configuración permite elegir temas, cantidad (5–30) y dificultad, y la sesión solo contiene preguntas que cumplen los filtros.
-- [ ] Con filtros sin preguntas, "Start" está deshabilitado y se muestra un mensaje.
-- [ ] Dos sesiones con la misma config muestran las preguntas y opciones en distinto orden (con alta probabilidad).
-- [ ] Al elegir una opción: no se puede cambiar la respuesta, la correcta se ve en verde, la elegida incorrecta en rojo y la explicación aparece sin pulsar nada más.
-- [ ] Las teclas `1`–`4` y `A`–`D` responden; `Enter` avanza tras responder.
-- [ ] El resumen muestra aciertos totales, aciertos por tema y las preguntas falladas con su explicación.
-- [ ] "Practice again" inicia una sesión nueva con la misma config; "Change settings" vuelve a la configuración.
-- [ ] Recargar la página durante una sesión vuelve a la pantalla de configuración (no hay persistencia).
-- [ ] La UI es usable a 375 px de ancho sin scroll horizontal.
-- [ ] Toda la UI y el contenido están en inglés.
-- [ ] No hay errores en la consola del navegador durante una sesión completa.
+- [x] `npm run build`, `npm run lint` y `npx tsc --noEmit` pasan sin errores.
+- [x] `/` lista la oferta "Frontend Software Engineer II — Sumo Logic" con 45 preguntas.
+- [x] `/practice/no-existe` devuelve 404.
+- [x] El banco tiene exactamente 15 preguntas por dificultad, cada una con 4 opciones, un `correct` válido, `why` en cada opción y `explanation`.
+- [x] Cada uno de los 8 temas tiene al menos 3 preguntas.
+- [x] Hay preguntas de los 4 tipos (`concept`, `code`, `scenario`, `behavioral`).
+- [x] Romper el banco a propósito (p. ej. `correct: 5`) hace fallar `npm run build`.
+- [x] La configuración permite elegir temas, cantidad (5–30) y dificultad, y la sesión solo contiene preguntas que cumplen los filtros.
+- [x] Con filtros sin preguntas, "Start" está deshabilitado y se muestra un mensaje.
+- [x] Dos sesiones con la misma config muestran las preguntas y opciones en distinto orden (con alta probabilidad).
+- [x] Al elegir una opción: no se puede cambiar la respuesta, la correcta se ve en verde, la elegida incorrecta en rojo y la explicación aparece sin pulsar nada más.
+- [x] Las teclas `1`–`4` y `A`–`D` responden; `Enter` avanza tras responder.
+- [x] El resumen muestra aciertos totales, aciertos por tema y las preguntas falladas con su explicación.
+- [x] "Practice again" inicia una sesión nueva con la misma config; "Change settings" vuelve a la configuración.
+- [x] Recargar la página durante una sesión vuelve a la pantalla de configuración (no hay persistencia).
+- [x] La UI es usable a 375 px de ancho sin scroll horizontal.
+- [x] Toda la UI y el contenido están en inglés.
+- [x] No hay errores en la consola del navegador durante una sesión completa.
 
 ## Decisiones
 

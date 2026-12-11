@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/*
+ * Visual direction: a study desk. Cool "mist" ground, deep ink for the one
+ * dark object on the page, cobalt for actions, and a highlighter yellow for
+ * "selected / start here". Green and red are reserved for answer feedback.
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-mist: #e8edf4;
+  --color-surface: #ffffff;
+  --color-ink: #0f1b33;
+  --color-ink-soft: #46536b;
+  --color-line: #c5cfdf;
+  --color-cobalt: #2347f5;
+  --color-cobalt-deep: #1a37c4;
+  --color-marker: #ffd84d;
+  --color-correct: #12805c;
+  --color-correct-tint: #d9f1e7;
+  --color-wrong: #c23a3a;
+  --color-wrong-tint: #fbe2e0;
+
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
+  --focus: var(--color-cobalt);
+}
+
+html {
+  background: var(--color-mist);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-mist);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+
+/* Keyboard focus is always visible; dark surfaces switch the ring to marker yellow. */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+}
+
+.on-ink {
+  --focus: var(--color-marker);
+}
+
+::selection {
+  background: var(--color-marker);
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
