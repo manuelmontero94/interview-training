@@ -10,6 +10,7 @@ import type {
   SessionQuestion,
 } from "@/lib/quiz/types";
 import { QuestionCard } from "./question-card";
+import { SessionSummary } from "./session-summary";
 import { SetupForm } from "./setup-form";
 
 type Phase =
@@ -20,7 +21,6 @@ type Phase =
       index: number;
       answers: Answer[];
     }
-  // Step 9 replaces this placeholder with the real summary.
   | { name: "summary"; session: SessionQuestion[]; answers: Answer[] };
 
 export function Practice({ bank }: { bank: JobBank }) {
@@ -95,19 +95,13 @@ export function Practice({ bank }: { bank: JobBank }) {
           onNext={handleNext}
         />
       ) : (
-        <section className="mt-10" aria-live="polite">
-          <p className="text-lg">
-            Finished: {phase.answers.filter((a) => a.isCorrect).length} of{" "}
-            {phase.session.length} correct.
-          </p>
-          <button
-            type="button"
-            onClick={() => setPhase({ name: "setup" })}
-            className="mt-4 inline-flex min-h-12 items-center rounded-xl border-2 border-ink px-5 font-semibold"
-          >
-            Change settings
-          </button>
-        </section>
+        <SessionSummary
+          bank={bank}
+          session={phase.session}
+          answers={phase.answers}
+          onPracticeAgain={start}
+          onChangeSettings={() => setPhase({ name: "setup" })}
+        />
       )}
     </main>
   );

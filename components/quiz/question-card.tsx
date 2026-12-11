@@ -211,13 +211,13 @@ export function QuestionCard({
           <div
             className={`mt-6 rounded-xl border-2 p-5 ${
               isCorrect
-                ? "border-right bg-right-tint"
+                ? "border-correct bg-correct-tint"
                 : "border-wrong bg-wrong-tint"
             }`}
           >
             <h3
               className={`text-xl font-semibold tracking-tight ${
-                isCorrect ? "text-right" : "text-wrong"
+                isCorrect ? "text-correct" : "text-wrong"
               }`}
             >
               {isCorrect ? "Correct" : "Not quite"}
@@ -261,14 +261,14 @@ export function QuestionCard({
 
 const STATE_CLASSES = {
   idle: "border-ink/25 bg-surface hover:border-ink",
-  right: "cursor-default border-right bg-right-tint font-medium",
+  right: "cursor-default border-correct bg-correct-tint font-medium",
   wrong: "cursor-default border-wrong bg-wrong-tint font-medium",
   dim: "cursor-default border-ink/15 bg-surface/60 text-ink-soft",
 } as const;
 
 const BADGE_CLASSES = {
   idle: "border-ink/30",
-  right: "border-right bg-right text-white",
+  right: "border-correct bg-correct text-white",
   wrong: "border-wrong bg-wrong text-white",
   dim: "border-ink/20",
 } as const;
