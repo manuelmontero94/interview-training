@@ -1,0 +1,1244 @@
+{
+  "slug": "sumologic-frontend-se-ii",
+  "title": "Frontend Software Engineer II",
+  "company": "Sumo Logic",
+  "location": "San José, Costa Rica",
+  "sourceUrl": "https://job-boards.greenhouse.io/sumologic/jobs/8415608",
+  "generatedAt": "2026-12-11",
+  "topics": [
+    { "id": "react", "label": "React" },
+    { "id": "typescript", "label": "TypeScript" },
+    { "id": "testing", "label": "Testing (Jest, Cypress)" },
+    { "id": "graphql", "label": "GraphQL (Apollo)" },
+    { "id": "build-tooling", "label": "Build tooling & CI/CD" },
+    { "id": "ux-analytics", "label": "UX/UI & usage analytics" },
+    { "id": "fullstack-aws", "label": "Full-stack & AWS" },
+    { "id": "behavioral", "label": "Behavioral" }
+  ],
+  "questions": [
+    {
+      "id": "react-001",
+      "topic": "react",
+      "difficulty": "beginner",
+      "kind": "concept",
+      "prompt": "What does the useState hook return?",
+      "options": [
+        {
+          "text": "A single value that you mutate directly to update the UI",
+          "why": "Incorrect. Mutating state directly does not trigger a re-render; you must call the setter."
+        },
+        {
+          "text": "An array with the current state value and a function to update it",
+          "why": "Correct. useState returns a [value, setValue] pair, usually destructured as const [count, setCount] = useState(0)."
+        },
+        {
+          "text": "An object with get() and set() methods",
+          "why": "Incorrect. useState returns an array, not an object with accessor methods."
+        },
+        {
+          "text": "A Promise that resolves once the state has been updated",
+          "why": "Incorrect. State updates are scheduled synchronously from your code's point of view; there is no Promise involved."
+        }
+      ],
+      "correct": 1,
+      "explanation": "useState returns a two-element array: the current state value and a setter function. Calling the setter schedules a re-render with the new value."
+    },
+    {
+      "id": "react-002",
+      "topic": "react",
+      "difficulty": "beginner",
+      "kind": "code",
+      "prompt": "The component below renders with count = 0. After the user clicks the button once, what does the button show?",
+      "code": "function Counter() {\n  const [count, setCount] = useState(0);\n\n  function handleClick() {\n    setCount(count + 1);\n    setCount(count + 1);\n  }\n\n  return <button onClick={handleClick}>{count}</button>;\n}",
+      "options": [
+        {
+          "text": "0",
+          "why": "Incorrect. The state does update; it just updates to 1, not stays at 0."
+        },
+        {
+          "text": "2",
+          "why": "Incorrect. This would only happen with the functional form setCount(c => c + 1). Here both calls read the same stale value."
+        },
+        {
+          "text": "It throws an error because setCount is called twice",
+          "why": "Incorrect. Calling a setter several times in one handler is allowed."
+        },
+        {
+          "text": "1",
+          "why": "Correct. Within a single render, count is a fixed snapshot (0). Both calls set the state to 0 + 1, so the result is 1."
+        }
+      ],
+      "correct": 3,
+      "explanation": "State is a snapshot per render. Both calls compute count + 1 from the same value (0), so the final state is 1. Use setCount(c => c + 1) to chain updates based on the latest state."
+    },
+    {
+      "id": "react-003",
+      "topic": "react",
+      "difficulty": "beginner",
+      "kind": "concept",
+      "prompt": "Why should you give each item in a rendered list a stable, unique key prop?",
+      "options": [
+        {
+          "text": "So React can tell which items were added, removed or reordered between renders",
+          "why": "Correct. Keys let React match elements across renders, so it updates only what changed and preserves each item's state."
+        },
+        {
+          "text": "So the items can be styled with CSS selectors",
+          "why": "Incorrect. The key prop is not exposed to the DOM or to CSS."
+        },
+        {
+          "text": "So the items are sorted automatically",
+          "why": "Incorrect. Keys do not affect ordering; the order comes from your array."
+        },
+        {
+          "text": "Because JSX will not compile without it",
+          "why": "Incorrect. Missing keys only produce a warning; the code still compiles and runs, but may behave badly."
+        }
+      ],
+      "correct": 0,
+      "explanation": "Keys give list elements a stable identity. Without them (or with array indexes on reorderable lists) React can mis-associate state and DOM nodes with the wrong items."
+    },
+    {
+      "id": "typescript-001",
+      "topic": "typescript",
+      "difficulty": "beginner",
+      "kind": "concept",
+      "prompt": "What is the main benefit TypeScript adds on top of JavaScript?",
+      "options": [
+        {
+          "text": "It makes the code run faster in the browser",
+          "why": "Incorrect. Types are erased at compile time, so there is no runtime performance gain."
+        },
+        {
+          "text": "It replaces the need for a build step",
+          "why": "Incorrect. TypeScript needs to be compiled or transpiled to JavaScript."
+        },
+        {
+          "text": "It checks types at compile time, catching many mistakes before the code runs",
+          "why": "Correct. Static type checking finds errors such as wrong argument types or misspelled properties during development."
+        },
+        {
+          "text": "It enforces the declared types while the app is running",
+          "why": "Incorrect. Types do not exist at runtime; data from an API can still violate them unless you validate it."
+        }
+      ],
+      "correct": 2,
+      "explanation": "TypeScript is a static type checker. It catches errors early and improves editor tooling, but the types are removed when compiled to JavaScript."
+    },
+    {
+      "id": "typescript-002",
+      "topic": "typescript",
+      "difficulty": "beginner",
+      "kind": "code",
+      "prompt": "What does the TypeScript compiler report for this code?",
+      "code": "function greet(name: string) {\n  return \"Hi \" + name.toUpperCase();\n}\n\ngreet(42);",
+      "options": [
+        {
+          "text": "No error; 42 is converted to \"42\" automatically",
+          "why": "Incorrect. TypeScript does not perform implicit type conversion on arguments."
+        },
+        {
+          "text": "A compile-time error: a number is not assignable to a parameter of type string",
+          "why": "Correct. The argument 42 has type number, which does not match the declared parameter type string."
+        },
+        {
+          "text": "No compile error, but a runtime TypeError is guaranteed",
+          "why": "Incorrect. The error is caught at compile time; the point of TypeScript is that this does not reach runtime."
+        },
+        {
+          "text": "A warning only, and the function returns \"Hi 42\"",
+          "why": "Incorrect. This is an error, not a warning, and toUpperCase does not exist on numbers anyway."
+        }
+      ],
+      "correct": 1,
+      "explanation": "The parameter is declared as string, so passing a number fails type checking: \"Argument of type 'number' is not assignable to parameter of type 'string'\"."
+    },
+    {
+      "id": "testing-001",
+      "topic": "testing",
+      "difficulty": "beginner",
+      "kind": "concept",
+      "prompt": "What is the typical difference between Jest and Cypress?",
+      "options": [
+        {
+          "text": "Jest is for backend code only and Cypress is for frontend code only",
+          "why": "Incorrect. Jest is widely used for frontend code (for example React components) as well."
+        },
+        {
+          "text": "Jest runs unit and integration tests, usually in Node with a simulated DOM; Cypress runs end-to-end tests in a real browser",
+          "why": "Correct. Jest is fast and focused on units and components; Cypress drives the full app in a real browser like a user would."
+        },
+        {
+          "text": "They are the same tool with different names",
+          "why": "Incorrect. They have different scopes, runners and APIs."
+        },
+        {
+          "text": "Jest tests visual design and Cypress tests only API responses",
+          "why": "Incorrect. Neither description fits; Cypress can test whole user flows, including network calls."
+        }
+      ],
+      "correct": 1,
+      "explanation": "Use Jest for fast unit and component tests, and Cypress for end-to-end flows in a real browser. A healthy suite uses both at different levels."
+    },
+    {
+      "id": "testing-002",
+      "topic": "testing",
+      "difficulty": "beginner",
+      "kind": "scenario",
+      "prompt": "A Cypress test passes locally but fails randomly in CI. It clicks \"Load data\" and then calls cy.wait(2000) before asserting the table has rows. What is the best fix?",
+      "options": [
+        {
+          "text": "Increase the wait to cy.wait(10000)",
+          "why": "Incorrect. A longer fixed wait slows every run and still fails if the response is slower than the guess."
+        },
+        {
+          "text": "Retry the whole CI job until it passes",
+          "why": "Incorrect. This hides the flakiness instead of removing its cause."
+        },
+        {
+          "text": "Delete the assertion",
+          "why": "Incorrect. The test would no longer verify the behavior it exists to protect."
+        },
+        {
+          "text": "Alias the request with cy.intercept and wait for it with cy.wait('@alias'), then assert",
+          "why": "Correct. Waiting on the actual network response makes the test deterministic regardless of how fast the environment is."
+        }
+      ],
+      "correct": 3,
+      "explanation": "Fixed sleeps are a classic cause of flaky tests. Wait on something observable instead, such as an intercepted request, or rely on Cypress's built-in retrying assertions."
+    },
+    {
+      "id": "graphql-001",
+      "topic": "graphql",
+      "difficulty": "beginner",
+      "kind": "concept",
+      "prompt": "What is a key difference between GraphQL and a typical REST API?",
+      "options": [
+        {
+          "text": "GraphQL can only be used with JavaScript clients",
+          "why": "Incorrect. GraphQL is language-agnostic; clients exist for many languages."
+        },
+        {
+          "text": "GraphQL requires a separate URL for each resource",
+          "why": "Incorrect. That describes REST; GraphQL typically exposes a single endpoint."
+        },
+        {
+          "text": "GraphQL does not use HTTP at all",
+          "why": "Incorrect. GraphQL is most commonly served over HTTP."
+        },
+        {
+          "text": "The client specifies exactly which fields it needs, often in one request to a single endpoint",
+          "why": "Correct. This avoids over-fetching and under-fetching and can reduce the number of round trips."
+        }
+      ],
+      "correct": 3,
+      "explanation": "In GraphQL the client describes the shape of the data it wants and the server returns exactly that, usually through a single endpoint."
+    },
+    {
+      "id": "graphql-002",
+      "topic": "graphql",
+      "difficulty": "beginner",
+      "kind": "code",
+      "prompt": "With Apollo Client, what is the value of data on the very first render, while the request is still in flight (and nothing is cached)?",
+      "code": "const { data, loading, error } = useQuery(GET_USER);\n\nif (loading) return <Spinner />;\nif (error) return <ErrorMessage error={error} />;\nreturn <h1>{data.user.name}</h1>;",
+      "options": [
+        {
+          "text": "An empty object, {}",
+          "why": "Incorrect. Apollo does not substitute an empty object; it leaves data unset."
+        },
+        {
+          "text": "undefined",
+          "why": "Correct. Until a result is available data is undefined, which is why the loading check comes first."
+        },
+        {
+          "text": "The string \"loading\"",
+          "why": "Incorrect. Loading state is exposed through the separate loading boolean."
+        },
+        {
+          "text": "A Promise for the user",
+          "why": "Incorrect. useQuery does not return a Promise in data; it re-renders when the result arrives."
+        }
+      ],
+      "correct": 1,
+      "explanation": "On the first render with no cached result, data is undefined and loading is true. Returning early on loading and error keeps data.user.name safe to read."
+    },
+    {
+      "id": "build-tooling-001",
+      "topic": "build-tooling",
+      "difficulty": "beginner",
+      "kind": "concept",
+      "prompt": "What is the core job of Webpack in a frontend project?",
+      "options": [
+        {
+          "text": "To run the unit tests",
+          "why": "Incorrect. Test runners such as Jest do that."
+        },
+        {
+          "text": "To host the application on a production server",
+          "why": "Incorrect. Webpack produces files; hosting is a separate concern."
+        },
+        {
+          "text": "To bundle modules and assets (JS, CSS, images) into optimized files for the browser",
+          "why": "Correct. Webpack builds a dependency graph from an entry point and emits bundles, applying loaders and plugins along the way."
+        },
+        {
+          "text": "To manage the database schema",
+          "why": "Incorrect. Webpack has nothing to do with databases."
+        }
+      ],
+      "correct": 2,
+      "explanation": "Webpack is a module bundler: it follows imports from an entry file, transforms files through loaders, and outputs bundles ready for the browser."
+    },
+    {
+      "id": "build-tooling-002",
+      "topic": "build-tooling",
+      "difficulty": "beginner",
+      "kind": "concept",
+      "prompt": "In CI/CD tools such as Jenkins or GitHub Actions, what does the \"CI\" (continuous integration) part do?",
+      "options": [
+        {
+          "text": "It automatically builds and tests every change pushed to the shared repository",
+          "why": "Correct. CI gives fast feedback by running the build and tests on each change, so integration problems are caught early."
+        },
+        {
+          "text": "It deploys code directly to customers without any checks",
+          "why": "Incorrect. Deployment is the CD part, and it normally depends on passing checks."
+        },
+        {
+          "text": "It rewrites the code to remove bugs",
+          "why": "Incorrect. CI runs checks; it does not fix code."
+        },
+        {
+          "text": "It replaces code review",
+          "why": "Incorrect. Automated checks complement code review but do not replace it."
+        }
+      ],
+      "correct": 0,
+      "explanation": "Continuous integration means merging changes frequently and verifying each one automatically with a build and tests. Continuous delivery or deployment builds on that to release safely."
+    },
+    {
+      "id": "ux-analytics-001",
+      "topic": "ux-analytics",
+      "difficulty": "beginner",
+      "kind": "concept",
+      "prompt": "Which is a good UX practice for form validation errors?",
+      "options": [
+        {
+          "text": "Show a generic \"Error\" banner at the top and clear the form",
+          "why": "Incorrect. A generic message with lost input is frustrating and gives no way to recover."
+        },
+        {
+          "text": "Indicate errors only with a red border and no text",
+          "why": "Incorrect. Color alone is not accessible and does not explain what to fix."
+        },
+        {
+          "text": "Show the message next to the field, in plain words, explaining how to fix it, and keep what the user typed",
+          "why": "Correct. Clear, specific, nearby messages that preserve input help users recover quickly and are friendlier to assistive technology when programmatically associated with the field."
+        },
+        {
+          "text": "Wait until the user submits and then alert() the first error",
+          "why": "Incorrect. Blocking alerts interrupt the user and give feedback too late."
+        }
+      ],
+      "correct": 2,
+      "explanation": "Good error messages are specific, placed next to the problem, not dependent on color alone, and do not make the user redo their work."
+    },
+    {
+      "id": "ux-analytics-002",
+      "topic": "ux-analytics",
+      "difficulty": "beginner",
+      "kind": "scenario",
+      "prompt": "Your analytics show that 60% of users abandon checkout at the shipping step. What is the best first move?",
+      "options": [
+        {
+          "text": "Redesign the whole checkout right away",
+          "why": "Incorrect. Without knowing why users leave, a redesign is a guess and may not fix the issue."
+        },
+        {
+          "text": "Dig deeper into that step: segment by device and browser, check error events, and review session recordings to form a hypothesis",
+          "why": "Correct. Usage data tells you where the problem is; further analysis tells you why, so the change you test is informed."
+        },
+        {
+          "text": "Ignore it, since some drop-off is normal",
+          "why": "Incorrect. Some drop-off is normal, but 60% at a single step is a strong signal worth investigating."
+        },
+        {
+          "text": "Remove the shipping step entirely",
+          "why": "Incorrect. Shipping information is usually required; removing it would break the flow."
+        }
+      ],
+      "correct": 1,
+      "explanation": "Analytics locate a problem; they rarely explain it. Segment the data and look for qualitative evidence, then form a hypothesis and test a targeted change."
+    },
+    {
+      "id": "fullstack-aws-001",
+      "topic": "fullstack-aws",
+      "difficulty": "beginner",
+      "kind": "concept",
+      "prompt": "In a REST API, which mapping of CRUD operations to HTTP methods is the conventional one?",
+      "options": [
+        {
+          "text": "Create → GET, Read → POST, Update → DELETE, Delete → PUT",
+          "why": "Incorrect. These are mismatched; GET is for reading and DELETE for deleting."
+        },
+        {
+          "text": "Create → PUT, Read → PUT, Update → GET, Delete → POST",
+          "why": "Incorrect. GET must not be used to change data."
+        },
+        {
+          "text": "Every operation should use POST",
+          "why": "Incorrect. That works technically, but it ignores the semantics HTTP provides (caching, idempotency, clarity)."
+        },
+        {
+          "text": "Create → POST, Read → GET, Update → PUT or PATCH, Delete → DELETE",
+          "why": "Correct. This is the standard convention, and each method carries well-understood semantics."
+        }
+      ],
+      "correct": 3,
+      "explanation": "Create is POST, Read is GET, Update is PUT (replace) or PATCH (partial), and Delete is DELETE. GET is safe and should never change data."
+    },
+    {
+      "id": "behavioral-001",
+      "topic": "behavioral",
+      "difficulty": "beginner",
+      "kind": "behavioral",
+      "prompt": "The role asks for flexibility in quickly taking on new responsibilities. The interviewer says, \"Tell me about a time you had to learn something new quickly.\" Which answer is strongest?",
+      "options": [
+        {
+          "text": "\"I'm a fast learner, so I can pick up anything.\"",
+          "why": "Incorrect. It is a claim without evidence; interviewers want a concrete example."
+        },
+        {
+          "text": "\"I've never really had to; I stick to what I know best.\"",
+          "why": "Incorrect. This signals the opposite of the flexibility the role asks for."
+        },
+        {
+          "text": "\"I wait for a teammate to explain it to me, since that's the safest way.\"",
+          "why": "Incorrect. Asking for help is fine, but relying only on others shows little initiative."
+        },
+        {
+          "text": "A specific story: the situation, what you needed to learn, the steps you took (docs, prototype, asking a colleague) and the measurable result",
+          "why": "Correct. This follows the STAR structure (Situation, Task, Action, Result) and gives evidence of how you learn."
+        }
+      ],
+      "correct": 3,
+      "explanation": "Behavioral questions reward concrete examples. Structure the answer with STAR and end with the result and what you learned."
+    },
+    {
+      "id": "react-004",
+      "topic": "react",
+      "difficulty": "intermediate",
+      "kind": "code",
+      "prompt": "What does the user see over time with this component?",
+      "code": "function Timer() {\n  const [count, setCount] = useState(0);\n\n  useEffect(() => {\n    const id = setInterval(() => setCount(count + 1), 1000);\n    return () => clearInterval(id);\n  }, []);\n\n  return <p>{count}</p>;\n}",
+      "options": [
+        {
+          "text": "It counts up 1, 2, 3, … every second",
+          "why": "Incorrect. That would need setCount(c => c + 1) or count in the dependency array; with [] the callback is stale."
+        },
+        {
+          "text": "It stays at 0 forever",
+          "why": "Incorrect. The first tick does update the state to 1; later ticks just keep setting 1."
+        },
+        {
+          "text": "The counter goes to 1 and then stays at 1",
+          "why": "Correct. The effect runs once and its interval callback closes over count from that first render (0), so every tick sets the state to 0 + 1."
+        },
+        {
+          "text": "React throws because the dependency array is empty",
+          "why": "Incorrect. An empty array is valid; it only means the effect runs once after mount."
+        }
+      ],
+      "correct": 2,
+      "explanation": "This is a stale closure. Use the functional update form setCount(c => c + 1), or list count in the dependencies (and re-create the interval)."
+    },
+    {
+      "id": "react-005",
+      "topic": "react",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": "A child component is wrapped in React.memo, yet the profiler shows it re-renders every time its parent renders. The parent passes onSelect={(id) => select(id)} to it. What is the most likely cause?",
+      "options": [
+        {
+          "text": "The inline arrow function is a new reference on every render, so the shallow prop comparison always sees a change",
+          "why": "Correct. React.memo compares props by reference. Stabilize the callback with useCallback (or avoid passing a new function)."
+        },
+        {
+          "text": "React.memo only works with class components",
+          "why": "Incorrect. It works with function components; that is its main use."
+        },
+        {
+          "text": "React.memo is ignored whenever the parent has state",
+          "why": "Incorrect. Parent state does not disable memoization; changed props do."
+        },
+        {
+          "text": "The child must also use useState for memo to work",
+          "why": "Incorrect. Memoization depends on props, not on the child having state."
+        }
+      ],
+      "correct": 0,
+      "explanation": "React.memo skips re-rendering only when props are shallowly equal. New object, array or function identities on each render defeat it; useCallback and useMemo keep them stable."
+    },
+    {
+      "id": "react-006",
+      "topic": "react",
+      "difficulty": "intermediate",
+      "kind": "concept",
+      "prompt": "What makes an <input> a \"controlled\" component in React?",
+      "options": [
+        {
+          "text": "It is disabled so the user cannot change it",
+          "why": "Incorrect. That is a disabled input, not a controlled one."
+        },
+        {
+          "text": "It reads its value from the DOM using a ref when the form is submitted",
+          "why": "Incorrect. That describes an uncontrolled input."
+        },
+        {
+          "text": "It is rendered by a class component",
+          "why": "Incorrect. Controlled vs uncontrolled has nothing to do with class vs function components."
+        },
+        {
+          "text": "Its value comes from React state via the value prop, and changes are handled in onChange",
+          "why": "Correct. React state is the single source of truth, so the UI always reflects the state."
+        }
+      ],
+      "correct": 3,
+      "explanation": "A controlled input gets its value from state and updates that state in onChange. An uncontrolled input keeps its own value in the DOM, read via a ref."
+    },
+    {
+      "id": "typescript-003",
+      "topic": "typescript",
+      "difficulty": "intermediate",
+      "kind": "code",
+      "prompt": "With \"strict\": true, what does the compiler say about the body of send?",
+      "code": "interface User {\n  id: number;\n  name: string;\n  email?: string;\n}\n\nfunction send(u: User) {\n  return u.email.toLowerCase();\n}",
+      "options": [
+        {
+          "text": "No error, because email is declared as a string",
+          "why": "Incorrect. It is declared as optional (email?), which adds undefined to its type."
+        },
+        {
+          "text": "An error: 'u.email' is possibly 'undefined'",
+          "why": "Correct. email is optional, so its type is string | undefined and you cannot call toLowerCase() on it without narrowing."
+        },
+        {
+          "text": "An error: property 'email' does not exist on type 'User'",
+          "why": "Incorrect. The property exists; it is just optional."
+        },
+        {
+          "text": "No error now, but it will throw at runtime for every user",
+          "why": "Incorrect. The compiler does flag it, and it only throws for users without an email."
+        }
+      ],
+      "correct": 1,
+      "explanation": "Optional properties are string | undefined. Narrow first (if (u.email) …), use optional chaining (u.email?.toLowerCase()) or provide a default."
+    },
+    {
+      "id": "typescript-004",
+      "topic": "typescript",
+      "difficulty": "intermediate",
+      "kind": "concept",
+      "prompt": "How does the type unknown differ from any?",
+      "options": [
+        {
+          "text": "They are identical; unknown is just a newer alias",
+          "why": "Incorrect. They behave differently: any lets you do anything, unknown does not."
+        },
+        {
+          "text": "any is safer because it forces you to check the value",
+          "why": "Incorrect. It is the other way around."
+        },
+        {
+          "text": "unknown can only hold null or undefined",
+          "why": "Incorrect. unknown can hold any value; the restriction is on how you use it."
+        },
+        {
+          "text": "With unknown you must narrow the value (typeof, instanceof, a type guard) before using it; any turns off type checking",
+          "why": "Correct. unknown is the type-safe counterpart of any."
+        }
+      ],
+      "correct": 3,
+      "explanation": "Prefer unknown for values whose shape you do not know (such as parsed JSON) and narrow it before use. any silently disables checking and lets bugs through."
+    },
+    {
+      "id": "testing-003",
+      "topic": "testing",
+      "difficulty": "intermediate",
+      "kind": "code",
+      "prompt": "The assertion in this Jest test is wrong (the user's name is actually 'Bea'). What happens when the test runs?",
+      "code": "test('loads the user', () => {\n  fetchUser(1).then((user) => {\n    expect(user.name).toBe('Ana');\n  });\n});",
+      "options": [
+        {
+          "text": "The test passes, because the promise is neither returned nor awaited and the test finishes before the assertion runs",
+          "why": "Correct. The failing expect happens later, outside the test's lifecycle, so Jest does not attribute it to the test."
+        },
+        {
+          "text": "The test fails with a clear assertion error",
+          "why": "Incorrect. That would happen if the test returned the promise or used async/await."
+        },
+        {
+          "text": "Jest automatically waits for any promise created in the test",
+          "why": "Incorrect. Jest only waits for a returned promise, an awaited one, or a done callback."
+        },
+        {
+          "text": "The test is skipped",
+          "why": "Incorrect. It is not skipped; it runs and reports success."
+        }
+      ],
+      "correct": 0,
+      "explanation": "Always return the promise or use async/await in async tests: test('…', async () => { const user = await fetchUser(); expect(user.name).toBe('Ana'); })."
+    },
+    {
+      "id": "testing-004",
+      "topic": "testing",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": "A Cypress spec has three tests. The second one only passes when the first ran just before it, because it relies on data the first created. When someone runs it alone, it fails. What is the best fix?",
+      "options": [
+        {
+          "text": "Merge all three tests into one long test",
+          "why": "Incorrect. This hides the dependency and makes failures harder to diagnose."
+        },
+        {
+          "text": "Add cy.wait(5000) at the start of the second test",
+          "why": "Incorrect. Waiting does not create the data the test needs."
+        },
+        {
+          "text": "Make every test independent: set up its own state in a beforeEach (for example by seeding through an API call) and don't rely on test order",
+          "why": "Correct. Independent tests can run alone, in any order and in parallel."
+        },
+        {
+          "text": "Mark the second test as .skip in CI",
+          "why": "Incorrect. This removes the coverage instead of fixing the cause."
+        }
+      ],
+      "correct": 2,
+      "explanation": "Tests should not depend on each other. Create the state each test needs before it runs, ideally through the API instead of the UI to keep it fast and reliable."
+    },
+    {
+      "id": "graphql-003",
+      "topic": "graphql",
+      "difficulty": "intermediate",
+      "kind": "concept",
+      "prompt": "After a mutation returns the updated user { id, name, __typename }, other components on the page that show that user's name update automatically, with no refetch. Why does this work in Apollo Client?",
+      "options": [
+        {
+          "text": "Apollo refetches every active query after every mutation",
+          "why": "Incorrect. It does not refetch by default; refetchQueries is opt-in."
+        },
+        {
+          "text": "The cache is normalized: objects are stored by __typename and id, so the mutation result updates the same cache entry every query reads",
+          "why": "Correct. All queries reading that entity get the new value and their components re-render."
+        },
+        {
+          "text": "The browser's HTTP cache invalidates the old response",
+          "why": "Incorrect. Apollo's in-memory cache is what drives this behavior, not the HTTP cache."
+        },
+        {
+          "text": "React re-renders the whole tree whenever a mutation finishes",
+          "why": "Incorrect. Only components subscribed to changed cache data re-render."
+        }
+      ],
+      "correct": 1,
+      "explanation": "Apollo normalizes results by cache ID (usually __typename:id). Always request id in your selections so updates can be merged into the right entry."
+    },
+    {
+      "id": "graphql-004",
+      "topic": "graphql",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": "A page loads a list of 50 posts with one query and then fires one extra author(id) query per post to show author names, producing 51 requests. What is the best improvement?",
+      "options": [
+        {
+          "text": "Add a loading spinner for each author",
+          "why": "Incorrect. This improves perceived feedback but keeps the 51 requests."
+        },
+        {
+          "text": "Switch the app to REST",
+          "why": "Incorrect. REST would not remove the problem and loses GraphQL's nested selection."
+        },
+        {
+          "text": "Increase the cache size",
+          "why": "Incorrect. The problem is the number of requests, not cache capacity."
+        },
+        {
+          "text": "Ask for the author field nested inside the posts query so a single request returns everything",
+          "why": "Correct. GraphQL lets you select related data in one query, removing the extra round trips."
+        }
+      ],
+      "correct": 3,
+      "explanation": "Compose related fields in one query. On the server, make sure the resolvers batch data access (for example with a DataLoader) to avoid the N+1 problem there."
+    },
+    {
+      "id": "build-tooling-003",
+      "topic": "build-tooling",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": "Your production JavaScript bundle is 4 MB and the first page load is slow. What is the best first step?",
+      "options": [
+        {
+          "text": "Analyze the bundle (for example with webpack-bundle-analyzer) to see what is large, then split code by route with dynamic import() or React.lazy",
+          "why": "Correct. Measure first, then load only what the current page needs."
+        },
+        {
+          "text": "Minify the code twice",
+          "why": "Incorrect. Minification already ran; running it again gains almost nothing."
+        },
+        {
+          "text": "Move all code into one file to save requests",
+          "why": "Incorrect. That makes the initial download even larger."
+        },
+        {
+          "text": "Remove all the dependencies",
+          "why": "Incorrect. This is not realistic; the analyzer shows which few ones matter."
+        }
+      ],
+      "correct": 0,
+      "explanation": "Use a bundle analyzer to find the heavy modules, then apply code splitting, lazy loading and lighter alternatives for the biggest offenders."
+    },
+    {
+      "id": "ux-analytics-003",
+      "topic": "ux-analytics",
+      "difficulty": "intermediate",
+      "kind": "concept",
+      "prompt": "With MUI (Material UI), what is the recommended way to apply consistent colors, typography and component defaults across an entire app?",
+      "options": [
+        {
+          "text": "Add inline style props to every component",
+          "why": "Incorrect. This duplicates styling and makes consistency hard to maintain."
+        },
+        {
+          "text": "Edit the files inside node_modules/@mui",
+          "why": "Incorrect. Changes would be lost on the next install and are unmaintainable."
+        },
+        {
+          "text": "Create a theme with createTheme and provide it to the app through ThemeProvider",
+          "why": "Correct. The theme is the central place for the palette, typography, spacing and component overrides."
+        },
+        {
+          "text": "Use !important in a global stylesheet",
+          "why": "Incorrect. This fights the styling system and creates specificity problems."
+        }
+      ],
+      "correct": 2,
+      "explanation": "MUI's theming (createTheme + ThemeProvider) keeps design decisions in one place so components stay consistent and are easy to change."
+    },
+    {
+      "id": "fullstack-aws-002",
+      "topic": "fullstack-aws",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": "Users upload files up to 500 MB from the browser, and you do not want them passing through your API server. Which approach fits AWS best?",
+      "options": [
+        {
+          "text": "Embed your AWS access keys in the frontend code",
+          "why": "Incorrect. Never expose long-lived credentials in client code."
+        },
+        {
+          "text": "Have the backend generate a short-lived pre-signed S3 URL and let the browser upload directly to S3",
+          "why": "Correct. Large transfers skip your servers, and credentials are never exposed to the client."
+        },
+        {
+          "text": "Send the file as base64 inside a JSON body to the API",
+          "why": "Incorrect. This inflates the size by about a third and burdens the server."
+        },
+        {
+          "text": "Make the S3 bucket publicly writable",
+          "why": "Incorrect. Anyone could upload anything; it is a serious security risk."
+        }
+      ],
+      "correct": 1,
+      "explanation": "Pre-signed URLs grant temporary, scoped access to one operation on one object. The backend authenticates the user and issues the URL."
+    },
+    {
+      "id": "fullstack-aws-003",
+      "topic": "fullstack-aws",
+      "difficulty": "intermediate",
+      "kind": "code",
+      "prompt": "What does this Python code print?",
+      "code": "def add_item(item, items=[]):\n    items.append(item)\n    return items\n\nprint(add_item(1))\nprint(add_item(2))",
+      "options": [
+        {
+          "text": "[1] and then [1, 2]",
+          "why": "Correct. The default list is created once, when the function is defined, and shared across calls."
+        },
+        {
+          "text": "[1] and then [2]",
+          "why": "Incorrect. That is what most people expect, but the default list is not recreated on each call."
+        },
+        {
+          "text": "[1, 2] and then [1, 2]",
+          "why": "Incorrect. Each print runs right after its own call, so the first one shows only [1]."
+        },
+        {
+          "text": "A TypeError, because mutable defaults are not allowed",
+          "why": "Incorrect. Python allows them; that is exactly why this is a known pitfall."
+        }
+      ],
+      "correct": 0,
+      "explanation": "Avoid mutable default arguments. Use items=None and create a new list inside the function when it is None."
+    },
+    {
+      "id": "behavioral-002",
+      "topic": "behavioral",
+      "difficulty": "intermediate",
+      "kind": "behavioral",
+      "prompt": "\"Tell me about a time you disagreed with a teammate about how to build something.\" Which answer is strongest?",
+      "options": [
+        {
+          "text": "\"I've never disagreed with anyone.\"",
+          "why": "Incorrect. This sounds unrealistic and gives the interviewer nothing to evaluate."
+        },
+        {
+          "text": "\"I convinced them I was right and that was it.\"",
+          "why": "Incorrect. It suggests you value winning over collaboration, and it lacks detail."
+        },
+        {
+          "text": "Describe the situation, how you listened to their view, what data or a small prototype you used to compare options, the outcome, and what you learned",
+          "why": "Correct. It shows collaboration, evidence-based decisions and self-awareness, with a concrete result."
+        },
+        {
+          "text": "\"I just did it their way to avoid conflict.\"",
+          "why": "Incorrect. Avoiding every disagreement does not show how you handle one constructively."
+        }
+      ],
+      "correct": 2,
+      "explanation": "Pick a real, professional disagreement. Focus on how you resolved it: listening, evidence, compromise and the result, not on who was right."
+    },
+    {
+      "id": "behavioral-003",
+      "topic": "behavioral",
+      "difficulty": "intermediate",
+      "kind": "behavioral",
+      "prompt": "You are asked, \"Suppose you had to build a backend endpoint in a language you have not used before. How would you approach it?\" Which answer is strongest?",
+      "options": [
+        {
+          "text": "\"I'd decline, since it's not my area.\"",
+          "why": "Incorrect. The role asks for flexibility in taking on new responsibilities."
+        },
+        {
+          "text": "\"I'd copy a solution from the internet without reading it.\"",
+          "why": "Incorrect. This risks bugs and security problems and shows no ownership."
+        },
+        {
+          "text": "\"I'd say I already know it so they don't worry.\"",
+          "why": "Incorrect. Pretending expertise damages trust once the gap shows up."
+        },
+        {
+          "text": "Be honest about the gap, then outline a plan: read the team's existing code and docs, build a small working slice, ask for a code review or pairing, and iterate",
+          "why": "Correct. It shows honesty, initiative and a realistic way of learning while still delivering."
+        }
+      ],
+      "correct": 3,
+      "explanation": "Interviewers look for honesty plus a concrete learning plan. Mention how you would reduce risk: small increments, tests and early feedback."
+    },
+    {
+      "id": "react-007",
+      "topic": "react",
+      "difficulty": "advanced",
+      "kind": "code",
+      "prompt": "A user types into the input and then clicks the button. What happens to the text they typed?",
+      "code": "function Parent() {\n  const [n, setN] = useState(0);\n  const Child = () => <input />;\n\n  return (\n    <>\n      <button onClick={() => setN(n + 1)}>{n}</button>\n      <Child />\n    </>\n  );\n}",
+      "options": [
+        {
+          "text": "It is kept, because inputs always preserve their value",
+          "why": "Incorrect. Only if React keeps the same component instance, which it does not here."
+        },
+        {
+          "text": "It is lost: the input is reset every time the button is clicked",
+          "why": "Correct. Child is defined inside Parent, so each render creates a new component type. React unmounts the old subtree and mounts a new one, discarding the DOM state."
+        },
+        {
+          "text": "It is kept, because the button only changes n",
+          "why": "Incorrect. The state change causes Parent to re-render, which creates a new Child function."
+        },
+        {
+          "text": "React throws an error about defining a component inside a component",
+          "why": "Incorrect. There is no error; it silently causes the remounting and a performance cost."
+        }
+      ],
+      "correct": 1,
+      "explanation": "Never define components inside other components. Declare Child at module level (or pass what it needs as props) so its identity is stable across renders."
+    },
+    {
+      "id": "react-008",
+      "topic": "react",
+      "difficulty": "advanced",
+      "kind": "scenario",
+      "prompt": "A search box filters a list of 10,000 rows on every keystroke. Typing feels laggy because the expensive list render blocks the input. What is the best React-native approach?",
+      "options": [
+        {
+          "text": "Wrap the onChange handler in setTimeout(…, 0)",
+          "why": "Incorrect. This only delays the same blocking work; the render is still done in one go."
+        },
+        {
+          "text": "Store the text in a ref so nothing re-renders",
+          "why": "Incorrect. The list would stop updating, and the input would no longer be controlled."
+        },
+        {
+          "text": "Turn off concurrent rendering",
+          "why": "Incorrect. Concurrent features are what let React keep the input responsive."
+        },
+        {
+          "text": "Keep the input state urgent and feed the list from useDeferredValue (or wrap the list update in startTransition) so React can interrupt the heavy render",
+          "why": "Correct. The input stays responsive while the slow list update is treated as lower priority. Memoizing rows or virtualizing the list complements it."
+        }
+      ],
+      "correct": 3,
+      "explanation": "Use transitions or deferred values to separate urgent updates (typing) from non-urgent ones (filtering a big list), and reduce the work with memoization or list virtualization."
+    },
+    {
+      "id": "react-009",
+      "topic": "react",
+      "difficulty": "advanced",
+      "kind": "concept",
+      "prompt": "In development with StrictMode, a useEffect runs its setup and cleanup an extra time on mount. What is the right way to treat this?",
+      "options": [
+        {
+          "text": "Treat it as a check that the effect has a proper cleanup; if the effect breaks, fix it by making the cleanup symmetrical to the setup",
+          "why": "Correct. React intentionally mounts, unmounts and remounts to expose effects that leak resources or assume running once."
+        },
+        {
+          "text": "Remove StrictMode, since it is a React bug",
+          "why": "Incorrect. It is intentional and development-only; removing it hides real problems."
+        },
+        {
+          "text": "Add a ref flag so the effect runs only once",
+          "why": "Incorrect. This works around the check instead of fixing missing cleanup, and breaks in real remounts."
+        },
+        {
+          "text": "Expect the same double run in production",
+          "why": "Incorrect. The extra run only happens in development."
+        }
+      ],
+      "correct": 0,
+      "explanation": "Write effects so that setup, cleanup, setup behaves like a single setup (unsubscribe, abort fetches, clear timers). Then remounts, Fast Refresh and future React features are safe."
+    },
+    {
+      "id": "typescript-005",
+      "topic": "typescript",
+      "difficulty": "advanced",
+      "kind": "code",
+      "prompt": "Later, someone adds { kind: \"triangle\"; b: number; h: number } to Shape but forgets to update area. What does the compiler do?",
+      "code": "type Shape =\n  | { kind: \"circle\"; r: number }\n  | { kind: \"square\"; s: number };\n\nfunction area(sh: Shape): number {\n  switch (sh.kind) {\n    case \"circle\":\n      return Math.PI * sh.r ** 2;\n    case \"square\":\n      return sh.s ** 2;\n    default: {\n      const _exhaustive: never = sh;\n      return _exhaustive;\n    }\n  }\n}",
+      "options": [
+        {
+          "text": "Nothing; the function silently returns undefined for triangles",
+          "why": "Incorrect. The never check exists precisely to prevent this."
+        },
+        {
+          "text": "It reports an error only when area is called with a triangle at runtime",
+          "why": "Incorrect. TypeScript reports it at compile time, not at runtime."
+        },
+        {
+          "text": "It reports an error on the never assignment, because sh is no longer exhausted in the default branch",
+          "why": "Correct. In default, sh is narrowed to the triangle type, which is not assignable to never, so the missing case is caught at compile time."
+        },
+        {
+          "text": "It automatically generates a case for triangle",
+          "why": "Incorrect. TypeScript never writes code for you."
+        }
+      ],
+      "correct": 2,
+      "explanation": "Assigning the leftover value to never gives an exhaustiveness check for discriminated unions: adding a variant forces you to handle it everywhere."
+    },
+    {
+      "id": "typescript-006",
+      "topic": "typescript",
+      "difficulty": "advanced",
+      "kind": "concept",
+      "prompt": "What advantage does const routes = { home: \"/\", about: \"/about\" } satisfies Record<string, string> have over annotating it as const routes: Record<string, string>?",
+      "options": [
+        {
+          "text": "It still validates the shape, but keeps the precise inferred type, so routes.home autocompletes and routes.hom is an error",
+          "why": "Correct. With the annotation the type widens to Record<string, string>, so any key is allowed and typos are not caught."
+        },
+        {
+          "text": "satisfies validates the value at runtime",
+          "why": "Incorrect. It is purely a compile-time check and emits no code."
+        },
+        {
+          "text": "It is the same as a type assertion (as Record<string, string>)",
+          "why": "Incorrect. An assertion overrides the checker; satisfies verifies the value matches."
+        },
+        {
+          "text": "It makes every property optional",
+          "why": "Incorrect. It does not change which properties exist or whether they are optional."
+        }
+      ],
+      "correct": 0,
+      "explanation": "satisfies checks that a value conforms to a type without widening the value's inferred type. It is useful for config objects and lookup tables."
+    },
+    {
+      "id": "testing-005",
+      "topic": "testing",
+      "difficulty": "advanced",
+      "kind": "scenario",
+      "prompt": "Your Jest suite is green, yet a production bug appears: the real API renamed a field, but every test mocks the API client module with the old shape. How do you reduce this risk?",
+      "options": [
+        {
+          "text": "Mock even more modules so that tests are isolated",
+          "why": "Incorrect. More mocking increases the gap between tests and reality."
+        },
+        {
+          "text": "Delete the tests that use mocks",
+          "why": "Incorrect. That removes valuable fast feedback instead of making the mocks trustworthy."
+        },
+        {
+          "text": "Snapshot the mock data so it never changes",
+          "why": "Incorrect. A frozen mock is exactly what let the drift go unnoticed."
+        },
+        {
+          "text": "Mock at the network boundary (for example with MSW) using responses typed or validated against the API schema, and keep a few end-to-end tests against a real backend",
+          "why": "Correct. The real client code runs in tests, and shared types or schema validation make drift visible."
+        }
+      ],
+      "correct": 3,
+      "explanation": "Over-mocking verifies your assumptions, not the integration. Keep mocks close to the network and tied to the real contract, and cover the critical paths end to end."
+    },
+    {
+      "id": "testing-006",
+      "topic": "testing",
+      "difficulty": "advanced",
+      "kind": "scenario",
+      "prompt": "Your Cypress suite takes 40 minutes in CI, and most tests log in through the UI before doing anything. What is the best way to speed it up without losing coverage?",
+      "options": [
+        {
+          "text": "Delete half of the specs",
+          "why": "Incorrect. That reduces coverage rather than the cost of the tests."
+        },
+        {
+          "text": "Log in programmatically (cy.request plus cy.session), run specs in parallel across CI machines, and move logic-level checks down to Jest",
+          "why": "Correct. It removes repeated slow steps, shortens the wall-clock time, and pushes tests to the cheapest level that can verify them."
+        },
+        {
+          "text": "Add cy.wait() calls to make tests more stable",
+          "why": "Incorrect. Extra fixed waits make the suite slower, not faster."
+        },
+        {
+          "text": "Run the suite only once per week",
+          "why": "Incorrect. It delays feedback, so bugs will be found much later."
+        }
+      ],
+      "correct": 1,
+      "explanation": "Use the UI for what only the UI can test. Authenticate through the API, cache the session, parallelize across machines and follow the testing pyramid."
+    },
+    {
+      "id": "graphql-005",
+      "topic": "graphql",
+      "difficulty": "advanced",
+      "kind": "scenario",
+      "prompt": "After a createTodo mutation succeeds, the new todo does not appear in the list rendered by the todos query, though it exists on the server. What is the correct fix with Apollo Client?",
+      "options": [
+        {
+          "text": "Nothing; Apollo adds every created entity to all lists automatically",
+          "why": "Incorrect. It cannot know which list fields should include the new object."
+        },
+        {
+          "text": "Call window.location.reload() after each mutation",
+          "why": "Incorrect. This discards the app state and defeats the purpose of the client cache."
+        },
+        {
+          "text": "Update the cache in the mutation's update function (for example with cache.modify on the todos field) or use refetchQueries",
+          "why": "Correct. Apollo stores the new entity, but it does not know that it belongs in the list field of an existing query."
+        },
+        {
+          "text": "Turn the mutation into a query",
+          "why": "Incorrect. A query would not create the todo."
+        }
+      ],
+      "correct": 2,
+      "explanation": "Normalized caching updates existing entities by id, but additions and removals to list fields need to be written explicitly with update, cache.modify or a refetch."
+    },
+    {
+      "id": "graphql-006",
+      "topic": "graphql",
+      "difficulty": "advanced",
+      "kind": "concept",
+      "prompt": "What does the optimisticResponse option of an Apollo mutation do?",
+      "options": [
+        {
+          "text": "It immediately writes a predicted result to a temporary cache layer so the UI updates at once, and it is rolled back or replaced when the real response arrives",
+          "why": "Correct. Users see instant feedback, and failures roll back cleanly."
+        },
+        {
+          "text": "It makes the mutation run faster on the server",
+          "why": "Incorrect. The server is unaffected; only the client UI is."
+        },
+        {
+          "text": "It automatically retries failed mutations",
+          "why": "Incorrect. Retries are configured separately, with a retry link."
+        },
+        {
+          "text": "It stores the result in localStorage for next time",
+          "why": "Incorrect. It is a temporary in-memory layer, not persistence."
+        }
+      ],
+      "correct": 0,
+      "explanation": "Optimistic updates improve perceived performance. Provide a realistic response, including __typename and id, so the cache can apply it to the right entity."
+    },
+    {
+      "id": "build-tooling-004",
+      "topic": "build-tooling",
+      "difficulty": "advanced",
+      "kind": "concept",
+      "prompt": "Which conditions help Webpack tree-shake unused exports from a library?",
+      "options": [
+        {
+          "text": "The library uses require() calls, since they are evaluated dynamically",
+          "why": "Incorrect. CommonJS is hard to analyze statically, so it usually blocks tree shaking."
+        },
+        {
+          "text": "It happens automatically in development mode with no setup",
+          "why": "Incorrect. Dead-code elimination is mostly a production optimization."
+        },
+        {
+          "text": "Tree shaking only removes unused CSS",
+          "why": "Incorrect. It applies to JavaScript modules and exports."
+        },
+        {
+          "text": "The library uses ES module syntax (static import/export), is built in production mode, and declares \"sideEffects\": false (or a list of files with side effects) in package.json",
+          "why": "Correct. Static syntax lets Webpack see which exports are used, and sideEffects tells it which unused modules are safe to drop."
+        }
+      ],
+      "correct": 3,
+      "explanation": "Tree shaking relies on static ES module analysis. Prefer ESM builds of libraries, avoid import side effects, and verify the result with a bundle analyzer."
+    },
+    {
+      "id": "build-tooling-005",
+      "topic": "build-tooling",
+      "difficulty": "advanced",
+      "kind": "scenario",
+      "prompt": "A commit passes in staging, but the same commit breaks after the production deploy. Investigation shows production rebuilt the app and installed slightly newer dependency versions. How should the Jenkins or GitHub Actions pipeline change?",
+      "options": [
+        {
+          "text": "Rebuild in every environment so each gets the freshest dependencies",
+          "why": "Incorrect. This is how the environments diverged in the first place."
+        },
+        {
+          "text": "Build once with a lockfile (npm ci), store the artifact, and promote that same artifact through staging and production",
+          "why": "Correct. What you tested is exactly what you ship, with reproducible dependency versions."
+        },
+        {
+          "text": "Skip staging and deploy straight to production",
+          "why": "Incorrect. It removes the safety net instead of making it reliable."
+        },
+        {
+          "text": "Ask developers to deploy manually from their laptops",
+          "why": "Incorrect. Manual deploys are less reproducible and not auditable."
+        }
+      ],
+      "correct": 1,
+      "explanation": "Reproducible pipelines build an immutable artifact once from locked dependencies and promote it between environments, changing only configuration."
+    },
+    {
+      "id": "ux-analytics-004",
+      "topic": "ux-analytics",
+      "difficulty": "advanced",
+      "kind": "scenario",
+      "prompt": "After two days, an A/B test with about 200 users per variant shows variant B has a 4% higher click-through rate, and a stakeholder wants to ship it now. What is the best response?",
+      "options": [
+        {
+          "text": "Check that the pre-planned sample size and statistical significance are reached, run through at least a full weekly cycle, and review guardrail metrics before deciding",
+          "why": "Correct. Small early samples are noisy, behavior varies by weekday, and a win on one metric can hide losses elsewhere."
+        },
+        {
+          "text": "Ship it, since any positive difference means B is better",
+          "why": "Incorrect. A small, early difference is often just noise."
+        },
+        {
+          "text": "Check the p-value every day and stop the moment it dips under 0.05",
+          "why": "Incorrect. Repeatedly peeking and stopping early inflates false positives."
+        },
+        {
+          "text": "Discard the test because 200 users is too few to ever learn anything",
+          "why": "Incorrect. You can learn from it, but only by planning enough sample size and duration."
+        }
+      ],
+      "correct": 0,
+      "explanation": "Decide sample size and duration up front, avoid peeking, cover full usage cycles and watch guardrail metrics such as errors, latency and conversion downstream."
+    },
+    {
+      "id": "fullstack-aws-004",
+      "topic": "fullstack-aws",
+      "difficulty": "advanced",
+      "kind": "scenario",
+      "prompt": "Your React app calls an API Gateway and Lambda endpoint from another origin and the browser console shows a CORS error, yet the same request works with curl. What is the correct fix?",
+      "options": [
+        {
+          "text": "Set Access-Control-Allow-Origin in the headers of the frontend request",
+          "why": "Incorrect. That is a response header; the browser ignores it on requests."
+        },
+        {
+          "text": "Disable CORS in the user's browser",
+          "why": "Incorrect. You cannot ask every user to do that, and it is unsafe."
+        },
+        {
+          "text": "Make the API answer the OPTIONS preflight and return the proper Access-Control-Allow-Origin, -Methods and -Headers for your frontend's origin",
+          "why": "Correct. Browsers enforce CORS, so the server must opt in; curl does not enforce it."
+        },
+        {
+          "text": "Switch the endpoint from POST to GET",
+          "why": "Incorrect. CORS applies to cross-origin GET too; the server still has to allow the origin."
+        }
+      ],
+      "correct": 2,
+      "explanation": "CORS is a browser-enforced policy configured on the server (API Gateway or Lambda). Allow only the specific origins, methods and headers that you need."
+    },
+    {
+      "id": "fullstack-aws-005",
+      "topic": "fullstack-aws",
+      "difficulty": "advanced",
+      "kind": "scenario",
+      "prompt": "On a slow connection, users double-submit a payment form and some are charged twice because the client retries POST /payments after a timeout. What is the standard backend solution?",
+      "options": [
+        {
+          "text": "Ask users to never click twice",
+          "why": "Incorrect. You cannot rely on user behavior, and automatic retries would still happen."
+        },
+        {
+          "text": "Increase the client timeout to infinity",
+          "why": "Incorrect. Requests would hang forever, and failures would still be ambiguous."
+        },
+        {
+          "text": "Change the payment endpoint to GET so that it can be retried",
+          "why": "Incorrect. GET must be safe and not change data; this breaks HTTP semantics and caching."
+        },
+        {
+          "text": "Require an idempotency key: the client sends a unique key per payment attempt, and the server stores the result and returns it for repeated requests with the same key",
+          "why": "Correct. Retries become safe because the operation is applied only once."
+        }
+      ],
+      "correct": 3,
+      "explanation": "Make non-idempotent operations safe to retry with idempotency keys, ideally stored with a unique constraint so that concurrent duplicates are also rejected."
+    },
+    {
+      "id": "behavioral-004",
+      "topic": "behavioral",
+      "difficulty": "advanced",
+      "kind": "behavioral",
+      "prompt": "\"Tell me about a mistake of yours that reached production.\" Which answer is strongest?",
+      "options": [
+        {
+          "text": "Say you have never shipped a bug",
+          "why": "Incorrect. It is not credible and avoids the question."
+        },
+        {
+          "text": "Own it plainly, describe how you limited the impact, the root cause, and the specific change (a test, an alert or a process) that prevents it from happening again",
+          "why": "Correct. It shows accountability, calm incident handling and a learning mindset."
+        },
+        {
+          "text": "Explain that a teammate's code review missed it",
+          "why": "Incorrect. Blaming others signals a lack of ownership."
+        },
+        {
+          "text": "Describe it vaguely as \"a small issue\" without detail",
+          "why": "Incorrect. Without details there is nothing to evaluate and it can come across as evasive."
+        }
+      ],
+      "correct": 1,
+      "explanation": "Use a real example. Spend most of the answer on the response and what changed afterwards, not on the failure itself."
+    }
+  ]
+}
