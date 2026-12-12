@@ -1,0 +1,855 @@
+{
+  "slug": "inec-gestor-proyectos-informaticos",
+  "title": {
+    "en": "IT Project Manager",
+    "es": "Gestor de proyectos informáticos"
+  },
+  "company": "INEC",
+  "location": "Costa Rica",
+  "sourceUrl": "https://stinecdtiprod01.blob.core.windows.net/inec/admin.inec.cr/2026-10/adReHumCONCURSOSMIXTOSN245al247.pdf",
+  "generatedAt": "2026-12-12",
+  "topics": [
+    { "id": "team-leadership", "label": { "en": "Team leadership & coordination", "es": "Liderazgo y coordinación de equipos" } },
+    { "id": "project-management", "label": { "en": "Agile & traditional project management", "es": "Gestión de proyectos ágil y tradicional" } },
+    { "id": "risk-decisions", "label": { "en": "Risks, decisions & impediments", "es": "Riesgos, decisiones e impedimentos" } },
+    { "id": "dotnet-architecture", "label": { "en": ".NET 8+, architectures & Web APIs", "es": ".NET 8+, arquitecturas y Web APIs" } },
+    { "id": "android-uiux", "label": { "en": "Android & UI/UX", "es": "Android y UI/UX" } },
+    { "id": "databases", "label": { "en": "SQL Server & PostgreSQL", "es": "SQL Server y PostgreSQL" } },
+    { "id": "devops-security", "label": { "en": "Git, Azure DevOps & security", "es": "Git, Azure DevOps y seguridad" } }
+  ],
+  "questions": [
+    {
+      "id": "team-leadership-001",
+      "topic": "team-leadership",
+      "difficulty": "beginner",
+      "kind": "concept",
+      "prompt": {
+        "en": "When you assign a task to a developer, which information matters most for it to be delivered as expected?",
+        "es": "Al asignar una tarea a una persona desarrolladora, ¿qué información es más importante para que se entregue como se espera?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "A step-by-step description of every line of code to write",
+            "es": "Una descripción paso a paso de cada línea de código que debe escribir"
+          },
+          "why": {
+            "en": "Incorrect. That is micromanagement: it wastes your time and removes the developer's ownership of the solution.",
+            "es": "Incorrecto. Eso es microgestión: te quita tiempo y le quita a la persona la responsabilidad sobre la solución."
+          }
+        },
+        {
+          "text": {
+            "en": "The goal, the acceptance criteria, the priority and the expected date",
+            "es": "El objetivo, los criterios de aceptación, la prioridad y la fecha esperada"
+          },
+          "why": {
+            "en": "Correct. It states what \"done\" means and leaves the developer room to decide how to build it.",
+            "es": "Correcto. Define qué significa \"terminado\" y deja que la persona decida cómo construirlo."
+          }
+        },
+        {
+          "text": {
+            "en": "Only the task title, so the developer can interpret it freely",
+            "es": "Solo el título de la tarea, para que la persona lo interprete con libertad"
+          },
+          "why": {
+            "en": "Incorrect. Without criteria, each person assumes something different and rework follows.",
+            "es": "Incorrecto. Sin criterios, cada quien supone algo distinto y después hay que rehacer el trabajo."
+          }
+        },
+        {
+          "text": {
+            "en": "The hours each teammate spent on similar tasks, to compare performance",
+            "es": "Las horas que cada integrante dedicó a tareas parecidas, para comparar el rendimiento"
+          },
+          "why": {
+            "en": "Incorrect. Comparing people does not clarify the work and damages collaboration.",
+            "es": "Incorrecto. Comparar personas no aclara el trabajo y daña la colaboración."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "A good assignment makes the outcome verifiable (goal and acceptance criteria) and places it in context (priority and date). The method stays with whoever does the work.",
+        "es": "Una buena asignación hace que el resultado se pueda verificar (objetivo y criterios de aceptación) y lo pone en contexto (prioridad y fecha). El cómo queda en manos de quien hace el trabajo."
+      }
+    },
+    {
+      "id": "team-leadership-002",
+      "topic": "team-leadership",
+      "difficulty": "beginner",
+      "kind": "behavioral",
+      "prompt": {
+        "en": "Two developers on your team keep arguing about how to implement a feature, and the work has stalled. What do you do first?",
+        "es": "Dos personas desarrolladoras de tu equipo discuten sin parar sobre cómo implementar una funcionalidad, y el trabajo está detenido. ¿Qué haces primero?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Pick the proposal of the more senior developer and close the discussion",
+            "es": "Elegir la propuesta de la persona con más experiencia y cerrar la discusión"
+          },
+          "why": {
+            "en": "Incorrect. Seniority is not a technical argument, and the other person will likely disengage.",
+            "es": "Incorrecto. La antigüedad no es un argumento técnico y probablemente la otra persona se desentienda."
+          }
+        },
+        {
+          "text": {
+            "en": "Wait a few days for them to sort it out on their own",
+            "es": "Esperar unos días a que lo resuelvan por su cuenta"
+          },
+          "why": {
+            "en": "Incorrect. The work is already stalled; waiting raises the cost and the tension.",
+            "es": "Incorrecto. El trabajo ya está detenido; esperar aumenta el costo y la tensión."
+          }
+        },
+        {
+          "text": {
+            "en": "Meet with both, agree on the criteria that matter and compare the options against them",
+            "es": "Reunirte con ambas, acordar los criterios que importan y comparar las opciones con ellos"
+          },
+          "why": {
+            "en": "Correct. It moves the discussion from who is right to which option meets the need, with a clear path to a decision.",
+            "es": "Correcto. Cambia la discusión de quién tiene la razón a qué opción cumple la necesidad, con un camino claro hacia la decisión."
+          }
+        },
+        {
+          "text": {
+            "en": "Reassign the feature to a third developer",
+            "es": "Reasignar la funcionalidad a una tercera persona"
+          },
+          "why": {
+            "en": "Incorrect. It avoids the conflict instead of resolving it, and it will come back on the next feature.",
+            "es": "Incorrecto. Evita el conflicto en lugar de resolverlo, y volverá en la siguiente funcionalidad."
+          }
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Facilitating means helping the team decide with shared criteria (maintainability, deadline, risk). You step in to decide only if they still cannot agree.",
+        "es": "Facilitar es ayudar al equipo a decidir con criterios compartidos (mantenibilidad, plazo, riesgo). Solo decides tú si aun así no logran ponerse de acuerdo."
+      }
+    },
+    {
+      "id": "team-leadership-003",
+      "topic": "team-leadership",
+      "difficulty": "beginner",
+      "kind": "scenario",
+      "prompt": {
+        "en": "A developer who just joined your team has to deliver their first change in a system they do not know. What is the best way to support them?",
+        "es": "Una persona que acaba de incorporarse a tu equipo debe entregar su primer cambio en un sistema que no conoce. ¿Cuál es la mejor forma de apoyarla?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Give them the most critical pending task so they learn quickly",
+            "es": "Darle la tarea pendiente más crítica para que aprenda rápido"
+          },
+          "why": {
+            "en": "Incorrect. It puts both the delivery and the person's confidence at risk.",
+            "es": "Incorrecto. Pone en riesgo tanto la entrega como la confianza de la persona."
+          }
+        },
+        {
+          "text": {
+            "en": "Ask them to read all the documentation before touching the code",
+            "es": "Pedirle que lea toda la documentación antes de tocar el código"
+          },
+          "why": {
+            "en": "Incorrect. Reading without practice is slow to absorb, and documentation is rarely complete.",
+            "es": "Incorrecto. Leer sin practicar se asimila despacio, y la documentación rara vez está completa."
+          }
+        },
+        {
+          "text": {
+            "en": "Let them work alone and review the result at the deadline",
+            "es": "Dejar que trabaje sola y revisar el resultado en la fecha límite"
+          },
+          "why": {
+            "en": "Incorrect. Problems would surface too late to correct them.",
+            "es": "Incorrecto. Los problemas aparecerían demasiado tarde para corregirlos."
+          }
+        },
+        {
+          "text": {
+            "en": "Give them a small, well-defined task and a teammate to consult, with an early check-in",
+            "es": "Asignarle una tarea pequeña y bien definida y alguien a quien consultar, con una revisión temprana"
+          },
+          "why": {
+            "en": "Correct. It gets a real delivery quickly, at low risk and with fast feedback.",
+            "es": "Correcto. Se logra una entrega real pronto, con poco riesgo y retroalimentación rápida."
+          }
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Onboarding works best with a bounded first task, a named person for questions and feedback early enough to adjust.",
+        "es": "La incorporación funciona mejor con una primera tarea acotada, una persona de referencia para las dudas y retroalimentación a tiempo para ajustar."
+      }
+    },
+    {
+      "id": "project-management-001",
+      "topic": "project-management",
+      "difficulty": "beginner",
+      "kind": "concept",
+      "prompt": {
+        "en": "In Scrum, who is accountable for ordering the Product Backlog?",
+        "es": "En Scrum, ¿quién es responsable de ordenar el Product Backlog?"
+      },
+      "options": [
+        {
+          "text": { "en": "The Scrum Master", "es": "La persona Scrum Master" },
+          "why": {
+            "en": "Incorrect. The Scrum Master is accountable for the team's effectiveness with Scrum, not for product priorities.",
+            "es": "Incorrecto. La persona Scrum Master responde por la efectividad del equipo con Scrum, no por las prioridades del producto."
+          }
+        },
+        {
+          "text": { "en": "The Developers, by vote", "es": "Las personas desarrolladoras, por votación" },
+          "why": {
+            "en": "Incorrect. Developers size the work and plan the Sprint, but they do not own the backlog order.",
+            "es": "Incorrecto. Estiman el trabajo y planifican el Sprint, pero no son responsables del orden del backlog."
+          }
+        },
+        {
+          "text": { "en": "The Product Owner", "es": "La persona Product Owner" },
+          "why": {
+            "en": "Correct. Ordering the backlog to maximize value is part of the Product Owner's accountability.",
+            "es": "Correcto. Ordenar el backlog para maximizar el valor es parte de la responsabilidad del Product Owner."
+          }
+        },
+        {
+          "text": { "en": "Whichever stakeholder asks first", "es": "La parte interesada que lo pida primero" },
+          "why": {
+            "en": "Incorrect. Stakeholders give input, but order of arrival is not a priority criterion.",
+            "es": "Incorrecto. Las partes interesadas aportan insumos, pero el orden de llegada no es un criterio de prioridad."
+          }
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "The Scrum Guide gives the Product Owner, a single person, accountability for the Product Backlog, including its order.",
+        "es": "La Guía de Scrum asigna a la persona Product Owner, una sola, la responsabilidad del Product Backlog, incluido su orden."
+      }
+    },
+    {
+      "id": "project-management-002",
+      "topic": "project-management",
+      "difficulty": "beginner",
+      "kind": "concept",
+      "prompt": {
+        "en": "What does a Gantt chart mainly show?",
+        "es": "¿Qué muestra principalmente un diagrama de Gantt?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Tasks placed on a timeline, with their duration and dependencies",
+            "es": "Las tareas sobre una línea de tiempo, con su duración y dependencias"
+          },
+          "why": {
+            "en": "Correct. Each bar is a task over time, which makes overlaps, sequence and delays visible.",
+            "es": "Correcto. Cada barra es una tarea en el tiempo, lo que permite ver traslapes, secuencia y atrasos."
+          }
+        },
+        {
+          "text": {
+            "en": "The amount of work remaining in a Sprint, day by day",
+            "es": "La cantidad de trabajo que falta en un Sprint, día por día"
+          },
+          "why": {
+            "en": "Incorrect. That is a burndown chart.",
+            "es": "Incorrecto. Ese es un gráfico de burndown."
+          }
+        },
+        {
+          "text": {
+            "en": "The number of items in each workflow state and its limit",
+            "es": "La cantidad de elementos en cada estado del flujo y su límite"
+          },
+          "why": {
+            "en": "Incorrect. That describes a Kanban board with work-in-progress limits.",
+            "es": "Incorrecto. Eso describe un tablero Kanban con límites de trabajo en curso."
+          }
+        },
+        {
+          "text": {
+            "en": "The probability and impact of each project risk",
+            "es": "La probabilidad y el impacto de cada riesgo del proyecto"
+          },
+          "why": {
+            "en": "Incorrect. That is a risk matrix.",
+            "es": "Incorrecto. Esa es una matriz de riesgos."
+          }
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "A Gantt chart is a schedule view used mostly in predictive (traditional) planning to follow dates and dependencies.",
+        "es": "El diagrama de Gantt es una vista del cronograma, usada sobre todo en la planificación predictiva (tradicional) para seguir fechas y dependencias."
+      }
+    },
+    {
+      "id": "project-management-003",
+      "topic": "project-management",
+      "difficulty": "beginner",
+      "kind": "scenario",
+      "prompt": {
+        "en": "A project's requirements are still unclear and users expect to refine them as they see working software. Which approach fits best?",
+        "es": "Los requisitos de un proyecto aún no están claros y las personas usuarias esperan afinarlos conforme vean software funcionando. ¿Qué enfoque encaja mejor?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Waterfall, freezing all requirements before development starts",
+            "es": "Cascada, congelando todos los requisitos antes de empezar a desarrollar"
+          },
+          "why": {
+            "en": "Incorrect. Freezing unclear requirements postpones the discovery of mistakes to the end.",
+            "es": "Incorrecto. Congelar requisitos poco claros deja el descubrimiento de errores para el final."
+          }
+        },
+        {
+          "text": {
+            "en": "An iterative, agile approach with short cycles and frequent feedback",
+            "es": "Un enfoque ágil e iterativo, con ciclos cortos y retroalimentación frecuente"
+          },
+          "why": {
+            "en": "Correct. Short increments let users react early and let the team adjust the direction.",
+            "es": "Correcto. Los incrementos cortos permiten que las personas usuarias reaccionen pronto y que el equipo ajuste el rumbo."
+          }
+        },
+        {
+          "text": {
+            "en": "No planning, coding requests as they arrive",
+            "es": "Sin planificación, programando las solicitudes conforme lleguen"
+          },
+          "why": {
+            "en": "Incorrect. Agile still plans, just in shorter horizons.",
+            "es": "Incorrecto. Lo ágil también planifica, solo que en horizontes más cortos."
+          }
+        },
+        {
+          "text": {
+            "en": "Waiting until users can write a complete specification",
+            "es": "Esperar hasta que las personas usuarias puedan escribir una especificación completa"
+          },
+          "why": {
+            "en": "Incorrect. They need to see software to know what they want, so that specification may never arrive.",
+            "es": "Incorrecto. Necesitan ver software para saber qué quieren, así que esa especificación quizá nunca llegue."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "When uncertainty is high and feedback is valuable, adaptive approaches reduce risk by delivering and learning in small steps.",
+        "es": "Cuando la incertidumbre es alta y la retroalimentación es valiosa, los enfoques adaptativos reducen el riesgo al entregar y aprender en pasos pequeños."
+      }
+    },
+    {
+      "id": "risk-decisions-001",
+      "topic": "risk-decisions",
+      "difficulty": "beginner",
+      "kind": "concept",
+      "prompt": {
+        "en": "What is the difference between a risk and an issue?",
+        "es": "¿Cuál es la diferencia entre un riesgo y un problema (issue)?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "A risk is technical and an issue is administrative",
+            "es": "El riesgo es técnico y el problema es administrativo"
+          },
+          "why": {
+            "en": "Incorrect. Both can belong to any area.",
+            "es": "Incorrecto. Ambos pueden pertenecer a cualquier área."
+          }
+        },
+        {
+          "text": {
+            "en": "A risk might happen; an issue is already happening",
+            "es": "El riesgo podría ocurrir; el problema ya está ocurriendo"
+          },
+          "why": {
+            "en": "Correct. Risks are managed by anticipating them; issues need action now.",
+            "es": "Correcto. Los riesgos se gestionan anticipándose; los problemas requieren acción ya."
+          }
+        },
+        {
+          "text": {
+            "en": "They are synonyms used by different methodologies",
+            "es": "Son sinónimos usados por metodologías distintas"
+          },
+          "why": {
+            "en": "Incorrect. They are different concepts and are tracked differently.",
+            "es": "Incorrecto. Son conceptos distintos y se les da un seguimiento diferente."
+          }
+        },
+        {
+          "text": {
+            "en": "A risk is always serious and an issue is always minor",
+            "es": "El riesgo siempre es grave y el problema siempre es menor"
+          },
+          "why": {
+            "en": "Incorrect. Severity depends on the impact, not on which of the two it is.",
+            "es": "Incorrecto. La gravedad depende del impacto, no de cuál de los dos sea."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "A risk is an uncertain event that would affect the objectives if it occurred. Once it occurs, it becomes an issue.",
+        "es": "Un riesgo es un evento incierto que afectaría los objetivos si ocurriera. Cuando ocurre, pasa a ser un problema."
+      }
+    },
+    {
+      "id": "risk-decisions-002",
+      "topic": "risk-decisions",
+      "difficulty": "beginner",
+      "kind": "scenario",
+      "prompt": {
+        "en": "In the daily meeting, a developer says they have been blocked for two days waiting for access to a database. What should you do?",
+        "es": "En la reunión diaria, una persona desarrolladora dice que lleva dos días bloqueada esperando acceso a una base de datos. ¿Qué debes hacer?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Take ownership of getting the access: contact who grants it, follow up and escalate if needed",
+            "es": "Hacerte cargo de conseguir el acceso: contactar a quien lo otorga, dar seguimiento y escalar si hace falta"
+          },
+          "why": {
+            "en": "Correct. Removing impediments that the developer cannot solve is part of leading the team.",
+            "es": "Correcto. Eliminar los impedimentos que la persona no puede resolver es parte de liderar al equipo."
+          }
+        },
+        {
+          "text": {
+            "en": "Note it down and ask again next week",
+            "es": "Anotarlo y volver a preguntar la próxima semana"
+          },
+          "why": {
+            "en": "Incorrect. Two days are already lost and a week of waiting would multiply the delay.",
+            "es": "Incorrecto. Ya se perdieron dos días y esperar una semana multiplicaría el atraso."
+          }
+        },
+        {
+          "text": {
+            "en": "Suggest they borrow a teammate's credentials meanwhile",
+            "es": "Sugerirle que mientras tanto use las credenciales de otra persona del equipo"
+          },
+          "why": {
+            "en": "Incorrect. Sharing credentials breaks security and traceability.",
+            "es": "Incorrecto. Compartir credenciales rompe la seguridad y la trazabilidad."
+          }
+        },
+        {
+          "text": {
+            "en": "Spend the daily meeting troubleshooting the access with the whole team",
+            "es": "Dedicar la reunión diaria a resolver el acceso con todo el equipo"
+          },
+          "why": {
+            "en": "Incorrect. The daily is for coordination; handle the block right after with only those involved.",
+            "es": "Incorrecto. La reunión diaria es para coordinarse; el bloqueo se atiende justo después, solo con quienes corresponde."
+          }
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "An impediment needs an owner, follow-up and an escalation path. Also give the developer other useful work while it is resolved.",
+        "es": "Un impedimento necesita una persona responsable, seguimiento y una vía de escalamiento. Además, conviene darle a la persona otro trabajo útil mientras se resuelve."
+      }
+    },
+    {
+      "id": "risk-decisions-003",
+      "topic": "risk-decisions",
+      "difficulty": "beginner",
+      "kind": "behavioral",
+      "prompt": {
+        "en": "You realize that a date you committed to will not be met. How do you handle it?",
+        "es": "Te das cuenta de que no se va a cumplir una fecha que comprometiste. ¿Cómo lo manejas?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Ask the team to skip testing so the date can be kept",
+            "es": "Pedir al equipo que omita las pruebas para mantener la fecha"
+          },
+          "why": {
+            "en": "Incorrect. It trades a visible delay for hidden defects that cost more later.",
+            "es": "Incorrecto. Cambia un atraso visible por defectos ocultos que después cuestan más."
+          }
+        },
+        {
+          "text": {
+            "en": "Wait until the due date in case the team manages to catch up",
+            "es": "Esperar hasta la fecha límite por si el equipo logra recuperarse"
+          },
+          "why": {
+            "en": "Incorrect. It leaves stakeholders no time to react.",
+            "es": "Incorrecto. No les deja tiempo a las partes interesadas para reaccionar."
+          }
+        },
+        {
+          "text": {
+            "en": "Report it early, explaining the cause, the impact and the options",
+            "es": "Informarlo pronto, explicando la causa, el impacto y las opciones"
+          },
+          "why": {
+            "en": "Correct. Early notice with alternatives (reduce scope, add time) lets stakeholders decide.",
+            "es": "Correcto. Avisar a tiempo y con alternativas (reducir alcance, ampliar plazo) permite que las partes interesadas decidan."
+          }
+        },
+        {
+          "text": {
+            "en": "Explain afterwards which team member caused the delay",
+            "es": "Explicar después qué integrante del equipo causó el atraso"
+          },
+          "why": {
+            "en": "Incorrect. Blaming individuals solves nothing and destroys trust.",
+            "es": "Incorrecto. Culpar a personas no resuelve nada y destruye la confianza."
+          }
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Transparency protects trust: communicate as soon as you have evidence, and bring options instead of only the bad news.",
+        "es": "La transparencia protege la confianza: comunica en cuanto tengas evidencia y lleva opciones, no solo la mala noticia."
+      }
+    },
+    {
+      "id": "dotnet-architecture-001",
+      "topic": "dotnet-architecture",
+      "difficulty": "beginner",
+      "kind": "concept",
+      "prompt": {
+        "en": "In the Model-View-Controller (MVC) pattern, what is the controller's job?",
+        "es": "En el patrón Modelo-Vista-Controlador (MVC), ¿cuál es la función del controlador?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "To store the data and the business rules",
+            "es": "Guardar los datos y las reglas de negocio"
+          },
+          "why": {
+            "en": "Incorrect. That is the role of the model.",
+            "es": "Incorrecto. Esa es la función del modelo."
+          }
+        },
+        {
+          "text": {
+            "en": "To draw the HTML the user sees",
+            "es": "Dibujar el HTML que ve la persona usuaria"
+          },
+          "why": {
+            "en": "Incorrect. That is the role of the view.",
+            "es": "Incorrecto. Esa es la función de la vista."
+          }
+        },
+        {
+          "text": {
+            "en": "To manage the database connection pool",
+            "es": "Administrar el pool de conexiones a la base de datos"
+          },
+          "why": {
+            "en": "Incorrect. The data provider and its libraries take care of pooling.",
+            "es": "Incorrecto. Del pool se encargan el proveedor de datos y sus bibliotecas."
+          }
+        },
+        {
+          "text": {
+            "en": "To receive the request, coordinate the model and choose the response",
+            "es": "Recibir la solicitud, coordinar el modelo y elegir la respuesta"
+          },
+          "why": {
+            "en": "Correct. The controller is the intermediary between user input, the model and the view.",
+            "es": "Correcto. El controlador es el intermediario entre la entrada de la persona usuaria, el modelo y la vista."
+          }
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "MVC separates responsibilities: the model holds data and rules, the view presents, and the controller handles each request.",
+        "es": "MVC separa responsabilidades: el modelo contiene datos y reglas, la vista presenta y el controlador atiende cada solicitud."
+      }
+    },
+    {
+      "id": "dotnet-architecture-002",
+      "topic": "dotnet-architecture",
+      "difficulty": "beginner",
+      "kind": "code",
+      "prompt": {
+        "en": "In this .NET 8 minimal API, what does a GET to /items/5 return when no item has that id?",
+        "es": "En esta API mínima de .NET 8, ¿qué devuelve un GET a /items/5 cuando no existe un elemento con ese id?"
+      },
+      "code": "app.MapGet(\"/items/{id:int}\", async (int id, AppDbContext db) =>\n    await db.Items.FindAsync(id) is { } item\n        ? Results.Ok(item)\n        : Results.NotFound());",
+      "options": [
+        {
+          "text": { "en": "200 OK with an empty body", "es": "200 OK con el cuerpo vacío" },
+          "why": {
+            "en": "Incorrect. Results.Ok is only used when an item was found.",
+            "es": "Incorrecto. Results.Ok solo se usa cuando se encontró un elemento."
+          }
+        },
+        {
+          "text": { "en": "404 Not Found", "es": "404 Not Found" },
+          "why": {
+            "en": "Correct. FindAsync returns null, the pattern is { } does not match and Results.NotFound() runs.",
+            "es": "Correcto. FindAsync devuelve null, el patrón is { } no coincide y se ejecuta Results.NotFound()."
+          }
+        },
+        {
+          "text": { "en": "500 Internal Server Error", "es": "500 Internal Server Error" },
+          "why": {
+            "en": "Incorrect. FindAsync does not throw when there is no match; it returns null.",
+            "es": "Incorrecto. FindAsync no lanza una excepción cuando no hay coincidencias; devuelve null."
+          }
+        },
+        {
+          "text": { "en": "400 Bad Request", "es": "400 Bad Request" },
+          "why": {
+            "en": "Incorrect. The request is valid: 5 satisfies the int route constraint.",
+            "es": "Incorrecto. La solicitud es válida: 5 cumple la restricción int de la ruta."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "The pattern is { } matches any non-null value. When the lookup returns null, the endpoint answers 404, the standard status for a missing resource.",
+        "es": "El patrón is { } coincide con cualquier valor distinto de null. Cuando la búsqueda devuelve null, el endpoint responde 404, el estado estándar para un recurso inexistente."
+      }
+    },
+    {
+      "id": "android-uiux-001",
+      "topic": "android-uiux",
+      "difficulty": "beginner",
+      "kind": "concept",
+      "prompt": {
+        "en": "Which statement best describes the difference between UX and UI?",
+        "es": "¿Qué afirmación describe mejor la diferencia entre UX y UI?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "UX is the whole experience of reaching a goal; UI is the visible elements you interact with",
+            "es": "UX es toda la experiencia para lograr un objetivo; UI son los elementos visibles con los que se interactúa"
+          },
+          "why": {
+            "en": "Correct. The interface is one part of the experience, which also includes flow, speed and clarity.",
+            "es": "Correcto. La interfaz es una parte de la experiencia, que además incluye el flujo, la rapidez y la claridad."
+          }
+        },
+        {
+          "text": {
+            "en": "UX applies to web apps and UI to mobile apps",
+            "es": "UX se aplica a aplicaciones web y UI a aplicaciones móviles"
+          },
+          "why": {
+            "en": "Incorrect. Both apply to any platform.",
+            "es": "Incorrecto. Ambos se aplican a cualquier plataforma."
+          }
+        },
+        {
+          "text": {
+            "en": "UX is the job of developers and UI the job of testers",
+            "es": "UX es tarea de desarrollo y UI es tarea de pruebas"
+          },
+          "why": {
+            "en": "Incorrect. Both are design disciplines that involve the whole team.",
+            "es": "Incorrecto. Ambas son disciplinas de diseño en las que participa todo el equipo."
+          }
+        },
+        {
+          "text": {
+            "en": "They are the same thing with two names",
+            "es": "Son lo mismo con dos nombres"
+          },
+          "why": {
+            "en": "Incorrect. A good-looking interface can still offer a frustrating experience.",
+            "es": "Incorrecto. Una interfaz bonita puede ofrecer una experiencia frustrante."
+          }
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "UI is what the user sees and touches; UX is how well the product lets them do what they came to do.",
+        "es": "La UI es lo que la persona ve y toca; la UX es qué tan bien el producto le permite hacer lo que vino a hacer."
+      }
+    },
+    {
+      "id": "databases-001",
+      "topic": "databases",
+      "difficulty": "beginner",
+      "kind": "code",
+      "prompt": {
+        "en": "What does this query return? It works in both SQL Server and PostgreSQL.",
+        "es": "¿Qué devuelve esta consulta? Funciona en SQL Server y en PostgreSQL."
+      },
+      "code": "SELECT department_id, COUNT(*) AS total\nFROM employees\nGROUP BY department_id\nHAVING COUNT(*) > 5;",
+      "options": [
+        {
+          "text": {
+            "en": "The first five employees of each department",
+            "es": "Los primeros cinco empleados de cada departamento"
+          },
+          "why": {
+            "en": "Incorrect. The query returns one aggregated row per department, not employee rows.",
+            "es": "Incorrecto. La consulta devuelve una fila agregada por departamento, no filas de empleados."
+          }
+        },
+        {
+          "text": {
+            "en": "Every employee whose department id is greater than 5",
+            "es": "Cada empleado cuyo id de departamento es mayor que 5"
+          },
+          "why": {
+            "en": "Incorrect. The condition applies to the row count, not to department_id.",
+            "es": "Incorrecto. La condición se aplica al conteo de filas, no a department_id."
+          }
+        },
+        {
+          "text": {
+            "en": "The departments with more than five employees, with their count",
+            "es": "Los departamentos con más de cinco empleados, con su cantidad"
+          },
+          "why": {
+            "en": "Correct. GROUP BY builds one group per department and HAVING keeps the groups with more than five rows.",
+            "es": "Correcto. GROUP BY arma un grupo por departamento y HAVING conserva los grupos con más de cinco filas."
+          }
+        },
+        {
+          "text": {
+            "en": "An error, because COUNT(*) cannot be used to filter",
+            "es": "Un error, porque COUNT(*) no se puede usar para filtrar"
+          },
+          "why": {
+            "en": "Incorrect. Aggregates cannot go in WHERE, but they are valid in HAVING.",
+            "es": "Incorrecto. Las funciones de agregación no pueden ir en WHERE, pero sí en HAVING."
+          }
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "WHERE filters rows before grouping; HAVING filters the groups after aggregation.",
+        "es": "WHERE filtra filas antes de agrupar; HAVING filtra los grupos después de agregar."
+      }
+    },
+    {
+      "id": "devops-security-001",
+      "topic": "devops-security",
+      "difficulty": "beginner",
+      "kind": "concept",
+      "prompt": {
+        "en": "What is the main purpose of a pull request?",
+        "es": "¿Cuál es el propósito principal de un pull request?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "To download the latest changes from the remote repository",
+            "es": "Descargar los últimos cambios del repositorio remoto"
+          },
+          "why": {
+            "en": "Incorrect. That is git pull or git fetch.",
+            "es": "Incorrecto. Eso lo hacen git pull o git fetch."
+          }
+        },
+        {
+          "text": {
+            "en": "To propose changes so they are reviewed and validated before merging",
+            "es": "Proponer cambios para que se revisen y validen antes de integrarlos"
+          },
+          "why": {
+            "en": "Correct. It gathers review, discussion and automated checks in one place before the merge.",
+            "es": "Correcto. Reúne en un solo lugar la revisión, la discusión y las validaciones automáticas antes de integrar."
+          }
+        },
+        {
+          "text": {
+            "en": "To back up work that is not committed yet",
+            "es": "Respaldar el trabajo que aún no tiene commit"
+          },
+          "why": {
+            "en": "Incorrect. A pull request only includes committed changes that were pushed.",
+            "es": "Incorrecto. Un pull request solo incluye cambios con commit que ya se enviaron al remoto."
+          }
+        },
+        {
+          "text": {
+            "en": "To deploy the branch directly to production",
+            "es": "Desplegar la rama directamente a producción"
+          },
+          "why": {
+            "en": "Incorrect. Deployment is a pipeline task, not what a pull request is for.",
+            "es": "Incorrecto. El despliegue es tarea de un pipeline, no el fin de un pull request."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Pull requests are the team's quality gate: peers review the change and policies can require a passing build before merging.",
+        "es": "Los pull requests son el control de calidad del equipo: otras personas revisan el cambio y las políticas pueden exigir un build exitoso antes de integrar."
+      }
+    },
+    {
+      "id": "devops-security-002",
+      "topic": "devops-security",
+      "difficulty": "beginner",
+      "kind": "scenario",
+      "prompt": {
+        "en": "A developer accidentally pushed a database password to the Git repository. What is the most important first action?",
+        "es": "Alguien del equipo subió por error la contraseña de una base de datos al repositorio Git. ¿Cuál es la primera acción más importante?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Delete the line in a new commit",
+            "es": "Borrar la línea en un nuevo commit"
+          },
+          "why": {
+            "en": "Incorrect. The password stays readable in the history.",
+            "es": "Incorrecto. La contraseña sigue visible en el historial."
+          }
+        },
+        {
+          "text": {
+            "en": "Make the repository private and continue working",
+            "es": "Volver privado el repositorio y seguir trabajando"
+          },
+          "why": {
+            "en": "Incorrect. Anyone who already cloned it or has access still holds the password.",
+            "es": "Incorrecto. Quien ya lo clonó o tiene acceso conserva la contraseña."
+          }
+        },
+        {
+          "text": {
+            "en": "Rename the file that contains the password",
+            "es": "Cambiar el nombre del archivo que contiene la contraseña"
+          },
+          "why": {
+            "en": "Incorrect. Renaming changes nothing about the exposure.",
+            "es": "Incorrecto. Cambiar el nombre no reduce en nada la exposición."
+          }
+        },
+        {
+          "text": {
+            "en": "Change (rotate) the password right away",
+            "es": "Cambiar (rotar) la contraseña de inmediato"
+          },
+          "why": {
+            "en": "Correct. Only rotating it makes the leaked value useless. Cleaning the history comes afterwards.",
+            "es": "Correcto. Solo al rotarla el valor filtrado deja de servir. Limpiar el historial viene después."
+          }
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Treat any pushed secret as compromised: rotate it first, then remove it from the history and move it to a secret store.",
+        "es": "Considera comprometido cualquier secreto que llegó al repositorio: primero rótalo, después quítalo del historial y guárdalo en un almacén de secretos."
+      }
+    }
+  ]
+}
