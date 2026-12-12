@@ -1,6 +1,6 @@
 # SPEC 02 — Interfaz y preguntas en inglés y español
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-12
 > **Objetivo:** El usuario elige inglés o español con una bandera y todo el contenido de todas las pantallas cambia al instante, sin perder la sesión en curso.
@@ -90,22 +90,22 @@ El selector y cualquier cambio visual se diseñan con `/frontend-design` (regla 
 
 ## Criterios de aceptación
 
-- [ ] `npm run build`, `npm run lint` y `npx tsc --noEmit` pasan sin errores.
-- [ ] Las banderas de EE. UU. y España se ven en portada, configuración, pregunta, resumen y 404.
-- [ ] Al pulsar una bandera cambia todo el texto visible sin recargar y sin cambiar la URL.
-- [ ] Con el navegador en `es-CR` y sin valor guardado, la app se muestra en español; con `fr-FR`, en inglés.
-- [ ] Tras elegir un idioma y recargar, se mantiene ese idioma.
-- [ ] Cambiar de idioma en una pregunta ya respondida conserva la pregunta, el orden de opciones, la respuesta marcada y el progreso.
-- [ ] Cambiar de idioma en la configuración conserva temas, cantidad y dificultad elegidos.
-- [ ] Cambiar de idioma en el resumen conserva los aciertos y la lista de falladas.
-- [ ] Con el foco en una bandera, `Enter` cambia el idioma y no avanza de pregunta.
-- [ ] En español no aparece "Correcto." ni "Incorrecto." duplicado al inicio de la explicación.
-- [ ] Las 45 preguntas de Sumo Logic tienen `en` y `es` en todos los campos traducibles.
-- [ ] Borrar un `es` del banco hace fallar `npm run build`.
-- [ ] `<html lang>` vale `en` o `es` según el idioma activo.
-- [ ] El selector se usa con teclado y cada bandera tiene nombre accesible ("English", "Español").
-- [ ] La UI no tiene scroll horizontal a 375 px en ningún idioma.
-- [ ] No hay errores en la consola (incluidos de hidratación) en una sesión completa.
+- [x] `npm run build`, `npm run lint` y `npx tsc --noEmit` pasan sin errores.
+- [x] Las banderas de EE. UU. y España se ven en portada, configuración, pregunta, resumen y 404.
+- [x] Al pulsar una bandera cambia todo el texto visible sin recargar y sin cambiar la URL.
+- [x] Con el navegador en `es-CR` y sin valor guardado, la app se muestra en español; con `fr-FR`, en inglés.
+- [x] Tras elegir un idioma y recargar, se mantiene ese idioma.
+- [x] Cambiar de idioma en una pregunta ya respondida conserva la pregunta, el orden de opciones, la respuesta marcada y el progreso.
+- [x] Cambiar de idioma en la configuración conserva temas, cantidad y dificultad elegidos.
+- [x] Cambiar de idioma en el resumen conserva los aciertos y la lista de falladas.
+- [x] Con el foco en una bandera, `Enter` cambia el idioma y no avanza de pregunta.
+- [x] En español no aparece "Correcto." ni "Incorrecto." duplicado al inicio de la explicación.
+- [x] Las 45 preguntas de Sumo Logic tienen `en` y `es` en todos los campos traducibles.
+- [x] Borrar un `es` del banco hace fallar `npm run build`.
+- [x] `<html lang>` vale `en` o `es` según el idioma activo.
+- [x] El selector se usa con teclado y cada bandera tiene nombre accesible ("English", "Español").
+- [x] La UI no tiene scroll horizontal a 375 px en ningún idioma.
+- [x] No hay errores en la consola (incluidos de hidratación) en una sesión completa.
 
 ## Decisiones
 
