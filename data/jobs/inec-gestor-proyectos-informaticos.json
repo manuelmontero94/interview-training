@@ -87,8 +87,8 @@
       "options": [
         {
           "text": {
-            "en": "Pick the proposal of the more senior developer and close the discussion",
-            "es": "Elegir la propuesta de la persona con más experiencia y cerrar la discusión"
+            "en": "Pick the proposal of whichever developer has more years on the team and close the discussion",
+            "es": "Elegir la propuesta de la persona con más años en el equipo y dar por cerrada la discusión de una vez"
           },
           "why": {
             "en": "Incorrect. Seniority is not a technical argument, and the other person will likely disengage.",
@@ -154,8 +154,8 @@
         },
         {
           "text": {
-            "en": "Ask them to read all the documentation before touching the code",
-            "es": "Pedirle que lea toda la documentación antes de tocar el código"
+            "en": "Ask them to read all the documentation and the source code of the whole system before changing anything",
+            "es": "Pedirle que lea toda la documentación y el código fuente del sistema completo antes de hacer cualquier cambio"
           },
           "why": {
             "en": "Incorrect. Reading without practice is slow to absorb, and documentation is rarely complete.",
@@ -256,8 +256,8 @@
         },
         {
           "text": {
-            "en": "The amount of work remaining in a Sprint, day by day",
-            "es": "La cantidad de trabajo que falta en un Sprint, día por día"
+            "en": "The amount of work still remaining in a Sprint, updated day by day until it ends",
+            "es": "La cantidad de trabajo que todavía falta en un Sprint, actualizada día por día hasta que termina"
           },
           "why": {
             "en": "Incorrect. That is a burndown chart.",
@@ -333,7 +333,7 @@
         },
         {
           "text": {
-            "en": "Waiting until users can write a complete specification",
+            "en": "Waiting to start until users can write a complete and final specification",
             "es": "Esperar hasta que las personas usuarias puedan escribir una especificación completa"
           },
           "why": {
@@ -437,8 +437,8 @@
         },
         {
           "text": {
-            "en": "Suggest they borrow a teammate's credentials meanwhile",
-            "es": "Sugerirle que mientras tanto use las credenciales de otra persona del equipo"
+            "en": "Suggest they borrow the credentials of a teammate who already has access, so the work can move on meanwhile",
+            "es": "Sugerirle que use las credenciales de otra persona del equipo que ya tenga acceso, para avanzar mientras tanto"
           },
           "why": {
             "en": "Incorrect. Sharing credentials breaks security and traceability.",
@@ -484,8 +484,8 @@
         },
         {
           "text": {
-            "en": "Wait until the due date in case the team manages to catch up",
-            "es": "Esperar hasta la fecha límite por si el equipo logra recuperarse"
+            "en": "Keep the date and wait until the last moment in case the team manages to catch up",
+            "es": "Mantener la fecha y esperar hasta el último momento por si el equipo logra ponerse al día"
           },
           "why": {
             "en": "Incorrect. It leaves stakeholders no time to react.",
@@ -644,8 +644,8 @@
         },
         {
           "text": {
-            "en": "UX applies to web apps and UI to mobile apps",
-            "es": "UX se aplica a aplicaciones web y UI a aplicaciones móviles"
+            "en": "UX applies only to web applications, while UI applies only to mobile applications installed on a device",
+            "es": "UX se aplica únicamente a las aplicaciones web, mientras que UI se aplica solo a las aplicaciones móviles instaladas"
           },
           "why": {
             "en": "Incorrect. Both apply to any platform.",
@@ -849,6 +849,1720 @@
       "explanation": {
         "en": "Treat any pushed secret as compromised: rotate it first, then remove it from the history and move it to a secret store.",
         "es": "Considera comprometido cualquier secreto que llegó al repositorio: primero rótalo, después quítalo del historial y guárdalo en un almacén de secretos."
+      }
+    },
+    {
+      "id": "team-leadership-004",
+      "topic": "team-leadership",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": {
+        "en": "Your team splits its time between three projects. Everyone has work in all three and nothing gets finished. What do you do?",
+        "es": "Tu equipo reparte su tiempo entre tres proyectos. Todas las personas tienen trabajo en los tres y nada se termina. ¿Qué haces?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Ask everyone to work extra hours for as long as it takes until the three projects catch up",
+            "es": "Pedir que todo el equipo haga horas extra el tiempo que sea necesario hasta poner al día los tres proyectos"
+          },
+          "why": {
+            "en": "Incorrect. Overtime hides the cause, which is too much work in progress, and cannot be sustained.",
+            "es": "Incorrecto. Las horas extra ocultan la causa, que es el exceso de trabajo en curso, y no se pueden sostener."
+          }
+        },
+        {
+          "text": {
+            "en": "Agree on priorities with stakeholders and limit how much work is open at once",
+            "es": "Acordar prioridades con las partes interesadas y limitar el trabajo abierto a la vez"
+          },
+          "why": {
+            "en": "Correct. Less work in progress means less context switching and earlier finished deliverables.",
+            "es": "Correcto. Menos trabajo en curso implica menos cambios de contexto y entregables terminados antes."
+          }
+        },
+        {
+          "text": {
+            "en": "Give each project a fixed third of every day for every person",
+            "es": "Asignar a cada proyecto un tercio fijo de la jornada de cada persona"
+          },
+          "why": {
+            "en": "Incorrect. It institutionalizes the context switching and ignores that the projects do not weigh the same.",
+            "es": "Incorrecto. Vuelve permanente el cambio de contexto e ignora que los proyectos no pesan lo mismo."
+          }
+        },
+        {
+          "text": {
+            "en": "Let each developer choose which project to push each day",
+            "es": "Dejar que cada persona elija cada día cuál proyecto impulsar"
+          },
+          "why": {
+            "en": "Incorrect. Without shared priorities, effort scatters even more.",
+            "es": "Incorrecto. Sin prioridades compartidas, el esfuerzo se dispersa todavía más."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "In multi-project work, the lead makes priorities explicit and negotiates them; finishing matters more than starting.",
+        "es": "En entornos de múltiples proyectos, quien lidera hace explícitas las prioridades y las negocia; terminar importa más que empezar."
+      }
+    },
+    {
+      "id": "team-leadership-005",
+      "topic": "team-leadership",
+      "difficulty": "intermediate",
+      "kind": "behavioral",
+      "prompt": {
+        "en": "A developer who used to deliver well has missed several commitments lately. How do you address it?",
+        "es": "Una persona que solía entregar bien ha incumplido varios compromisos últimamente. ¿Cómo lo abordas?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Raise it in the next team meeting, without naming anyone, so that everyone commits to meeting their dates",
+            "es": "Mencionarlo sin dar nombres en la próxima reunión de equipo, para que todas las personas se comprometan con sus fechas"
+          },
+          "why": {
+            "en": "Incorrect. Public correction embarrasses the person and dilutes the message.",
+            "es": "Incorrecto. Corregir en público avergüenza a la persona y diluye el mensaje."
+          }
+        },
+        {
+          "text": {
+            "en": "Quietly move their important tasks to other people",
+            "es": "Pasar en silencio sus tareas importantes a otras personas"
+          },
+          "why": {
+            "en": "Incorrect. The person gets no feedback or chance to improve, and others are overloaded.",
+            "es": "Incorrecto. La persona no recibe retroalimentación ni oportunidad de mejorar, y se sobrecarga al resto."
+          }
+        },
+        {
+          "text": {
+            "en": "Document each failure and send the record to Human Resources",
+            "es": "Documentar cada incumplimiento y enviar el registro a Recursos Humanos"
+          },
+          "why": {
+            "en": "Incorrect. Formal escalation before talking with the person skips the most useful step.",
+            "es": "Incorrecto. Escalar formalmente antes de conversar con la persona se salta el paso más útil."
+          }
+        },
+        {
+          "text": {
+            "en": "Talk in private with concrete examples, listen to the causes and agree on a follow-up",
+            "es": "Conversar en privado con ejemplos concretos, escuchar las causas y acordar un seguimiento"
+          },
+          "why": {
+            "en": "Correct. Specific facts and listening uncover the real cause, and the follow-up turns it into a plan.",
+            "es": "Correcto. Los hechos concretos y la escucha revelan la causa real, y el seguimiento la convierte en un plan."
+          }
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Effective feedback is private, timely, based on observable facts and ends in an agreement that is reviewed later.",
+        "es": "La retroalimentación eficaz es privada, oportuna, se basa en hechos observables y termina en un acuerdo que luego se revisa."
+      }
+    },
+    {
+      "id": "team-leadership-006",
+      "topic": "team-leadership",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": {
+        "en": "Only one developer knows how to deploy a critical system, and every release waits for them. What is the best action?",
+        "es": "Solo una persona sabe desplegar un sistema crítico, y cada liberación depende de ella. ¿Cuál es la mejor acción?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Have them pair with others on the next releases and automate and document the steps",
+            "es": "Que despliegue en pareja con otras personas y que se automaticen y documenten los pasos"
+          },
+          "why": {
+            "en": "Correct. Knowledge spreads through practice, and automation reduces dependence on anyone's memory.",
+            "es": "Correcto. El conocimiento se reparte con la práctica, y la automatización reduce la dependencia de la memoria de alguien."
+          }
+        },
+        {
+          "text": {
+            "en": "Ask them not to take vacation close to release dates",
+            "es": "Pedirle que no tome vacaciones cerca de las fechas de liberación"
+          },
+          "why": {
+            "en": "Incorrect. It does not remove the risk: illness or resignation would still stop releases.",
+            "es": "Incorrecto. No elimina el riesgo: una incapacidad o una renuncia detendría las liberaciones."
+          }
+        },
+        {
+          "text": {
+            "en": "Release less often so that they are needed fewer times",
+            "es": "Liberar con menos frecuencia para necesitarle menos veces"
+          },
+          "why": {
+            "en": "Incorrect. Larger, rarer releases are riskier, and the dependency remains.",
+            "es": "Incorrecto. Las liberaciones grandes y espaciadas son más riesgosas, y la dependencia sigue."
+          }
+        },
+        {
+          "text": {
+            "en": "Ask them to write a manual on their own time",
+            "es": "Pedirle que escriba un manual en su tiempo libre"
+          },
+          "why": {
+            "en": "Incorrect. A document nobody has practiced with is rarely enough, and the work must be planned.",
+            "es": "Incorrecto. Un documento con el que nadie ha practicado rara vez basta, y ese trabajo debe planificarse."
+          }
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "A single point of knowledge is a project risk. Mitigate it with planned knowledge transfer and repeatable, automated processes.",
+        "es": "Concentrar el conocimiento en una persona es un riesgo del proyecto. Se mitiga con transferencia planificada y procesos repetibles y automatizados."
+      }
+    },
+    {
+      "id": "project-management-004",
+      "topic": "project-management",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": {
+        "en": "In the middle of a Sprint, a manager asks you to add an urgent feature. What is the best response?",
+        "es": "A mitad de un Sprint, una jefatura te pide agregar una funcionalidad urgente. ¿Cuál es la mejor respuesta?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Add it to the Sprint right away and ask the team to absorb it without changing any of the other committed work",
+            "es": "Agregarla al Sprint de inmediato y pedir al equipo que la absorba sin cambiar nada del resto del trabajo comprometido"
+          },
+          "why": {
+            "en": "Incorrect. Capacity is finite: something will slip or quality will drop, without anyone deciding what.",
+            "es": "Incorrecto. La capacidad es finita: algo se atrasará o bajará la calidad, sin que nadie decida qué."
+          }
+        },
+        {
+          "text": {
+            "en": "Reject it because the Sprint scope can never change",
+            "es": "Rechazarla porque el alcance del Sprint nunca puede cambiar"
+          },
+          "why": {
+            "en": "Incorrect. Scope can be renegotiated as long as the Sprint Goal is not endangered.",
+            "es": "Incorrecto. El alcance se puede renegociar siempre que no se ponga en riesgo el objetivo del Sprint."
+          }
+        },
+        {
+          "text": {
+            "en": "Review it with the Product Owner: its value, the effect on the Sprint Goal and what would come out",
+            "es": "Revisarla con la persona Product Owner: su valor, el efecto en el objetivo del Sprint y qué saldría"
+          },
+          "why": {
+            "en": "Correct. It makes the trade-off visible and leaves the priority decision with whoever owns it.",
+            "es": "Correcto. Hace visible lo que se sacrifica y deja la decisión de prioridad en quien le corresponde."
+          }
+        },
+        {
+          "text": {
+            "en": "Extend the Sprint until the new feature fits",
+            "es": "Alargar el Sprint hasta que quepa la nueva funcionalidad"
+          },
+          "why": {
+            "en": "Incorrect. Sprints have a fixed length; stretching them loses the cadence and predictability.",
+            "es": "Incorrecto. Los Sprints tienen duración fija; alargarlos hace perder el ritmo y la previsibilidad."
+          }
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Urgent requests are handled by negotiating scope with the Product Owner while protecting the Sprint Goal.",
+        "es": "Las solicitudes urgentes se atienden negociando el alcance con la persona Product Owner y protegiendo el objetivo del Sprint."
+      }
+    },
+    {
+      "id": "project-management-005",
+      "topic": "project-management",
+      "difficulty": "intermediate",
+      "kind": "concept",
+      "prompt": {
+        "en": "A task on the critical path is delayed by three days. If nothing else changes, what happens?",
+        "es": "Una tarea de la ruta crítica se atrasa tres días. Si nada más cambia, ¿qué ocurre?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Nothing, because critical tasks have spare time built in",
+            "es": "Nada, porque las tareas críticas tienen holgura incorporada"
+          },
+          "why": {
+            "en": "Incorrect. Critical path tasks are precisely the ones with no float.",
+            "es": "Incorrecto. Las tareas de la ruta crítica son justamente las que no tienen holgura."
+          }
+        },
+        {
+          "text": {
+            "en": "The project end date slips by three days",
+            "es": "La fecha final del proyecto se atrasa tres días"
+          },
+          "why": {
+            "en": "Correct. The critical path is the longest chain of dependent tasks, so its delays move the end date.",
+            "es": "Correcto. La ruta crítica es la cadena más larga de tareas dependientes, así que sus atrasos mueven la fecha final."
+          }
+        },
+        {
+          "text": {
+            "en": "Only that task's cost changes, not the schedule",
+            "es": "Solo cambia el costo de esa tarea, no el cronograma"
+          },
+          "why": {
+            "en": "Incorrect. A delay on the critical path is by definition a schedule effect.",
+            "es": "Incorrecto. Un atraso en la ruta crítica es por definición un efecto en el cronograma."
+          }
+        },
+        {
+          "text": {
+            "en": "The project end date slips only if the task is also the most expensive",
+            "es": "La fecha final se atrasa solo si además es la tarea más costosa"
+          },
+          "why": {
+            "en": "Incorrect. Cost does not determine the critical path; duration and dependencies do.",
+            "es": "Incorrecto. El costo no determina la ruta crítica; la determinan las duraciones y dependencias."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "To recover the date you must shorten the remaining critical tasks (more resources or overlap) or reduce scope.",
+        "es": "Para recuperar la fecha hay que acortar las tareas críticas restantes (más recursos o traslape) o reducir el alcance."
+      }
+    },
+    {
+      "id": "project-management-006",
+      "topic": "project-management",
+      "difficulty": "intermediate",
+      "kind": "concept",
+      "prompt": {
+        "en": "On a Kanban board, the code review column has reached its work-in-progress limit. What should a developer who just finished coding do?",
+        "es": "En un tablero Kanban, la columna de revisión de código llegó a su límite de trabajo en curso. ¿Qué debe hacer quien acaba de terminar de programar?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Move the card to review anyway, since the work is done",
+            "es": "Pasar la tarjeta a revisión de todos modos, porque el trabajo está hecho"
+          },
+          "why": {
+            "en": "Incorrect. Ignoring the limit hides the bottleneck the limit is meant to expose.",
+            "es": "Incorrecto. Ignorar el límite oculta el cuello de botella que el límite busca mostrar."
+          }
+        },
+        {
+          "text": {
+            "en": "Start a new item so as not to stay idle",
+            "es": "Comenzar un elemento nuevo para no quedarse sin trabajo"
+          },
+          "why": {
+            "en": "Incorrect. It adds more work in progress upstream and makes the queue longer.",
+            "es": "Incorrecto. Agrega más trabajo en curso al inicio del flujo y alarga la cola."
+          }
+        },
+        {
+          "text": {
+            "en": "Ask for the limit to be raised every time it is reached",
+            "es": "Pedir que se suba el límite cada vez que se alcance"
+          },
+          "why": {
+            "en": "Incorrect. A limit that always moves is not a limit.",
+            "es": "Incorrecto. Un límite que siempre se mueve deja de ser un límite."
+          }
+        },
+        {
+          "text": {
+            "en": "Help review the pending items to free up the column",
+            "es": "Ayudar a revisar los elementos pendientes para liberar la columna"
+          },
+          "why": {
+            "en": "Correct. Work is pulled toward completion, which restores the flow.",
+            "es": "Correcto. Se empuja el trabajo hacia su finalización y se recupera el flujo."
+          }
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "WIP limits make bottlenecks visible so the team helps to finish before starting more.",
+        "es": "Los límites de trabajo en curso muestran los cuellos de botella para que el equipo ayude a terminar antes de empezar algo más."
+      }
+    },
+    {
+      "id": "risk-decisions-004",
+      "topic": "risk-decisions",
+      "difficulty": "intermediate",
+      "kind": "concept",
+      "prompt": {
+        "en": "You have capacity to treat only one risk first. Using probability × impact (on a 1–5 scale), which one?",
+        "es": "Solo puedes atender primero un riesgo. Con probabilidad × impacto (en escala de 1 a 5), ¿cuál es?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Probability 5, impact 1",
+            "es": "Probabilidad 5, impacto 1"
+          },
+          "why": {
+            "en": "Incorrect. Its score is 5: it is very likely but barely matters.",
+            "es": "Incorrecto. Su puntaje es 5: es muy probable, pero casi no afecta."
+          }
+        },
+        {
+          "text": {
+            "en": "Probability 1, impact 5",
+            "es": "Probabilidad 1, impacto 5"
+          },
+          "why": {
+            "en": "Incorrect. Its score is 5. It deserves a contingency plan, but it is not the highest.",
+            "es": "Incorrecto. Su puntaje es 5. Merece un plan de contingencia, pero no es el más alto."
+          }
+        },
+        {
+          "text": {
+            "en": "Probability 4, impact 4",
+            "es": "Probabilidad 4, impacto 4"
+          },
+          "why": {
+            "en": "Correct. Its score is 16, the highest of the four.",
+            "es": "Correcto. Su puntaje es 16, el más alto de los cuatro."
+          }
+        },
+        {
+          "text": {
+            "en": "Probability 3, impact 3",
+            "es": "Probabilidad 3, impacto 3"
+          },
+          "why": {
+            "en": "Incorrect. Its score is 9, below 16.",
+            "es": "Incorrecto. Su puntaje es 9, menor que 16."
+          }
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "A probability-impact matrix gives a first ordering of risks; the team then plans a response and an owner for the highest ones.",
+        "es": "La matriz de probabilidad e impacto da un primer orden de los riesgos; luego se define respuesta y responsable para los más altos."
+      }
+    },
+    {
+      "id": "risk-decisions-005",
+      "topic": "risk-decisions",
+      "difficulty": "intermediate",
+      "kind": "behavioral",
+      "prompt": {
+        "en": "Right after a release, users cannot complete a critical operation in production. What is your first priority?",
+        "es": "Justo después de una liberación, las personas usuarias no pueden completar una operación crítica en producción. ¿Cuál es tu primera prioridad?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Restore the service, for example by rolling back, and keep stakeholders informed",
+            "es": "Restablecer el servicio, por ejemplo revirtiendo la versión, e informar a las partes interesadas"
+          },
+          "why": {
+            "en": "Correct. It stops the harm first; the root cause can be studied once users are working again.",
+            "es": "Correcto. Primero se detiene el daño; la causa raíz se puede estudiar cuando ya se pueda trabajar."
+          }
+        },
+        {
+          "text": {
+            "en": "Reproduce the failure and find its exact root cause before changing anything in the production environment",
+            "es": "Reproducir la falla y encontrar su causa raíz exacta antes de cambiar cualquier cosa en el ambiente de producción"
+          },
+          "why": {
+            "en": "Incorrect. Users stay blocked for as long as the investigation takes.",
+            "es": "Incorrecto. Las personas siguen bloqueadas durante todo lo que dure la investigación."
+          }
+        },
+        {
+          "text": {
+            "en": "Identify who approved the change",
+            "es": "Identificar quién aprobó el cambio"
+          },
+          "why": {
+            "en": "Incorrect. It does not help recover the service and discourages people from reporting problems.",
+            "es": "Incorrecto. No ayuda a recuperar el servicio y desanima a reportar problemas."
+          }
+        },
+        {
+          "text": {
+            "en": "Write a hotfix directly on the production server",
+            "es": "Escribir una corrección directamente en el servidor de producción"
+          },
+          "why": {
+            "en": "Incorrect. Untracked, untested changes can make the incident worse.",
+            "es": "Incorrecto. Los cambios sin control de versiones ni pruebas pueden empeorar el incidente."
+          }
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Incident handling goes in order: mitigate, communicate, then analyze the root cause in a blameless review.",
+        "es": "La atención de incidentes sigue un orden: mitigar, comunicar y después analizar la causa raíz en una revisión sin culpables."
+      }
+    },
+    {
+      "id": "risk-decisions-006",
+      "topic": "risk-decisions",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": {
+        "en": "Your delivery depends on an API from another unit that has not confirmed its date. What is the best response?",
+        "es": "Tu entrega depende de una API de otra unidad que no ha confirmado su fecha. ¿Cuál es la mejor respuesta?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Assume it will arrive on time and plan accordingly",
+            "es": "Suponer que llegará a tiempo y planificar con esa base"
+          },
+          "why": {
+            "en": "Incorrect. An unconfirmed dependency treated as certain is an unmanaged risk.",
+            "es": "Incorrecto. Tratar como segura una dependencia sin confirmar es dejar el riesgo sin gestionar."
+          }
+        },
+        {
+          "text": {
+            "en": "Stop all the team's work until the other unit answers",
+            "es": "Detener todo el trabajo del equipo hasta que la otra unidad responda"
+          },
+          "why": {
+            "en": "Incorrect. It turns a possible delay into a certain one.",
+            "es": "Incorrecto. Convierte un atraso posible en uno seguro."
+          }
+        },
+        {
+          "text": {
+            "en": "Build your own temporary copy of the other unit's service and database, so your team no longer depends on them",
+            "es": "Construir una copia propia temporal del servicio y la base de datos de la otra unidad, para que tu equipo ya no dependa de ella"
+          },
+          "why": {
+            "en": "Incorrect. It duplicates effort and data, and the two versions will diverge.",
+            "es": "Incorrecto. Duplica esfuerzo y datos, y las dos versiones terminarán siendo distintas."
+          }
+        },
+        {
+          "text": {
+            "en": "Agree on the API contract, work against a mock and record the risk with a follow-up date",
+            "es": "Acordar el contrato de la API, avanzar con un simulador y registrar el riesgo con fecha de seguimiento"
+          },
+          "why": {
+            "en": "Correct. The team keeps moving and the dependency stays visible, with a point to escalate.",
+            "es": "Correcto. El equipo sigue avanzando y la dependencia queda visible, con un momento para escalar."
+          }
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "External dependencies are managed by decoupling the work where possible and tracking the date with an owner and an escalation point.",
+        "es": "Las dependencias externas se gestionan desacoplando el trabajo cuando se puede y dando seguimiento a la fecha, con responsable y punto de escalamiento."
+      }
+    },
+    {
+      "id": "dotnet-architecture-003",
+      "topic": "dotnet-architecture",
+      "difficulty": "intermediate",
+      "kind": "code",
+      "prompt": {
+        "en": "What is the problem with this ASP.NET Core registration?",
+        "es": "¿Cuál es el problema de este registro de servicios en ASP.NET Core?"
+      },
+      "code": "builder.Services.AddDbContext<AppDbContext>();\nbuilder.Services.AddSingleton<ReportService>();\n\npublic class ReportService(AppDbContext db)\n{\n}",
+      "options": [
+        {
+          "text": {
+            "en": "DbContext cannot be registered in the dependency injection container, so it must be created manually with new",
+            "es": "DbContext no se puede registrar en el contenedor de inyección de dependencias, así que hay que crearlo a mano con new"
+          },
+          "why": {
+            "en": "Incorrect. AddDbContext is the standard way to register it.",
+            "es": "Incorrecto. AddDbContext es la forma estándar de registrarlo."
+          }
+        },
+        {
+          "text": {
+            "en": "A singleton depends on a scoped service, which would live as long as the application",
+            "es": "Un singleton depende de un servicio scoped, que viviría tanto como la aplicación"
+          },
+          "why": {
+            "en": "Correct. DbContext is scoped by default and is not thread-safe; scope validation reports this error in Development.",
+            "es": "Correcto. DbContext es scoped por defecto y no es seguro entre hilos; la validación de scopes reporta este error en desarrollo."
+          }
+        },
+        {
+          "text": {
+            "en": "ReportService must be transient because it uses a primary constructor",
+            "es": "ReportService debe ser transient porque usa un constructor primario"
+          },
+          "why": {
+            "en": "Incorrect. The constructor syntax has nothing to do with the lifetime.",
+            "es": "Incorrecto. La sintaxis del constructor no tiene relación con el tiempo de vida."
+          }
+        },
+        {
+          "text": {
+            "en": "The registrations must be written in the opposite order",
+            "es": "Los registros deben escribirse en el orden inverso"
+          },
+          "why": {
+            "en": "Incorrect. The container resolves dependencies regardless of registration order.",
+            "es": "Incorrecto. El contenedor resuelve las dependencias sin importar el orden de registro."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "A service must not depend on one with a shorter lifetime. Register ReportService as scoped, or create a scope inside it.",
+        "es": "Un servicio no debe depender de otro con un tiempo de vida más corto. Registra ReportService como scoped o crea un scope dentro de él."
+      }
+    },
+    {
+      "id": "dotnet-architecture-004",
+      "topic": "dotnet-architecture",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": {
+        "en": "In a microservices system, placing an order must trigger an email. The email may arrive a few minutes later, and an outage of the email service must not block orders. What do you use?",
+        "es": "En un sistema de microservicios, registrar un pedido debe generar un correo. El correo puede llegar unos minutos después, y una caída del servicio de correo no debe impedir los pedidos. ¿Qué usas?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "A synchronous HTTP call from the order service to the email service",
+            "es": "Una llamada HTTP síncrona del servicio de pedidos al de correo"
+          },
+          "why": {
+            "en": "Incorrect. It couples both services: if email is down or slow, ordering suffers.",
+            "es": "Incorrecto. Acopla ambos servicios: si el correo está caído o lento, los pedidos se ven afectados."
+          }
+        },
+        {
+          "text": {
+            "en": "Both services writing to the same database table",
+            "es": "Ambos servicios escribiendo en la misma tabla de la base de datos"
+          },
+          "why": {
+            "en": "Incorrect. Sharing tables couples the schemas and breaks each service's ownership of its data.",
+            "es": "Incorrecto. Compartir tablas acopla los esquemas y rompe la propiedad de cada servicio sobre sus datos."
+          }
+        },
+        {
+          "text": {
+            "en": "An event published to a message queue that the email service consumes",
+            "es": "Un evento publicado en una cola de mensajes que consume el servicio de correo"
+          },
+          "why": {
+            "en": "Correct. The queue keeps the message until the consumer is available, so orders do not depend on it.",
+            "es": "Correcto. La cola conserva el mensaje hasta que el consumidor esté disponible, así que los pedidos no dependen de él."
+          }
+        },
+        {
+          "text": {
+            "en": "Merging both services into one controller",
+            "es": "Unir ambos servicios en un solo controlador"
+          },
+          "why": {
+            "en": "Incorrect. It removes the isolation the requirement asks for.",
+            "es": "Incorrecto. Elimina el aislamiento que pide el requisito."
+          }
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Asynchronous messaging suits work that can happen later and must survive failures of the receiver.",
+        "es": "La mensajería asíncrona sirve para trabajo que puede hacerse después y que debe resistir fallas de quien lo recibe."
+      }
+    },
+    {
+      "id": "android-uiux-002",
+      "topic": "android-uiux",
+      "difficulty": "intermediate",
+      "kind": "concept",
+      "prompt": {
+        "en": "An Android screen loses the loaded list every time the device is rotated. What is the usual solution?",
+        "es": "Una pantalla de Android pierde la lista cargada cada vez que se gira el dispositivo. ¿Cuál es la solución habitual?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Keep the screen's data in a ViewModel",
+            "es": "Guardar los datos de la pantalla en un ViewModel"
+          },
+          "why": {
+            "en": "Correct. A ViewModel survives configuration changes that recreate the Activity.",
+            "es": "Correcto. El ViewModel sobrevive a los cambios de configuración que vuelven a crear la Activity."
+          }
+        },
+        {
+          "text": {
+            "en": "Store the list in a field of the Activity",
+            "es": "Guardar la lista en un campo de la Activity"
+          },
+          "why": {
+            "en": "Incorrect. The Activity is destroyed and recreated on rotation, along with its fields.",
+            "es": "Incorrecto. La Activity se destruye y se vuelve a crear al girar, junto con sus campos."
+          }
+        },
+        {
+          "text": {
+            "en": "Forbid rotation in every screen of the app",
+            "es": "Prohibir la rotación en todas las pantallas de la aplicación"
+          },
+          "why": {
+            "en": "Incorrect. It hurts usability and does not cover other configuration changes.",
+            "es": "Incorrecto. Perjudica la usabilidad y no cubre otros cambios de configuración."
+          }
+        },
+        {
+          "text": {
+            "en": "Request the list from the server again on every rotation",
+            "es": "Volver a pedir la lista al servidor en cada rotación"
+          },
+          "why": {
+            "en": "Incorrect. It wastes data and time and the user sees the screen reload.",
+            "es": "Incorrecto. Gasta datos y tiempo, y la persona ve la pantalla cargar de nuevo."
+          }
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Rotation recreates the Activity. UI state belongs in a ViewModel, plus saved state if it must also survive process death.",
+        "es": "Al girar se vuelve a crear la Activity. El estado de la interfaz va en un ViewModel, y además en el estado guardado si debe sobrevivir al cierre del proceso."
+      }
+    },
+    {
+      "id": "databases-002",
+      "topic": "databases",
+      "difficulty": "intermediate",
+      "kind": "code",
+      "prompt": {
+        "en": "The goal is to list every customer, with their orders over 100 if any. What does this query actually return?",
+        "es": "Se quiere listar a todos los clientes, con sus pedidos mayores a 100 si los tienen. ¿Qué devuelve en realidad esta consulta?"
+      },
+      "code": "SELECT c.name, o.total\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.total > 100;",
+      "options": [
+        {
+          "text": {
+            "en": "Every customer, with NULL totals for those without large orders",
+            "es": "Todos los clientes, con total NULL para quienes no tienen pedidos grandes"
+          },
+          "why": {
+            "en": "Incorrect. That would require the condition to be in the ON clause.",
+            "es": "Incorrecto. Para eso la condición tendría que estar en la cláusula ON."
+          }
+        },
+        {
+          "text": {
+            "en": "Only customers that have at least one order over 100",
+            "es": "Solo los clientes que tienen al menos un pedido mayor a 100"
+          },
+          "why": {
+            "en": "Correct. WHERE discards the NULL rows of the LEFT JOIN, so it behaves like an INNER JOIN.",
+            "es": "Correcto. WHERE descarta las filas NULL del LEFT JOIN, así que se comporta como un INNER JOIN."
+          }
+        },
+        {
+          "text": {
+            "en": "Only customers that have no orders",
+            "es": "Solo los clientes que no tienen pedidos"
+          },
+          "why": {
+            "en": "Incorrect. Their total is NULL, and NULL > 100 is not true, so they are excluded.",
+            "es": "Incorrecto. Su total es NULL, y NULL > 100 no es verdadero, así que quedan excluidos."
+          }
+        },
+        {
+          "text": {
+            "en": "A syntax error, because WHERE cannot follow a LEFT JOIN",
+            "es": "Un error de sintaxis, porque WHERE no puede ir después de un LEFT JOIN"
+          },
+          "why": {
+            "en": "Incorrect. The syntax is valid; the result is just not the intended one.",
+            "es": "Incorrecto. La sintaxis es válida; el resultado simplemente no es el esperado."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "To keep every customer, move the condition to the join: ON o.customer_id = c.id AND o.total > 100.",
+        "es": "Para conservar a todos los clientes, mueve la condición a la unión: ON o.customer_id = c.id AND o.total > 100."
+      }
+    },
+    {
+      "id": "devops-security-003",
+      "topic": "devops-security",
+      "difficulty": "intermediate",
+      "kind": "concept",
+      "prompt": {
+        "en": "A faulty commit is already on the shared main branch. How do you undo it safely?",
+        "es": "Un commit con un error ya está en la rama principal compartida. ¿Cómo lo deshaces de forma segura?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Run git reset --hard to the previous commit and then force push the branch",
+            "es": "Ejecutar git reset --hard al commit anterior y luego hacer push forzado de la rama"
+          },
+          "why": {
+            "en": "Incorrect. It rewrites shared history and can remove other people's work.",
+            "es": "Incorrecto. Reescribe el historial compartido y puede borrar el trabajo de otras personas."
+          }
+        },
+        {
+          "text": {
+            "en": "Delete the branch and create it again from a local copy",
+            "es": "Borrar la rama y crearla de nuevo desde una copia local"
+          },
+          "why": {
+            "en": "Incorrect. The local copy may be outdated and references to the branch break.",
+            "es": "Incorrecto. La copia local puede estar desactualizada y se rompen las referencias a la rama."
+          }
+        },
+        {
+          "text": {
+            "en": "Use git revert to create a commit that undoes the changes",
+            "es": "Usar git revert para crear un commit que deshaga los cambios"
+          },
+          "why": {
+            "en": "Correct. History is preserved and everyone can pull the fix normally.",
+            "es": "Correcto. Se conserva el historial y todo el equipo puede traer la corrección con normalidad."
+          }
+        },
+        {
+          "text": {
+            "en": "Use git stash on the faulty commit",
+            "es": "Usar git stash sobre el commit con error"
+          },
+          "why": {
+            "en": "Incorrect. Stash sets aside uncommitted changes; it does not undo commits.",
+            "es": "Incorrecto. Stash aparta cambios sin commit; no deshace commits."
+          }
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "On shared branches, add history instead of rewriting it: git revert.",
+        "es": "En ramas compartidas se agrega historial en lugar de reescribirlo: git revert."
+      }
+    },
+    {
+      "id": "devops-security-004",
+      "topic": "devops-security",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": {
+        "en": "In Azure DevOps, unreviewed code that does not even compile keeps reaching main. What fixes it at the source?",
+        "es": "En Azure DevOps, sigue llegando a main código sin revisar y que ni siquiera compila. ¿Qué lo corrige desde el origen?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Branch policies on main that require a pull request, a reviewer and a passing build",
+            "es": "Políticas de rama en main que exijan pull request, revisión y un build exitoso"
+          },
+          "why": {
+            "en": "Correct. The platform enforces the rule, so it does not depend on each person remembering it.",
+            "es": "Correcto. La plataforma hace cumplir la regla y ya no depende de que cada persona la recuerde."
+          }
+        },
+        {
+          "text": {
+            "en": "An email reminding the team to test before pushing",
+            "es": "Un correo que le recuerde al equipo probar antes de enviar cambios"
+          },
+          "why": {
+            "en": "Incorrect. A reminder has no enforcement and fades quickly.",
+            "es": "Incorrecto. Un recordatorio no obliga a nada y se olvida pronto."
+          }
+        },
+        {
+          "text": {
+            "en": "A nightly pipeline that reports the errors the next day",
+            "es": "Un pipeline nocturno que reporte los errores al día siguiente"
+          },
+          "why": {
+            "en": "Incorrect. It detects the problem after main is already broken.",
+            "es": "Incorrecto. Detecta el problema cuando main ya está dañada."
+          }
+        },
+        {
+          "text": {
+            "en": "A weekly meeting to review the commits of the week",
+            "es": "Una reunión semanal para revisar los commits de la semana"
+          },
+          "why": {
+            "en": "Incorrect. The review comes too late and the code is already integrated.",
+            "es": "Incorrecto. La revisión llega tarde y el código ya está integrado."
+          }
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Branch policies with build validation block the merge until the change is reviewed and compiles.",
+        "es": "Las políticas de rama con validación de build impiden integrar hasta que el cambio esté revisado y compile."
+      }
+    },
+    {
+      "id": "team-leadership-007",
+      "topic": "team-leadership",
+      "difficulty": "advanced",
+      "kind": "behavioral",
+      "prompt": {
+        "en": "A stakeholder has started assigning tasks directly to your developers, and the team's priorities are now in conflict. What do you do?",
+        "es": "Una parte interesada empezó a asignar tareas directamente a tu equipo y ahora las prioridades chocan. ¿Qué haces?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Tell the developers to ignore every request that does not come from you",
+            "es": "Indicar al equipo que ignore toda solicitud que no venga de ti"
+          },
+          "why": {
+            "en": "Incorrect. It puts developers in the middle of the conflict and damages the relationship with the stakeholder.",
+            "es": "Incorrecto. Deja al equipo en medio del conflicto y daña la relación con la parte interesada."
+          }
+        },
+        {
+          "text": {
+            "en": "Talk with the stakeholder about the effect and agree on one intake channel with visible priorities",
+            "es": "Conversar con esa persona sobre el efecto y acordar un solo canal de entrada con prioridades visibles"
+          },
+          "why": {
+            "en": "Correct. It keeps the stakeholder's needs heard while restoring a single, transparent order of work.",
+            "es": "Correcto. Sus necesidades se siguen escuchando y se recupera un orden de trabajo único y transparente."
+          }
+        },
+        {
+          "text": {
+            "en": "Accept it, since the stakeholder knows better than anyone what is urgent for the business right now",
+            "es": "Aceptarlo, porque esa persona sabe mejor que nadie qué es urgente para el negocio en este momento"
+          },
+          "why": {
+            "en": "Incorrect. Urgency for one stakeholder is not priority for the whole portfolio, and the conflicts would continue.",
+            "es": "Incorrecto. Lo urgente para una parte no es prioritario para toda la cartera, y los choques seguirían."
+          }
+        },
+        {
+          "text": {
+            "en": "Escalate to senior management immediately and ask them to forbid any contact with the team",
+            "es": "Escalar de inmediato a la dirección y pedir que le prohíban todo contacto con el equipo"
+          },
+          "why": {
+            "en": "Incorrect. Escalating before talking is disproportionate, and contact itself is not the problem.",
+            "es": "Incorrecto. Escalar antes de conversar es desproporcionado, y el contacto en sí no es el problema."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Address the source directly and fix the process: one channel, one visible priority list and a clear owner of the order.",
+        "es": "Atiende el origen directamente y corrige el proceso: un canal, una lista de prioridades visible y una persona responsable del orden."
+      }
+    },
+    {
+      "id": "team-leadership-008",
+      "topic": "team-leadership",
+      "difficulty": "advanced",
+      "kind": "scenario",
+      "prompt": {
+        "en": "Your strongest developer reviews every pull request. Reviews take days and others do not dare to approve. What do you change?",
+        "es": "La persona con más experiencia revisa todos los pull requests. Las revisiones tardan días y nadie más se atreve a aprobar. ¿Qué cambias?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Remove mandatory reviews so that changes stop waiting in the queue for that person",
+            "es": "Quitar la revisión obligatoria para que los cambios dejen de hacer fila esperando a esa persona"
+          },
+          "why": {
+            "en": "Incorrect. It removes the delay by removing the quality control.",
+            "es": "Incorrecto. Elimina la espera a costa de eliminar el control de calidad."
+          }
+        },
+        {
+          "text": {
+            "en": "Ask that developer to stop writing code and dedicate the whole day to reviewing the others",
+            "es": "Pedirle que deje de programar y dedique toda la jornada a revisar el trabajo de las demás personas"
+          },
+          "why": {
+            "en": "Incorrect. The bottleneck and the knowledge concentration remain, and the person is likely to burn out.",
+            "es": "Incorrecto. El cuello de botella y la concentración de conocimiento siguen, y la persona probablemente se desgaste."
+          }
+        },
+        {
+          "text": {
+            "en": "Rotate reviewers, with shared review criteria and that developer coaching the others",
+            "es": "Rotar quién revisa, con criterios compartidos y esa persona acompañando a las demás"
+          },
+          "why": {
+            "en": "Correct. Review capacity grows and judgment is transferred instead of staying in one person.",
+            "es": "Correcto. Aumenta la capacidad de revisión y el criterio se transfiere en vez de quedarse en una persona."
+          }
+        },
+        {
+          "text": {
+            "en": "Let each author approve their own pull request when the reviewer takes more than a day",
+            "es": "Permitir que cada quien apruebe su propio pull request si la revisión tarda más de un día"
+          },
+          "why": {
+            "en": "Incorrect. Self-approval provides no second pair of eyes.",
+            "es": "Incorrecto. Aprobarse a sí mismo no aporta una segunda mirada."
+          }
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Scaling a team means spreading judgment: shared standards, rotation and coaching, with the expert reserved for risky changes.",
+        "es": "Hacer crecer un equipo implica repartir el criterio: estándares compartidos, rotación y acompañamiento, dejando a la persona experta los cambios riesgosos."
+      }
+    },
+    {
+      "id": "project-management-007",
+      "topic": "project-management",
+      "difficulty": "advanced",
+      "kind": "concept",
+      "prompt": {
+        "en": "A project has planned value 50, earned value 40 and actual cost 50. What is its status?",
+        "es": "Un proyecto tiene valor planificado 50, valor ganado 40 y costo real 50. ¿Cuál es su estado?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Behind schedule but under budget",
+            "es": "Atrasado, pero por debajo del presupuesto"
+          },
+          "why": {
+            "en": "Incorrect. CPI = 40 / 50 = 0.8, so it is over budget.",
+            "es": "Incorrecto. CPI = 40 / 50 = 0,8, así que está sobre el presupuesto."
+          }
+        },
+        {
+          "text": {
+            "en": "On schedule but over budget",
+            "es": "A tiempo, pero por encima del presupuesto"
+          },
+          "why": {
+            "en": "Incorrect. SPI = 40 / 50 = 0.8, so it is also behind schedule.",
+            "es": "Incorrecto. SPI = 40 / 50 = 0,8, así que además está atrasado."
+          }
+        },
+        {
+          "text": {
+            "en": "Ahead of schedule and under budget",
+            "es": "Adelantado y por debajo del presupuesto"
+          },
+          "why": {
+            "en": "Incorrect. Both indices are below 1, which means the opposite.",
+            "es": "Incorrecto. Ambos índices son menores que 1, lo que significa lo contrario."
+          }
+        },
+        {
+          "text": {
+            "en": "Behind schedule and over budget",
+            "es": "Atrasado y por encima del presupuesto"
+          },
+          "why": {
+            "en": "Correct. SPI = EV / PV = 0.8 and CPI = EV / AC = 0.8, both unfavorable.",
+            "es": "Correcto. SPI = EV / PV = 0,8 y CPI = EV / AC = 0,8, ambos desfavorables."
+          }
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "In earned value management, SPI = EV / PV and CPI = EV / AC. A value below 1 is unfavorable.",
+        "es": "En la gestión del valor ganado, SPI = EV / PV y CPI = EV / AC. Un valor menor que 1 es desfavorable."
+      }
+    },
+    {
+      "id": "project-management-008",
+      "topic": "project-management",
+      "difficulty": "advanced",
+      "kind": "scenario",
+      "prompt": {
+        "en": "The remaining backlog has 120 points. In recent Sprints the team delivered between 18 and 24 points. A stakeholder asks when it will be done. What do you answer?",
+        "es": "El backlog pendiente tiene 120 puntos. En los últimos Sprints el equipo entregó entre 18 y 24 puntos. Una parte interesada pregunta cuándo estará listo. ¿Qué respondes?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "In 5 to 7 Sprints at the current scope, and I will update the forecast each Sprint",
+            "es": "En 5 a 7 Sprints con el alcance actual, y actualizaré el pronóstico en cada Sprint"
+          },
+          "why": {
+            "en": "Correct. 120 / 24 = 5 and 120 / 18 is about 6.7: a range with its assumption, revised with new data.",
+            "es": "Correcto. 120 / 24 = 5 y 120 / 18 es cerca de 6,7: un rango con su supuesto, que se revisa con datos nuevos."
+          }
+        },
+        {
+          "text": {
+            "en": "In exactly 5 Sprints, because the team should be able to keep its best velocity",
+            "es": "En exactamente 5 Sprints, porque el equipo debería poder mantener su mejor velocidad"
+          },
+          "why": {
+            "en": "Incorrect. Planning with the best case makes a miss likely.",
+            "es": "Incorrecto. Planificar con el mejor caso hace probable el incumplimiento."
+          }
+        },
+        {
+          "text": {
+            "en": "No date can be given at all, because agile teams do not make forecasts for stakeholders",
+            "es": "No se puede dar ninguna fecha, porque los equipos ágiles no hacen pronósticos para nadie"
+          },
+          "why": {
+            "en": "Incorrect. Agile teams forecast from empirical data; they just state the uncertainty.",
+            "es": "Incorrecto. Los equipos ágiles pronostican con datos empíricos; solo explicitan la incertidumbre."
+          }
+        },
+        {
+          "text": {
+            "en": "In 4 Sprints, if the team is asked to raise its velocity to 30 points from now on",
+            "es": "En 4 Sprints, si se le pide al equipo que suba su velocidad a 30 puntos de ahora en adelante"
+          },
+          "why": {
+            "en": "Incorrect. Velocity is a measurement, not a target; demanding it inflates estimates or hurts quality.",
+            "es": "Incorrecto. La velocidad es una medición, no una meta; exigirla infla las estimaciones o daña la calidad."
+          }
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Forecast with observed velocity, give a range, state the assumptions and refresh it as the backlog and data change.",
+        "es": "Pronostica con la velocidad observada, da un rango, explicita los supuestos y actualízalo conforme cambien el backlog y los datos."
+      }
+    },
+    {
+      "id": "project-management-009",
+      "topic": "project-management",
+      "difficulty": "advanced",
+      "kind": "scenario",
+      "prompt": {
+        "en": "A system must be live by a fixed legal date, its reporting rules are well defined, but the user screens are still uncertain. How do you manage it?",
+        "es": "Un sistema debe estar en producción en una fecha legal fija; las reglas de los reportes están bien definidas, pero las pantallas aún son inciertas. ¿Cómo lo gestionas?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Purely predictive: specify every screen in full before starting any development",
+            "es": "De forma totalmente predictiva: especificar todas las pantallas por completo antes de desarrollar"
+          },
+          "why": {
+            "en": "Incorrect. It forces early decisions on exactly the part that is still uncertain.",
+            "es": "Incorrecto. Obliga a decidir antes de tiempo justo la parte que todavía es incierta."
+          }
+        },
+        {
+          "text": {
+            "en": "Purely adaptive: no milestones, delivering whatever the team finishes by the legal date",
+            "es": "De forma totalmente adaptativa: sin hitos, entregando lo que el equipo termine para la fecha legal"
+          },
+          "why": {
+            "en": "Incorrect. The mandatory date and rules need explicit milestones and protected scope.",
+            "es": "Incorrecto. La fecha y las reglas obligatorias requieren hitos explícitos y un alcance protegido."
+          }
+        },
+        {
+          "text": {
+            "en": "Hybrid: milestones for the legal date and mandatory rules, iterations for the screens",
+            "es": "Híbrido: hitos para la fecha legal y las reglas obligatorias, iteraciones para las pantallas"
+          },
+          "why": {
+            "en": "Correct. Each part gets the control that suits its level of uncertainty.",
+            "es": "Correcto. Cada parte recibe el control que corresponde a su nivel de incertidumbre."
+          }
+        },
+        {
+          "text": {
+            "en": "Negotiate moving the legal date until every requirement of the screens is completely clear",
+            "es": "Negociar que se traslade la fecha legal hasta que todos los requisitos de las pantallas estén claros"
+          },
+          "why": {
+            "en": "Incorrect. A legal date is normally not negotiable, and the screens can be refined while building.",
+            "es": "Incorrecto. Una fecha legal normalmente no se negocia, y las pantallas se pueden afinar mientras se construye."
+          }
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Hybrid management combines predictive control for fixed commitments with iterative work where learning is needed.",
+        "es": "La gestión híbrida combina control predictivo para los compromisos fijos con trabajo iterativo donde hace falta aprender."
+      }
+    },
+    {
+      "id": "project-management-010",
+      "topic": "project-management",
+      "difficulty": "advanced",
+      "kind": "concept",
+      "prompt": {
+        "en": "You must shorten the schedule by adding resources at the lowest extra cost (crashing). Which tasks do you reinforce?",
+        "es": "Debes acortar el cronograma agregando recursos con el menor costo adicional (compresión o crashing). ¿Qué tareas refuerzas?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "The longest tasks of the project, whether or not they belong to the critical path",
+            "es": "Las tareas más largas del proyecto, estén o no en la ruta crítica"
+          },
+          "why": {
+            "en": "Incorrect. Shortening a task with float does not move the end date.",
+            "es": "Incorrecto. Acortar una tarea con holgura no mueve la fecha final."
+          }
+        },
+        {
+          "text": {
+            "en": "Critical path tasks with the lowest cost per unit of time saved",
+            "es": "Las tareas de la ruta crítica con menor costo por unidad de tiempo ahorrada"
+          },
+          "why": {
+            "en": "Correct. Only critical tasks move the end date, starting with the cheapest to shorten, while watching for new critical paths.",
+            "es": "Correcto. Solo las tareas críticas mueven la fecha final; se empieza por las más baratas de acortar, vigilando nuevas rutas críticas."
+          }
+        },
+        {
+          "text": {
+            "en": "All tasks equally, so that the whole team receives the same amount of reinforcement",
+            "es": "Todas las tareas por igual, para que todo el equipo reciba el mismo refuerzo"
+          },
+          "why": {
+            "en": "Incorrect. It spends money on tasks that do not affect the end date.",
+            "es": "Incorrecto. Gasta dinero en tareas que no afectan la fecha final."
+          }
+        },
+        {
+          "text": {
+            "en": "The tasks with the most float, because they have more room to absorb new people",
+            "es": "Las tareas con más holgura, porque tienen más margen para recibir personas nuevas"
+          },
+          "why": {
+            "en": "Incorrect. Tasks with float are the least useful to shorten.",
+            "es": "Incorrecto. Las tareas con holgura son las que menos sirve acortar."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Crashing targets the critical path at the lowest marginal cost and is rechecked after each reduction.",
+        "es": "La compresión ataca la ruta crítica con el menor costo marginal y se revisa después de cada reducción."
+      }
+    },
+    {
+      "id": "risk-decisions-007",
+      "topic": "risk-decisions",
+      "difficulty": "advanced",
+      "kind": "concept",
+      "prompt": {
+        "en": "Your team contracts a cloud provider with a service level agreement and penalties to run a critical service. Which risk response is mainly being applied?",
+        "es": "Se contrata a un proveedor en la nube, con acuerdo de nivel de servicio y penalizaciones, para operar un servicio crítico. ¿Qué respuesta al riesgo se aplica principalmente?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Avoid",
+            "es": "Evitar"
+          },
+          "why": {
+            "en": "Incorrect. Avoiding means changing the plan so the risk cannot occur, for example by dropping the service.",
+            "es": "Incorrecto. Evitar es cambiar el plan para que el riesgo no pueda ocurrir, por ejemplo al eliminar el servicio."
+          }
+        },
+        {
+          "text": {
+            "en": "Accept",
+            "es": "Aceptar"
+          },
+          "why": {
+            "en": "Incorrect. Accepting means taking no proactive action.",
+            "es": "Incorrecto. Aceptar es no tomar acciones anticipadas."
+          }
+        },
+        {
+          "text": {
+            "en": "Exploit",
+            "es": "Explotar"
+          },
+          "why": {
+            "en": "Incorrect. Exploit is a response for opportunities, not for threats.",
+            "es": "Incorrecto. Explotar es una respuesta para oportunidades, no para amenazas."
+          }
+        },
+        {
+          "text": {
+            "en": "Transfer",
+            "es": "Transferir"
+          },
+          "why": {
+            "en": "Correct. Part of the management and financial consequence moves to a third party, though accountability to users remains.",
+            "es": "Correcto. Parte de la gestión y de la consecuencia económica pasa a un tercero, aunque la responsabilidad ante las personas usuarias se mantiene."
+          }
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "For threats, PMBOK lists responses such as avoid, transfer, mitigate, accept and escalate.",
+        "es": "Para las amenazas, el PMBOK describe respuestas como evitar, transferir, mitigar, aceptar y escalar."
+      }
+    },
+    {
+      "id": "risk-decisions-008",
+      "topic": "risk-decisions",
+      "difficulty": "advanced",
+      "kind": "behavioral",
+      "prompt": {
+        "en": "You must choose between two technical options today, with incomplete information. How do you decide?",
+        "es": "Hoy debes elegir entre dos opciones técnicas con información incompleta. ¿Cómo decides?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Postpone the decision until every unknown has been resolved, however long that takes",
+            "es": "Aplazar la decisión hasta resolver todas las incógnitas, tarde lo que tarde"
+          },
+          "why": {
+            "en": "Incorrect. Complete certainty rarely arrives and the delay has its own cost.",
+            "es": "Incorrecto. La certeza total rara vez llega y la demora tiene su propio costo."
+          }
+        },
+        {
+          "text": {
+            "en": "Weigh how costly it is to reverse, favor the reversible path and record assumptions and a review point",
+            "es": "Valorar cuánto cuesta revertir, preferir la vía reversible y registrar supuestos y un punto de revisión"
+          },
+          "why": {
+            "en": "Correct. It allows acting now while limiting the damage if an assumption proves wrong.",
+            "es": "Correcto. Permite actuar ya y limita el daño si algún supuesto resulta falso."
+          }
+        },
+        {
+          "text": {
+            "en": "Choose whichever technology is the newest on the market, since it will probably remain supported for a much longer time",
+            "es": "Elegir la tecnología más nueva que haya en el mercado, porque probablemente tendrá soporte durante muchísimo más tiempo"
+          },
+          "why": {
+            "en": "Incorrect. Novelty is not evidence of fit or of support.",
+            "es": "Incorrecto. Que sea nueva no demuestra que sea adecuada ni que tendrá soporte."
+          }
+        },
+        {
+          "text": {
+            "en": "Put it to a vote and apply the result without writing down the reasons, to save time",
+            "es": "Someterlo a votación y aplicar el resultado sin anotar las razones, para ahorrar tiempo"
+          },
+          "why": {
+            "en": "Incorrect. Without recorded reasons nobody can tell later whether the decision should change.",
+            "es": "Incorrecto. Sin las razones por escrito, después nadie sabe si la decisión debe cambiar."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Match the effort spent deciding to the cost of being wrong, and leave a short decision record.",
+        "es": "Ajusta el esfuerzo de decidir al costo de equivocarse y deja un registro breve de la decisión."
+      }
+    },
+    {
+      "id": "risk-decisions-009",
+      "topic": "risk-decisions",
+      "difficulty": "advanced",
+      "kind": "scenario",
+      "prompt": {
+        "en": "The same production failure has been fixed by restarting the service three times this month. What do you do?",
+        "es": "Este mes la misma falla en producción se ha resuelto tres veces reiniciando el servicio. ¿Qué haces?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Automate a restart of the service every night so that the users of the system no longer notice the failure at all",
+            "es": "Automatizar un reinicio del servicio todas las noches para que las personas usuarias del sistema ya no noten la falla para nada"
+          },
+          "why": {
+            "en": "Incorrect. It hides the symptom; the defect remains and may get worse.",
+            "es": "Incorrecto. Oculta el síntoma; el defecto sigue ahí y puede empeorar."
+          }
+        },
+        {
+          "text": {
+            "en": "Document the restart steps so that anyone on the team can apply them quickly next time",
+            "es": "Documentar los pasos del reinicio para que cualquiera del equipo los aplique rápido la próxima vez"
+          },
+          "why": {
+            "en": "Incorrect. Useful for recovery, but it accepts that the failure will keep happening.",
+            "es": "Incorrecto. Sirve para recuperarse, pero da por hecho que la falla seguirá ocurriendo."
+          }
+        },
+        {
+          "text": {
+            "en": "Schedule a root cause analysis with a blameless review and track the corrective actions",
+            "es": "Programar un análisis de causa raíz sin buscar culpables y dar seguimiento a las acciones correctivas"
+          },
+          "why": {
+            "en": "Correct. Recurrence shows there is an underlying problem that needs an owner and time in the plan.",
+            "es": "Correcto. La recurrencia muestra un problema de fondo que necesita una persona responsable y tiempo en el plan."
+          }
+        },
+        {
+          "text": {
+            "en": "Ask the developer who last touched the service to make sure it never happens again",
+            "es": "Pedir a la última persona que modificó el servicio que se asegure de que no vuelva a pasar"
+          },
+          "why": {
+            "en": "Incorrect. It assigns blame without analysis or support.",
+            "es": "Incorrecto. Asigna culpa sin análisis ni apoyo."
+          }
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Restoring service solves the incident; removing the root cause solves the problem.",
+        "es": "Restablecer el servicio resuelve el incidente; eliminar la causa raíz resuelve el problema."
+      }
+    },
+    {
+      "id": "dotnet-architecture-005",
+      "topic": "dotnet-architecture",
+      "difficulty": "advanced",
+      "kind": "code",
+      "prompt": {
+        "en": "db is a single Entity Framework Core DbContext. What happens with this code?",
+        "es": "db es un único DbContext de Entity Framework Core. ¿Qué pasa con este código?"
+      },
+      "code": "var ordersTask = db.Orders.ToListAsync();\nvar usersTask = db.Users.ToListAsync();\n\nawait Task.WhenAll(ordersTask, usersTask);",
+      "options": [
+        {
+          "text": {
+            "en": "Both queries run in parallel on the same connection and the total time is halved",
+            "es": "Ambas consultas corren en paralelo por la misma conexión y el tiempo total se reduce a la mitad"
+          },
+          "why": {
+            "en": "Incorrect. A DbContext does not support parallel operations.",
+            "es": "Incorrecto. Un DbContext no admite operaciones en paralelo."
+          }
+        },
+        {
+          "text": {
+            "en": "It can throw InvalidOperationException because a second operation starts on the same context",
+            "es": "Puede lanzar InvalidOperationException porque inicia una segunda operación en el mismo contexto"
+          },
+          "why": {
+            "en": "Correct. DbContext is not thread-safe: each operation must finish before the next, or each needs its own context.",
+            "es": "Correcto. DbContext no es seguro entre hilos: cada operación debe terminar antes de la siguiente, o cada una necesita su propio contexto."
+          }
+        },
+        {
+          "text": {
+            "en": "It does not compile, because Task.WhenAll cannot receive tasks of two different result types",
+            "es": "No compila, porque Task.WhenAll no puede recibir tareas con dos tipos de resultado distintos"
+          },
+          "why": {
+            "en": "Incorrect. It compiles: the non-generic overload accepts any Task.",
+            "es": "Incorrecto. Sí compila: la sobrecarga no genérica acepta cualquier Task."
+          }
+        },
+        {
+          "text": {
+            "en": "It deadlocks every time, because await cannot be combined with Task.WhenAll in ASP.NET Core",
+            "es": "Siempre se bloquea, porque en ASP.NET Core no se puede combinar await con Task.WhenAll"
+          },
+          "why": {
+            "en": "Incorrect. Awaiting Task.WhenAll is a normal, supported pattern.",
+            "es": "Incorrecto. Esperar Task.WhenAll con await es un patrón normal y admitido."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "To run queries in parallel, create one context per operation, for example with IDbContextFactory. Otherwise await them one after the other.",
+        "es": "Para consultar en paralelo, crea un contexto por operación, por ejemplo con IDbContextFactory. Si no, espéralas una después de la otra."
+      }
+    },
+    {
+      "id": "dotnet-architecture-006",
+      "topic": "dotnet-architecture",
+      "difficulty": "advanced",
+      "kind": "scenario",
+      "prompt": {
+        "en": "A large legacy web application must move to .NET 8 without stopping new features or risking a single big switch. What strategy do you propose?",
+        "es": "Una aplicación web heredada y grande debe pasar a .NET 8 sin detener las nuevas funcionalidades ni arriesgarse a un único gran cambio. ¿Qué estrategia propones?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Migrate module by module behind a routing layer, moving traffic as each one is ready",
+            "es": "Migrar módulo por módulo detrás de una capa de enrutamiento, moviendo el tráfico conforme cada uno esté listo"
+          },
+          "why": {
+            "en": "Correct. This strangler fig approach delivers in increments and each step can be rolled back.",
+            "es": "Correcto. Este enfoque (strangler fig) entrega por incrementos y cada paso se puede revertir."
+          }
+        },
+        {
+          "text": {
+            "en": "Freeze all changes for a year, rewrite everything and replace the system over one weekend",
+            "es": "Congelar todos los cambios durante un año, reescribir todo y reemplazar el sistema en un fin de semana"
+          },
+          "why": {
+            "en": "Incorrect. It is exactly the big switch to avoid, and it stops new features.",
+            "es": "Incorrecto. Es justo el gran cambio que se quiere evitar, y detiene las nuevas funcionalidades."
+          }
+        },
+        {
+          "text": {
+            "en": "Split every database table into its own microservice before touching the application",
+            "es": "Separar cada tabla de la base de datos en un microservicio antes de tocar la aplicación"
+          },
+          "why": {
+            "en": "Incorrect. It adds huge distributed complexity without migrating anything.",
+            "es": "Incorrecto. Agrega una enorme complejidad distribuida sin migrar nada."
+          }
+        },
+        {
+          "text": {
+            "en": "Keep the old application and copy each new feature into both the old and the new code",
+            "es": "Conservar la aplicación vieja y copiar cada funcionalidad nueva tanto en el código viejo como en el nuevo"
+          },
+          "why": {
+            "en": "Incorrect. It doubles the work and offers no path to retire the old system.",
+            "es": "Incorrecto. Duplica el trabajo y no ofrece un camino para retirar el sistema viejo."
+          }
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Incremental replacement lowers risk, shows value early and keeps the business able to change the product.",
+        "es": "El reemplazo incremental reduce el riesgo, muestra valor pronto y permite que el negocio siga cambiando el producto."
+      }
+    },
+    {
+      "id": "android-uiux-003",
+      "topic": "android-uiux",
+      "difficulty": "advanced",
+      "kind": "scenario",
+      "prompt": {
+        "en": "A Web API change must rename a field that the published Android app reads. Many users do not update the app right away. What do you do?",
+        "es": "Un cambio en la Web API debe renombrar un campo que lee la aplicación Android publicada. Muchas personas no la actualizan de inmediato. ¿Qué haces?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Rename the field and publish the new app version in the store on the same day",
+            "es": "Renombrar el campo y publicar el mismo día la nueva versión de la aplicación en la tienda"
+          },
+          "why": {
+            "en": "Incorrect. Installed old versions keep running and would break.",
+            "es": "Incorrecto. Las versiones viejas instaladas siguen en uso y dejarían de funcionar."
+          }
+        },
+        {
+          "text": {
+            "en": "Rename the field and ask users by email to update the app before they open it again",
+            "es": "Renombrar el campo y pedir por correo que actualicen la aplicación antes de volver a abrirla"
+          },
+          "why": {
+            "en": "Incorrect. You cannot rely on everyone reading and obeying the message in time.",
+            "es": "Incorrecto. No se puede contar con que todo el mundo lea y atienda el mensaje a tiempo."
+          }
+        },
+        {
+          "text": {
+            "en": "Rename the field only at night, when few people are using the mobile application",
+            "es": "Renombrar el campo solo de noche, cuando poca gente está usando la aplicación móvil"
+          },
+          "why": {
+            "en": "Incorrect. The incompatibility lasts after the night ends.",
+            "es": "Incorrecto. La incompatibilidad continúa cuando termina la noche."
+          }
+        },
+        {
+          "text": {
+            "en": "Keep the old contract working (versioned or with both fields) and retire it later",
+            "es": "Mantener el contrato anterior (con versiones o ambos campos) y retirarlo después"
+          },
+          "why": {
+            "en": "Correct. Old and new clients work together while adoption is measured, and then the old contract is removed.",
+            "es": "Correcto. Los clientes viejos y nuevos conviven mientras se mide la adopción, y luego se retira el contrato anterior."
+          }
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Mobile clients cannot be updated at will, so APIs must stay backward compatible during a planned deprecation.",
+        "es": "Las aplicaciones móviles no se actualizan a voluntad del equipo, así que la API debe ser compatible hacia atrás durante una retirada planificada."
+      }
+    },
+    {
+      "id": "databases-003",
+      "topic": "databases",
+      "difficulty": "advanced",
+      "kind": "code",
+      "prompt": {
+        "en": "In SQL Server, there is an index on created_at but this query still scans the whole table. What is the best fix?",
+        "es": "En SQL Server existe un índice sobre created_at, pero esta consulta igual recorre toda la tabla. ¿Cuál es la mejor corrección?"
+      },
+      "code": "SELECT COUNT(*)\nFROM orders\nWHERE YEAR(created_at) = 2026;",
+      "options": [
+        {
+          "text": {
+            "en": "Add a second index on the same created_at column so the optimizer has one more option",
+            "es": "Agregar un segundo índice sobre la misma columna created_at para que el optimizador tenga otra opción"
+          },
+          "why": {
+            "en": "Incorrect. A duplicate index has the same limitation and adds write cost.",
+            "es": "Incorrecto. Un índice duplicado tiene la misma limitación y encarece las escrituras."
+          }
+        },
+        {
+          "text": {
+            "en": "Add DISTINCT to the SELECT so that fewer rows need to be read from the table",
+            "es": "Agregar DISTINCT al SELECT para que se deban leer menos filas de la tabla"
+          },
+          "why": {
+            "en": "Incorrect. DISTINCT removes duplicates after reading; it does not reduce the reading.",
+            "es": "Incorrecto. DISTINCT elimina duplicados después de leer; no reduce la lectura."
+          }
+        },
+        {
+          "text": {
+            "en": "Filter the column by a date range: from 2026-01-01 and before 2027-01-01",
+            "es": "Filtrar la columna por un rango de fechas: desde 2026-01-01 y antes de 2027-01-01"
+          },
+          "why": {
+            "en": "Correct. Comparing the bare column lets the index seek directly to the range.",
+            "es": "Correcto. Al comparar la columna sin transformarla, el índice puede buscar directamente el rango."
+          }
+        },
+        {
+          "text": {
+            "en": "Replace COUNT(*) with COUNT(created_at) so that the engine uses the index on that column",
+            "es": "Cambiar COUNT(*) por COUNT(created_at) para que el motor use el índice de esa columna"
+          },
+          "why": {
+            "en": "Incorrect. The problem is the function in WHERE, not what is counted.",
+            "es": "Incorrecto. El problema es la función en el WHERE, no lo que se cuenta."
+          }
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Applying a function to a column usually prevents an index seek. Write the predicate as a range over the column itself.",
+        "es": "Aplicar una función a una columna suele impedir la búsqueda por índice. Escribe la condición como un rango sobre la propia columna."
+      }
+    },
+    {
+      "id": "devops-security-005",
+      "topic": "devops-security",
+      "difficulty": "advanced",
+      "kind": "scenario",
+      "prompt": {
+        "en": "A logged-in user changes the id in /api/records/123 and can read another person's record. What is the correct fix?",
+        "es": "Una persona autenticada cambia el id en /api/records/123 y puede leer el registro de otra. ¿Cuál es la corrección adecuada?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Check on the server, for every request, that this user is allowed to access that record",
+            "es": "Verificar en el servidor, en cada solicitud, que esa persona tenga permiso sobre ese registro"
+          },
+          "why": {
+            "en": "Correct. Authentication says who the user is; authorization per resource decides what they may read.",
+            "es": "Correcto. La autenticación dice quién es; la autorización por recurso decide qué puede leer."
+          }
+        },
+        {
+          "text": {
+            "en": "Replace the numeric ids with random identifiers so that they cannot be guessed",
+            "es": "Cambiar los id numéricos por identificadores aleatorios para que no se puedan adivinar"
+          },
+          "why": {
+            "en": "Incorrect. It only makes guessing harder; anyone who obtains an id still gets the record.",
+            "es": "Incorrecto. Solo dificulta adivinarlos; quien obtenga un id igual accede al registro."
+          }
+        },
+        {
+          "text": {
+            "en": "Hide the links to other people's records in the web and mobile interfaces",
+            "es": "Ocultar en las interfaces web y móvil los enlaces a los registros de otras personas"
+          },
+          "why": {
+            "en": "Incorrect. The API can be called directly, bypassing the interface.",
+            "es": "Incorrecto. La API se puede llamar directamente, sin pasar por la interfaz."
+          }
+        },
+        {
+          "text": {
+            "en": "Require HTTPS on the endpoint so that the requests travel encrypted over the network",
+            "es": "Exigir HTTPS en el endpoint para que las solicitudes viajen cifradas por la red"
+          },
+          "why": {
+            "en": "Incorrect. Encryption protects data in transit, not who is allowed to ask for it.",
+            "es": "Incorrecto. El cifrado protege los datos en tránsito, no quién puede pedirlos."
+          }
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "This is broken object level authorization: the server must verify ownership or permission on each object.",
+        "es": "Es un control de acceso roto a nivel de objeto: el servidor debe verificar propiedad o permiso sobre cada objeto."
+      }
+    },
+    {
+      "id": "devops-security-006",
+      "topic": "devops-security",
+      "difficulty": "advanced",
+      "kind": "concept",
+      "prompt": {
+        "en": "In an Azure DevOps pipeline that deploys to test and then production, which practice is best?",
+        "es": "En un pipeline de Azure DevOps que despliega a pruebas y luego a producción, ¿qué práctica es la mejor?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Rebuild from the source code in each environment, using that environment's secrets file in the repository",
+            "es": "Volver a compilar en cada ambiente, usando el archivo de secretos de ese ambiente guardado en el repositorio"
+          },
+          "why": {
+            "en": "Incorrect. Production would run a binary never tested, and the secrets would be exposed in Git.",
+            "es": "Incorrecto. Producción ejecutaría un binario nunca probado y los secretos quedarían expuestos en Git."
+          }
+        },
+        {
+          "text": {
+            "en": "Build once, promote the same artifact and supply secrets per environment from a secret store",
+            "es": "Compilar una vez, promover el mismo artefacto y tomar los secretos de cada ambiente desde un almacén"
+          },
+          "why": {
+            "en": "Correct. What was tested is what is deployed, and secrets stay out of the code and the artifact.",
+            "es": "Correcto. Se despliega lo que se probó, y los secretos quedan fuera del código y del artefacto."
+          }
+        },
+        {
+          "text": {
+            "en": "Build on a developer's computer and copy the result by hand to each of the servers",
+            "es": "Compilar en la computadora de una persona y copiar el resultado a mano en cada servidor"
+          },
+          "why": {
+            "en": "Incorrect. It is neither repeatable nor traceable.",
+            "es": "Incorrecto. No es repetible ni trazable."
+          }
+        },
+        {
+          "text": {
+            "en": "Build once and include the secrets of every environment inside the artifact that is deployed",
+            "es": "Compilar una vez e incluir dentro del artefacto los secretos de todos los ambientes"
+          },
+          "why": {
+            "en": "Incorrect. Anyone with the artifact would get the production secrets.",
+            "es": "Incorrecto. Quien tenga el artefacto obtendría los secretos de producción."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "A single immutable artifact with external configuration keeps deployments reproducible and secrets protected.",
+        "es": "Un solo artefacto inmutable con configuración externa mantiene los despliegues reproducibles y los secretos protegidos."
       }
     }
   ]
