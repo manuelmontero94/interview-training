@@ -1,6 +1,6 @@
 # SPEC 03 — Banco de preguntas: Gestor de proyectos informáticos (INEC 246-2026)
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** SPEC 01, SPEC 02
 > **Fecha:** 2026-12-12
 > **Objetivo:** Añadir un banco bilingüe de 45 preguntas, con más peso en gestión, para practicar el Concurso Mixto N° 246-2026 del INEC.
