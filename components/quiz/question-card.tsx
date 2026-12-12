@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLocale } from "@/components/i18n/locale-provider";
+import { stripVerdict } from "@/lib/quiz/verdict";
 import type { Answer, SessionQuestion } from "@/lib/quiz/types";
 
 const LETTERS = ["A", "B", "C", "D"] as const;
@@ -17,15 +19,6 @@ const KEY_TO_POSITION: Record<string, number> = {
   d: 3,
 };
 
-// `why` strings start with "Correct." / "Incorrect."; the heading above already says so.
-const stripVerdict = (why: string) => why.replace(/^(In)?correct\.\s*/i, "");
-
-const DIFFICULTY_LABEL = {
-  beginner: "Beginner",
-  intermediate: "Intermediate",
-  advanced: "Advanced",
-} as const;
-
 interface QuestionCardProps {
   item: SessionQuestion;
   topicLabel: string;
@@ -41,6 +34,7 @@ export function QuestionCard({
   total,
   onNext,
 }: QuestionCardProps) {
+  const { t } = useLocale();
   const { question, order } = item;
   // Index in the original options array; null until the user answers.
   const [chosen, setChosen] = useState<0 | 1 | 2 | 3 | null>(null);
@@ -88,6 +82,8 @@ export function QuestionCard({
           setChosen(order[pos] as 0 | 1 | 2 | 3);
         }
       } else if (e.key === "Enter") {
+        // On a flag, Enter only switches the language.
+        if (target?.closest("[data-language-switcher]")) return;
         // preventDefault stops a focused button from also firing a click.
         e.preventDefault();
         onNext({
@@ -107,15 +103,15 @@ export function QuestionCard({
     <section className="mt-8" aria-labelledby="question-prompt">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         <p className="text-xl font-semibold tabular-nums tracking-tight">
-          <span className="sr-only">Question </span>
+          <span className="sr-only">{t.question.srQuestion}</span>
           {position} / {total}
         </p>
-        <ul className="flex flex-wrap gap-2" aria-label="Question details">
+        <ul className="flex flex-wrap gap-2" aria-label={t.question.details}>
           <li className="rounded-full border border-ink/30 px-3 py-0.5 text-sm">
             {topicLabel}
           </li>
           <li className="rounded-full border border-ink/30 px-3 py-0.5 text-sm">
-            {DIFFICULTY_LABEL[question.difficulty]}
+            {t.difficulty[question.difficulty]}
           </li>
         </ul>
       </div>
@@ -185,9 +181,9 @@ export function QuestionCard({
               <span className="pt-0.5">
                 {option.text}
                 {state === "right" ? (
-                  <span className="sr-only"> (correct answer)</span>
+                  <span className="sr-only">{t.question.srCorrectAnswer}</span>
                 ) : state === "wrong" ? (
-                  <span className="sr-only"> (your answer, incorrect)</span>
+                  <span className="sr-only">{t.question.srWrongAnswer}</span>
                 ) : null}
               </span>
             </button>
@@ -197,7 +193,7 @@ export function QuestionCard({
 
       {!answered ? (
         <p className="mt-4 hidden text-sm text-ink-soft sm:block">
-          Press 1–4 or A–D to answer, then Enter for the next question.
+          {t.question.keyboardHint}
         </p>
       ) : null}
 
@@ -220,19 +216,19 @@ export function QuestionCard({
                 isCorrect ? "text-correct" : "text-wrong"
               }`}
             >
-              {isCorrect ? "Correct" : "Not quite"}
+              {isCorrect ? t.question.correct : t.question.notQuite}
             </h3>
 
             {!isCorrect ? (
               <div className="mt-3">
-                <h4 className="font-semibold">Why your answer doesn&apos;t work</h4>
+                <h4 className="font-semibold">{t.question.whyWrong}</h4>
                 <p className="mt-1">{stripVerdict(question.options[chosen].why)}</p>
               </div>
             ) : null}
 
             <div className="mt-4">
               <h4 className="font-semibold">
-                {isCorrect ? "Why it works" : "The correct answer"}
+                {isCorrect ? t.question.whyRight : t.question.correctAnswer}
               </h4>
               <p className="mt-1">{stripVerdict(question.options[question.correct].why)}</p>
               <p className="mt-3">{question.explanation}</p>
@@ -248,10 +244,10 @@ export function QuestionCard({
             onClick={next}
             className="inline-flex min-h-14 items-center justify-center rounded-xl bg-cobalt px-8 text-lg font-semibold text-white transition-colors hover:bg-cobalt-deep"
           >
-            {isLast ? "See results" : "Next"}
+            {isLast ? t.question.seeResults : t.question.next}
           </button>
           <p className="hidden text-sm text-ink-soft sm:block">
-            or press Enter
+            {t.question.orPressEnter}
           </p>
         </div>
       ) : null}
