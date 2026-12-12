@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "@/components/i18n/locale-provider";
+import { localize } from "@/lib/i18n/locales";
 import { stripVerdict } from "@/lib/quiz/verdict";
 import type { Answer, SessionQuestion } from "@/lib/quiz/types";
 
@@ -34,7 +35,7 @@ export function QuestionCard({
   total,
   onNext,
 }: QuestionCardProps) {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
   const { question, order } = item;
   // Index in the original options array; null until the user answers.
   const [chosen, setChosen] = useState<0 | 1 | 2 | 3 | null>(null);
@@ -129,7 +130,7 @@ export function QuestionCard({
         id="question-prompt"
         className="mt-8 text-balance text-[1.5rem] font-semibold leading-snug tracking-[-0.01em] sm:text-[1.75rem]"
       >
-        {question.prompt}
+        {localize(question.prompt, locale)}
       </h2>
 
       {question.code ? (
@@ -179,7 +180,7 @@ export function QuestionCard({
                 )}
               </span>
               <span className="pt-0.5">
-                {option.text}
+                {localize(option.text, locale)}
                 {state === "right" ? (
                   <span className="sr-only">{t.question.srCorrectAnswer}</span>
                 ) : state === "wrong" ? (
@@ -222,7 +223,7 @@ export function QuestionCard({
             {!isCorrect ? (
               <div className="mt-3">
                 <h4 className="font-semibold">{t.question.whyWrong}</h4>
-                <p className="mt-1">{stripVerdict(question.options[chosen].why)}</p>
+                <p className="mt-1">{stripVerdict(localize(question.options[chosen].why, locale))}</p>
               </div>
             ) : null}
 
@@ -230,8 +231,12 @@ export function QuestionCard({
               <h4 className="font-semibold">
                 {isCorrect ? t.question.whyRight : t.question.correctAnswer}
               </h4>
-              <p className="mt-1">{stripVerdict(question.options[question.correct].why)}</p>
-              <p className="mt-3">{question.explanation}</p>
+              <p className="mt-1">
+                {stripVerdict(
+                  localize(question.options[question.correct].why, locale),
+                )}
+              </p>
+              <p className="mt-3">{localize(question.explanation, locale)}</p>
             </div>
           </div>
         ) : null}

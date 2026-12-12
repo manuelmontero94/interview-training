@@ -3,6 +3,13 @@ export const LOCALES = ["en", "es"] as const;
 export type Locale = (typeof LOCALES)[number];
 export type LocalizedText = Record<Locale, string>;
 
+// Temporary: a plain string is bank content that hasn't been translated yet.
+export type Text = string | LocalizedText;
+
+export function localize(text: Text, locale: Locale): string {
+  return typeof text === "string" ? text : text[locale];
+}
+
 // Used for the server render and whenever the browser isn't in Spanish.
 export const DEFAULT_LOCALE: Locale = "en";
 

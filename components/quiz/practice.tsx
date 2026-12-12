@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { useLocale } from "@/components/i18n/locale-provider";
+import { localize } from "@/lib/i18n/locales";
 import { buildSession, DEFAULT_COUNT } from "@/lib/quiz/session";
 import type {
   Answer,
@@ -25,7 +26,7 @@ type Phase =
   | { name: "summary"; session: SessionQuestion[]; answers: Answer[] };
 
 export function Practice({ bank }: { bank: JobBank }) {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
   const [config, setConfig] = useState<SessionConfig>({
     topics: [],
     count: DEFAULT_COUNT,
@@ -51,8 +52,10 @@ export function Practice({ bank }: { bank: JobBank }) {
     });
   }, []);
 
-  const topicLabel = (id: string) =>
-    bank.topics.find((topic) => topic.id === id)?.label ?? id;
+  const topicLabel = (id: string) => {
+    const label = bank.topics.find((topic) => topic.id === id)?.label;
+    return label ? localize(label, locale) : id;
+  };
 
   return (
     <main className="mx-auto flex w-full max-w-[44rem] flex-1 flex-col px-5 pb-16 pt-6 sm:px-8 sm:pt-10">
@@ -71,7 +74,7 @@ export function Practice({ bank }: { bank: JobBank }) {
               : "text-xl font-bold tracking-[-0.01em] [font-stretch:85%]"
           }
         >
-          {bank.title}
+          {localize(bank.title, locale)}
         </h1>
         {phase.name === "setup" ? (
           <p className="mt-3 text-lg text-ink-soft">

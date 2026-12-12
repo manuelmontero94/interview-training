@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useLocale } from "@/components/i18n/locale-provider";
+import { localize } from "@/lib/i18n/locales";
 import { summarize } from "@/lib/quiz/session";
 import { stripVerdict } from "@/lib/quiz/verdict";
 import type { Answer, JobBank, SessionQuestion } from "@/lib/quiz/types";
@@ -21,7 +22,7 @@ export function SessionSummary({
   onPracticeAgain,
   onChangeSettings,
 }: SessionSummaryProps) {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
   const summary = summarize(session, answers);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -34,7 +35,10 @@ export function SessionSummary({
   const byTopic = [...summary.byTopic].sort(
     (a, b) => (topicOrder.get(a.topic) ?? 0) - (topicOrder.get(b.topic) ?? 0),
   );
-  const label = (id: string) => bank.topics.find((topic) => topic.id === id)?.label ?? id;
+  const label = (id: string) => {
+    const text = bank.topics.find((topic) => topic.id === id)?.label;
+    return text ? localize(text, locale) : id;
+  };
 
   return (
     <section className="mt-8" aria-labelledby="summary-heading">
@@ -107,7 +111,7 @@ export function SessionSummary({
             >
               <p className="text-sm text-ink-soft">{label(question.topic)}</p>
               <p className="mt-1 text-lg font-semibold leading-snug">
-                {question.prompt}
+                {localize(question.prompt, locale)}
               </p>
 
               {question.code ? (
@@ -124,9 +128,9 @@ export function SessionSummary({
                   <dt className="font-semibold text-wrong">
                     {t.summary.yourAnswer}
                   </dt>
-                  <dd className="mt-1">{question.options[chosen].text}</dd>
+                  <dd className="mt-1">{localize(question.options[chosen].text, locale)}</dd>
                   <dd className="mt-1 text-ink-soft">
-                    {stripVerdict(question.options[chosen].why)}
+                    {stripVerdict(localize(question.options[chosen].why, locale))}
                   </dd>
                 </div>
                 <div className="rounded-lg border-2 border-correct bg-correct-tint p-3">
@@ -134,15 +138,17 @@ export function SessionSummary({
                     {t.summary.correctAnswer}
                   </dt>
                   <dd className="mt-1">
-                    {question.options[question.correct].text}
+                    {localize(question.options[question.correct].text, locale)}
                   </dd>
                   <dd className="mt-1 text-ink-soft">
-                    {stripVerdict(question.options[question.correct].why)}
+                    {stripVerdict(
+                      localize(question.options[question.correct].why, locale),
+                    )}
                   </dd>
                 </div>
               </dl>
 
-              <p className="mt-4">{question.explanation}</p>
+              <p className="mt-4">{localize(question.explanation, locale)}</p>
             </li>
           ))}
         </ol>

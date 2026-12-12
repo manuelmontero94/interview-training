@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale } from "@/components/i18n/locale-provider";
+import { localize } from "@/lib/i18n/locales";
 import { filterQuestions, MAX_COUNT, MIN_COUNT } from "@/lib/quiz/session";
 import type {
   DifficultyFilter,
@@ -23,7 +24,7 @@ interface SetupFormProps {
 }
 
 export function SetupForm({ bank, config, onChange, onStart }: SetupFormProps) {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
   const available = filterQuestions(bank, config).length;
   const sliderMax = Math.max(MIN_COUNT, Math.min(MAX_COUNT, available));
   const sliderValue = Math.min(Math.max(config.count, MIN_COUNT), sliderMax);
@@ -79,7 +80,7 @@ export function SetupForm({ bank, config, onChange, onStart }: SetupFormProps) {
               pressed={config.topics.includes(topic.id)}
               onClick={() => toggleTopic(topic.id)}
             >
-              {topic.label}
+              {localize(topic.label, locale)}
               <span className="ml-2 text-ink-soft">
                 {perTopic.get(topic.id)}
               </span>
