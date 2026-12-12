@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { useLocale } from "@/components/i18n/locale-provider";
-import { localize } from "@/lib/i18n/locales";
 import { buildSession, DEFAULT_COUNT } from "@/lib/quiz/session";
 import type {
   Answer,
@@ -54,7 +53,7 @@ export function Practice({ bank }: { bank: JobBank }) {
 
   const topicLabel = (id: string) => {
     const label = bank.topics.find((topic) => topic.id === id)?.label;
-    return label ? localize(label, locale) : id;
+    return label ? label[locale] : id;
   };
 
   return (
@@ -74,7 +73,7 @@ export function Practice({ bank }: { bank: JobBank }) {
               : "text-xl font-bold tracking-[-0.01em] [font-stretch:85%]"
           }
         >
-          {localize(bank.title, locale)}
+          {bank.title[locale]}
         </h1>
         {phase.name === "setup" ? (
           <p className="mt-3 text-lg text-ink-soft">

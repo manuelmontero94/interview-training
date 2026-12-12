@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useLocale } from "@/components/i18n/locale-provider";
-import { localize, type Text } from "@/lib/i18n/locales";
+import type { LocalizedText } from "@/lib/i18n/locales";
 import type { Topic } from "@/lib/quiz/types";
 
 // What the home page needs from a bank, so the questions aren't sent with it.
 export interface BankSummary {
   slug: string;
-  title: Text;
+  title: LocalizedText;
   company: string;
   location: string;
   topics: Topic[];
@@ -51,7 +51,7 @@ export function Home({ banks }: { banks: BankSummary[] }) {
                     {bank.company}, {bank.location}
                   </p>
                   <h3 className="mt-2 text-balance text-[clamp(1.9rem,6.5vw,2.75rem)] font-bold leading-[1.02] tracking-[-0.03em] [font-stretch:85%]">
-                    {localize(bank.title, locale)}
+                    {bank.title[locale]}
                   </h3>
 
                   <ul
@@ -63,7 +63,7 @@ export function Home({ banks }: { banks: BankSummary[] }) {
                         key={topic.id}
                         className="rounded-full border border-white/30 px-3 py-1 text-sm text-white/90"
                       >
-                        {localize(topic.label, locale)}
+                        {topic.label[locale]}
                       </li>
                     ))}
                   </ul>

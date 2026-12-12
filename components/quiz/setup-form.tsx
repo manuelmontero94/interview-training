@@ -1,7 +1,6 @@
 "use client";
 
 import { useLocale } from "@/components/i18n/locale-provider";
-import { localize } from "@/lib/i18n/locales";
 import { filterQuestions, MAX_COUNT, MIN_COUNT } from "@/lib/quiz/session";
 import type {
   DifficultyFilter,
@@ -80,7 +79,7 @@ export function SetupForm({ bank, config, onChange, onStart }: SetupFormProps) {
               pressed={config.topics.includes(topic.id)}
               onClick={() => toggleTopic(topic.id)}
             >
-              {localize(topic.label, locale)}
+              {topic.label[locale]}
               <span className="ml-2 text-ink-soft">
                 {perTopic.get(topic.id)}
               </span>

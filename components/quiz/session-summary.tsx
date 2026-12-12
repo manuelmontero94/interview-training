@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { useLocale } from "@/components/i18n/locale-provider";
-import { localize } from "@/lib/i18n/locales";
 import { summarize } from "@/lib/quiz/session";
 import { stripVerdict } from "@/lib/quiz/verdict";
 import type { Answer, JobBank, SessionQuestion } from "@/lib/quiz/types";
@@ -37,7 +36,7 @@ export function SessionSummary({
   );
   const label = (id: string) => {
     const text = bank.topics.find((topic) => topic.id === id)?.label;
-    return text ? localize(text, locale) : id;
+    return text ? text[locale] : id;
   };
 
   return (
@@ -111,7 +110,7 @@ export function SessionSummary({
             >
               <p className="text-sm text-ink-soft">{label(question.topic)}</p>
               <p className="mt-1 text-lg font-semibold leading-snug">
-                {localize(question.prompt, locale)}
+                {question.prompt[locale]}
               </p>
 
               {question.code ? (
@@ -128,9 +127,9 @@ export function SessionSummary({
                   <dt className="font-semibold text-wrong">
                     {t.summary.yourAnswer}
                   </dt>
-                  <dd className="mt-1">{localize(question.options[chosen].text, locale)}</dd>
+                  <dd className="mt-1">{question.options[chosen].text[locale]}</dd>
                   <dd className="mt-1 text-ink-soft">
-                    {stripVerdict(localize(question.options[chosen].why, locale))}
+                    {stripVerdict(question.options[chosen].why[locale])}
                   </dd>
                 </div>
                 <div className="rounded-lg border-2 border-correct bg-correct-tint p-3">
@@ -138,17 +137,17 @@ export function SessionSummary({
                     {t.summary.correctAnswer}
                   </dt>
                   <dd className="mt-1">
-                    {localize(question.options[question.correct].text, locale)}
+                    {question.options[question.correct].text[locale]}
                   </dd>
                   <dd className="mt-1 text-ink-soft">
                     {stripVerdict(
-                      localize(question.options[question.correct].why, locale),
+                      question.options[question.correct].why[locale],
                     )}
                   </dd>
                 </div>
               </dl>
 
-              <p className="mt-4">{localize(question.explanation, locale)}</p>
+              <p className="mt-4">{question.explanation[locale]}</p>
             </li>
           ))}
         </ol>

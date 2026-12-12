@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "@/components/i18n/locale-provider";
-import { localize } from "@/lib/i18n/locales";
 import { stripVerdict } from "@/lib/quiz/verdict";
 import type { Answer, SessionQuestion } from "@/lib/quiz/types";
 
@@ -130,7 +129,7 @@ export function QuestionCard({
         id="question-prompt"
         className="mt-8 text-balance text-[1.5rem] font-semibold leading-snug tracking-[-0.01em] sm:text-[1.75rem]"
       >
-        {localize(question.prompt, locale)}
+        {question.prompt[locale]}
       </h2>
 
       {question.code ? (
@@ -180,7 +179,7 @@ export function QuestionCard({
                 )}
               </span>
               <span className="pt-0.5">
-                {localize(option.text, locale)}
+                {option.text[locale]}
                 {state === "right" ? (
                   <span className="sr-only">{t.question.srCorrectAnswer}</span>
                 ) : state === "wrong" ? (
@@ -223,7 +222,7 @@ export function QuestionCard({
             {!isCorrect ? (
               <div className="mt-3">
                 <h4 className="font-semibold">{t.question.whyWrong}</h4>
-                <p className="mt-1">{stripVerdict(localize(question.options[chosen].why, locale))}</p>
+                <p className="mt-1">{stripVerdict(question.options[chosen].why[locale])}</p>
               </div>
             ) : null}
 
@@ -233,10 +232,10 @@ export function QuestionCard({
               </h4>
               <p className="mt-1">
                 {stripVerdict(
-                  localize(question.options[question.correct].why, locale),
+                  question.options[question.correct].why[locale],
                 )}
               </p>
-              <p className="mt-3">{localize(question.explanation, locale)}</p>
+              <p className="mt-3">{question.explanation[locale]}</p>
             </div>
           </div>
         ) : null}
