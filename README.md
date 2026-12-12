@@ -20,7 +20,10 @@ La sesión vive solo en memoria: no hay cuentas ni base de datos. Lo único que 
 
 Cada oferta es un archivo JSON en `data/jobs/<slug>.json`. Las preguntas no se generan en runtime: se escriben con un modelo de IA a partir de la oferta y se revisan antes de añadirlas.
 
-Banco actual: **Frontend Software Engineer II, Sumo Logic** con 45 preguntas (15 por dificultad) y 8 temas: React, TypeScript, Testing, GraphQL, Build tooling y CI/CD, UX/UI y analítica de uso, Full-stack y AWS, y Behavioral.
+Bancos actuales, cada uno con 45 preguntas (15 por dificultad):
+
+- **Frontend Software Engineer II, Sumo Logic**: 8 temas: React, TypeScript, Testing, GraphQL, Build tooling y CI/CD, UX/UI y analítica de uso, Full-stack y AWS, y Behavioral.
+- **Gestor de proyectos informáticos, INEC** (Concurso Mixto N° 246-2026): 7 temas, con 60 % de gestión (liderazgo y coordinación de equipos; gestión de proyectos ágil y tradicional; riesgos, decisiones e impedimentos) y 40 % técnico (.NET 8+, arquitecturas y Web APIs; Android y UI/UX; SQL Server y PostgreSQL; Git, Azure DevOps y seguridad). Es práctica basada en los requisitos publicados, no una réplica de la prueba oficial.
 
 Para añadir una oferta:
 

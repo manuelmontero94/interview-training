@@ -1,11 +1,15 @@
 import { LOCALES, type LocalizedText } from "@/lib/i18n/locales";
+import inecGestorProyectos from "@/data/jobs/inec-gestor-proyectos-informaticos.json";
 import sumologicFrontendSeIi from "@/data/jobs/sumologic-frontend-se-ii.json";
 import type { JobBank } from "./types";
 
 // Register each bank here: import it from data/jobs/<slug>.json and add it to the array.
 // The cast is needed because JSON imports widen tuple/literal types (options, correct);
 // validateBank() checks those at load time.
-const rawBanks = [sumologicFrontendSeIi as unknown as JobBank];
+const rawBanks = [
+  sumologicFrontendSeIi as unknown as JobBank,
+  inecGestorProyectos as unknown as JobBank,
+];
 
 const DIFFICULTIES = ["beginner", "intermediate", "advanced"];
 const KINDS = ["concept", "code", "scenario", "behavioral"];
