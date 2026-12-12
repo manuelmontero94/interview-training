@@ -1,3 +1,4 @@
+import { LOCALES, type LocalizedText } from "@/lib/i18n/locales";
 import sumologicFrontendSeIi from "@/data/jobs/sumologic-frontend-se-ii.json";
 import type { JobBank } from "./types";
 
@@ -13,6 +14,19 @@ function validateBank(bank: JobBank): void {
   const fail = (msg: string): never => {
     throw new Error(`Invalid job bank "${bank.slug}": ${msg}`);
   };
+
+  // Every translatable field needs non-empty text in every language.
+  const requireText = (text: LocalizedText | undefined, field: string) => {
+    for (const locale of LOCALES) {
+      const value = text?.[locale];
+      if (typeof value !== "string" || !value.trim()) {
+        fail(`${field} is missing "${locale}" text`);
+      }
+    }
+  };
+
+  requireText(bank.title, "title");
+  for (const topic of bank.topics) requireText(topic.label, `topic "${topic.id}" label`);
 
   const topicIds = new Set(bank.topics.map((t) => t.id));
   if (topicIds.size !== bank.topics.length) fail("duplicate topic ids");
@@ -31,10 +45,12 @@ function validateBank(bank: JobBank): void {
     if (![0, 1, 2, 3].includes(q.correct)) {
       fail(`question "${q.id}" has "correct" outside 0–3`);
     }
-    if (q.options.some((o) => !o.text || !o.why)) {
-      fail(`question "${q.id}" has an option without text or why`);
-    }
-    if (!q.prompt || !q.explanation) fail(`question "${q.id}" is missing prompt or explanation`);
+    requireText(q.prompt, `question "${q.id}" prompt`);
+    requireText(q.explanation, `question "${q.id}" explanation`);
+    q.options.forEach((option, i) => {
+      requireText(option.text, `question "${q.id}" option ${i} text`);
+      requireText(option.why, `question "${q.id}" option ${i} why`);
+    });
     if ((q.kind === "code") !== (q.code !== undefined)) {
       fail(`question "${q.id}": "code" must be present only when kind is "code"`);
     }

@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "@/components/i18n/locale-provider";
 import { filterQuestions, MAX_COUNT, MIN_COUNT } from "@/lib/quiz/session";
 import type {
   DifficultyFilter,
@@ -7,11 +8,11 @@ import type {
   SessionConfig,
 } from "@/lib/quiz/types";
 
-const DIFFICULTIES: { value: DifficultyFilter; label: string }[] = [
-  { value: "beginner", label: "Beginner" },
-  { value: "intermediate", label: "Intermediate" },
-  { value: "advanced", label: "Advanced" },
-  { value: "mixed", label: "Mixed" },
+const DIFFICULTIES: DifficultyFilter[] = [
+  "beginner",
+  "intermediate",
+  "advanced",
+  "mixed",
 ];
 
 interface SetupFormProps {
@@ -22,6 +23,7 @@ interface SetupFormProps {
 }
 
 export function SetupForm({ bank, config, onChange, onStart }: SetupFormProps) {
+  const { locale, t } = useLocale();
   const available = filterQuestions(bank, config).length;
   const sliderMax = Math.max(MIN_COUNT, Math.min(MAX_COUNT, available));
   const sliderValue = Math.min(Math.max(config.count, MIN_COUNT), sliderMax);
@@ -32,18 +34,18 @@ export function SetupForm({ bank, config, onChange, onStart }: SetupFormProps) {
 
   // How many questions each topic offers at the chosen difficulty.
   const perTopic = new Map<string, number>(
-    bank.topics.map((t) => [
-      t.id,
+    bank.topics.map((topic) => [
+      topic.id,
       filterQuestions(bank, {
         ...config,
-        topics: [t.id],
+        topics: [topic.id],
       }).length,
     ]),
   );
 
   function toggleTopic(id: string) {
     const topics = config.topics.includes(id)
-      ? config.topics.filter((t) => t !== id)
+      ? config.topics.filter((topic) => topic !== id)
       : [...config.topics, id];
     // Selecting every topic is the same as "all".
     onChange({
@@ -61,13 +63,15 @@ export function SetupForm({ bank, config, onChange, onStart }: SetupFormProps) {
       }}
     >
       <fieldset>
-        <legend className="text-xl font-semibold tracking-tight">Topics</legend>
+        <legend className="text-xl font-semibold tracking-tight">
+          {t.setup.topics}
+        </legend>
         <div className="mt-4 flex flex-wrap gap-2">
           <Chip
             pressed={config.topics.length === 0}
             onClick={() => onChange({ ...config, topics: [] })}
           >
-            All topics
+            {t.setup.allTopics}
           </Chip>
           {bank.topics.map((topic) => (
             <Chip
@@ -75,7 +79,7 @@ export function SetupForm({ bank, config, onChange, onStart }: SetupFormProps) {
               pressed={config.topics.includes(topic.id)}
               onClick={() => toggleTopic(topic.id)}
             >
-              {topic.label}
+              {topic.label[locale]}
               <span className="ml-2 text-ink-soft">
                 {perTopic.get(topic.id)}
               </span>
@@ -87,7 +91,7 @@ export function SetupForm({ bank, config, onChange, onStart }: SetupFormProps) {
       <div>
         <div className="flex items-baseline justify-between gap-4">
           <label htmlFor="count" className="text-xl font-semibold tracking-tight">
-            Number of questions
+            {t.setup.count}
           </label>
           <output
             htmlFor="count"
@@ -117,21 +121,21 @@ export function SetupForm({ bank, config, onChange, onStart }: SetupFormProps) {
 
       <fieldset>
         <legend className="text-xl font-semibold tracking-tight">
-          Difficulty
+          {t.setup.difficulty}
         </legend>
         <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {DIFFICULTIES.map((d) => (
-            <label key={d.value} className="block">
+          {DIFFICULTIES.map((value) => (
+            <label key={value} className="block">
               <input
                 type="radio"
                 name="difficulty"
-                value={d.value}
-                checked={config.difficulty === d.value}
-                onChange={() => onChange({ ...config, difficulty: d.value })}
+                value={value}
+                checked={config.difficulty === value}
+                onChange={() => onChange({ ...config, difficulty: value })}
                 className="peer sr-only"
               />
               <span className="flex min-h-12 cursor-pointer items-center justify-center rounded-xl border-2 border-ink/25 px-3 font-medium transition-colors hover:border-ink peer-checked:border-ink peer-checked:bg-marker peer-checked:font-semibold peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-cobalt">
-                {d.label}
+                {t.difficulty[value]}
               </span>
             </label>
           ))}
@@ -141,17 +145,17 @@ export function SetupForm({ bank, config, onChange, onStart }: SetupFormProps) {
       <div className="flex flex-col gap-3">
         <p aria-live="polite" className={empty ? "font-medium text-wrong" : "text-ink-soft"}>
           {empty
-            ? "No questions match these filters. Choose other topics or another difficulty."
+            ? t.setup.noMatch
             : limited
-              ? `Only ${available} ${available === 1 ? "question matches" : "questions match"} these filters, so the session will use all of them.`
-              : `${available} questions match these filters.`}
+              ? t.setup.onlyMatch(available)
+              : t.setup.match(available)}
         </p>
         <button
           type="submit"
           disabled={empty}
           className="inline-flex min-h-14 items-center justify-center rounded-xl bg-cobalt px-8 text-lg font-semibold text-white transition-colors hover:bg-cobalt-deep disabled:cursor-not-allowed disabled:bg-ink/20 disabled:text-ink/60 sm:w-fit"
         >
-          Start
+          {t.setup.start}
         </button>
       </div>
     </form>

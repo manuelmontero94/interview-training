@@ -1,14 +1,16 @@
+import type { LocalizedText } from "@/lib/i18n/locales";
+
 export type Difficulty = "beginner" | "intermediate" | "advanced";
 export type QuestionKind = "concept" | "code" | "scenario" | "behavioral";
 
 export interface Topic {
   id: string; // kebab-case, e.g. "react"
-  label: string; // "React"
+  label: LocalizedText; // "React"
 }
 
 export interface Option {
-  text: string;
-  why: string; // why it is correct or incorrect; shown after answering
+  text: LocalizedText;
+  why: LocalizedText; // why it is correct or incorrect; shown after answering
 }
 
 export interface Question {
@@ -16,16 +18,16 @@ export interface Question {
   topic: string; // Topic.id
   difficulty: Difficulty;
   kind: QuestionKind;
-  prompt: string;
+  prompt: LocalizedText;
   code?: string; // only for kind "code"; rendered in <pre>
   options: [Option, Option, Option, Option];
   correct: 0 | 1 | 2 | 3; // index into options as stored in the JSON
-  explanation: string; // general explanation of the correct answer
+  explanation: LocalizedText; // general explanation of the correct answer
 }
 
 export interface JobBank {
   slug: string; // = file name, e.g. "sumologic-frontend-se-ii"
-  title: string; // "Frontend Software Engineer II"
+  title: LocalizedText; // "Frontend Software Engineer II"
   company: string; // "Sumo Logic"
   location: string; // "San José, Costa Rica"
   sourceUrl: string;

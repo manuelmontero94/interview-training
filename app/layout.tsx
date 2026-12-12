@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
+import { LanguageSwitcher } from "@/components/i18n/language-switcher";
+import { LocaleProvider } from "@/components/i18n/locale-provider";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -25,7 +27,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${bricolage.variable} ${jetbrains.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="relative min-h-full flex flex-col">
+        <LocaleProvider>
+          <LanguageSwitcher />
+          {children}
+        </LocaleProvider>
+      </body>
     </html>
   );
 }

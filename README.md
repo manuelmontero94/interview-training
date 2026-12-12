@@ -6,14 +6,15 @@ El objetivo es aprender, no competir: no hay temporizador ni puntuación competi
 
 ### Qué hace hoy
 
+- **Idioma**: toda la app y todas las preguntas están en inglés y en español. Se elige con las banderas de arriba a la derecha y el cambio es inmediato, sin perder la sesión en curso. La primera visita usa el idioma del navegador y la elección se recuerda en `localStorage`.
 - **Inicio (`/`)**: lista las ofertas disponibles, una tarjeta por banco de preguntas, con empresa, temas y número de preguntas.
 - **Configuración (`/practice/[job]`)**: elige temas (todos, uno o varios), cantidad de preguntas (5–30, por defecto 10, limitada a las disponibles) y dificultad (`beginner`, `intermediate`, `advanced`, `mixed`).
 - **Sesión**: preguntas y opciones en orden aleatorio, indicador de progreso, etiquetas de tema y dificultad, y bloque de código en las preguntas de tipo `code`.
 - **Respuesta**: se bloquean las opciones, se marca la correcta y la elegida, y se muestra la explicación inline.
 - **Atajos de teclado**: `1`–`4` o `A`–`D` para responder, `Enter` para avanzar.
-- **Resumen final**: aciertos totales, aciertos por tema, preguntas falladas con su explicación, y botones "Practice again" y "Change settings".
+- **Resumen final**: aciertos totales, aciertos por tema, preguntas falladas con su explicación, y botones para practicar de nuevo o cambiar los ajustes.
 
-La sesión vive solo en memoria: no hay cuentas, base de datos ni persistencia entre visitas. La UI y el contenido están en inglés.
+La sesión vive solo en memoria: no hay cuentas ni base de datos. Lo único que se guarda entre visitas es el idioma elegido.
 
 ### Banco de preguntas
 
@@ -26,7 +27,9 @@ Para añadir una oferta:
 1. Crea `data/jobs/<slug>.json` siguiendo los tipos de `lib/quiz/types.ts`.
 2. Regístralo en `lib/quiz/banks.ts` (import y entrada en `rawBanks`).
 
-`validateBank()` comprueba al cargar: ids únicos, tema existente, 4 opciones con `text` y `why`, `correct` entre 0 y 3, y `code` solo cuando `kind` es `code`.
+El título, las etiquetas de tema, los enunciados, las opciones, los `why` y las explicaciones llevan los dos idiomas (`{ "en": "…", "es": "…" }`). El código no se traduce. Los textos de la interfaz están en `lib/i18n/messages.ts`.
+
+`validateBank()` comprueba al cargar: texto en `en` y `es` en cada campo traducible, ids únicos, tema existente, 4 opciones con `text` y `why`, `correct` entre 0 y 3, y `code` solo cuando `kind` es `code`.
 
 ### Desarrollo
 
@@ -41,8 +44,8 @@ Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4.
 
 ### Flujo de trabajo
 
-El proyecto usa desarrollo guiado por specs. Las specs están en `specs/` (la actual es `01-mvp-quiz-entrevistas.md`) y se crean e implementan con las skills `/spec` y `/spec-impl`.
+El proyecto usa desarrollo guiado por specs. Las specs están en `specs/` (implementadas: `01-mvp-quiz-entrevistas.md` y `02-i18n-ingles-espanol.md`) y se crean e implementan con las skills `/spec` y `/spec-impl`.
 
 ### Fuera de alcance por ahora
 
-Generación de preguntas desde la app, historial y repaso de fallos, temporizador, comodines, pistas, cuentas, i18n y tests automatizados.
+Generación de preguntas desde la app, historial y repaso de fallos, temporizador, comodines, pistas, cuentas, más idiomas y tests automatizados.
