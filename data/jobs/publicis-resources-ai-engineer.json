@@ -2536,8 +2536,8 @@
       ],
       "correct": 3,
       "explanation": {
-        "en": "This is indirect prompt injection, part of LLM01 in the OWASP Top 10 for LLM applications. Since there is no known foolproof way to prevent it at the prompt level, permissions and controls belong outside the model.",
-        "es": "Esto es una inyección de prompt indirecta, parte de LLM01 en el OWASP Top 10 para aplicaciones con LLM. Como no se conoce una forma infalible de evitarla desde el prompt, los permisos y controles deben estar fuera del modelo."
+        "en": "This is indirect prompt injection, part of LLM01 in the OWASP Top 10 for LLM applications. OWASP notes that it is unclear whether a foolproof prevention exists, so permissions and controls belong outside the model.",
+        "es": "Esto es una inyección de prompt indirecta, parte de LLM01 en el OWASP Top 10 para aplicaciones con LLM. OWASP advierte que no está claro que exista una forma infalible de prevenirla, así que los permisos y controles deben estar fuera del modelo."
       }
     },
     {
@@ -2643,8 +2643,8 @@
             "es": "Elegir el modelo barato con mejor puntaje en un ranking público"
           },
           "why": {
-            "en": "Incorrect. A public benchmark does not tell you how the model performs on your task and data.",
-            "es": "Incorrecto. Un benchmark público no te dice cómo rinde el modelo en tu tarea y con tus datos."
+            "en": "Incorrect. A public benchmark compares models in general. You still need an evaluation on your own task and data.",
+            "es": "Incorrecto. Un benchmark público compara modelos en general. Igual necesitas una evaluación con tu tarea y tus datos."
           }
         }
       ],
@@ -3108,8 +3108,8 @@
       ],
       "correct": 3,
       "explanation": {
-        "en": "A long tail of one or a few tasks with much more input is the signature of skew. Remedies include Adaptive Query Execution's skew join handling, broadcasting a small enough side and salting the hot key.",
-        "es": "Una o pocas tareas mucho más largas y con mucha más entrada son la firma del skew. Entre los remedios están el manejo de skew joins de Adaptive Query Execution, hacer broadcast de un lado suficientemente pequeño y aplicar salting a la clave."
+        "en": "A long tail of one or a few tasks with much more input is the signature of skew. Remedies include Adaptive Query Execution's skew join handling for sort-merge joins and, when one side is small enough, a broadcast join.",
+        "es": "Una o pocas tareas mucho más largas y con mucha más entrada son la firma del skew. Entre los remedios están el manejo de skew joins de Adaptive Query Execution para sort-merge joins y, cuando uno de los lados es suficientemente pequeño, un broadcast join."
       }
     },
     {
@@ -3298,7 +3298,7 @@
         {
           "text": {
             "en": "Find the root cause first, so that you are sure the rollback is justified",
-            "es": "Encontrar primero la causa raíz, para estar seguro de que el rollback se justifica"
+            "es": "Encontrar primero la causa raíz, para asegurarte de que el rollback se justifica"
           },
           "why": {
             "en": "Incorrect. Users keep failing while you investigate, and a cheap mitigation is available now.",
@@ -3348,10 +3348,10 @@
       "difficulty": "advanced",
       "kind": "code",
       "prompt": {
-        "en": "This workflow is added to a public repository so that pull requests from forks get tested. What is the serious problem?",
-        "es": "Este workflow se agrega a un repositorio público para que se prueben los pull requests que llegan desde forks. ¿Cuál es el problema grave?"
+        "en": "A team adds this workflow to a private repository so that pull requests from forks get tested. What is the serious problem?",
+        "es": "Un equipo agrega este workflow a un repositorio privado para que se prueben los pull requests que llegan desde forks. ¿Cuál es el problema grave?"
       },
-      "code": "on: pull_request_target\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          ref: ${{ github.event.pull_request.head.sha }}\n      - run: npm ci && npm test\n        env:\n          API_TOKEN: ${{ secrets.API_TOKEN }}",
+      "code": "on: pull_request_target\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: |\n          git fetch origin refs/pull/${{ github.event.number }}/head\n          git checkout FETCH_HEAD\n      - run: npm ci && npm test\n        env:\n          API_TOKEN: ${{ secrets.API_TOKEN }}",
       "options": [
         {
           "text": {
@@ -3379,8 +3379,8 @@
             "es": "Ejecuta código controlado por quien abre el pull request en un contexto privilegiado con acceso a secretos"
           },
           "why": {
-            "en": "Correct. pull_request_target runs in the context of the base repository. Checking out the PR head and running npm lets an attacker's scripts read the token in env.",
-            "es": "Correcto. pull_request_target corre en el contexto del repositorio base. Hacer checkout del head del PR y correr npm permite que scripts de un atacante lean el token que está en env."
+            "en": "Correct. pull_request_target runs in the context of the base repository. Fetching the PR head and then running npm on it lets an attacker's scripts read the token in env.",
+            "es": "Correcto. pull_request_target corre en el contexto del repositorio base. Traer el head del PR y después correr npm sobre él permite que scripts de un atacante lean el token que está en env."
           }
         },
         {
@@ -3396,8 +3396,8 @@
       ],
       "correct": 2,
       "explanation": {
-        "en": "This is a known pattern called a pwn request. To test untrusted code, use the pull_request event, which does not pass repository secrets to workflows triggered from forks, and keep privileged steps in a separate workflow that never runs that code.",
-        "es": "Es un patrón conocido como pwn request. Para probar código no confiable se usa el evento pull_request, que no entrega los secretos del repositorio a workflows disparados desde forks, y los pasos privilegiados se dejan en otro workflow que nunca ejecute ese código."
+        "en": "This is known as a pwn request. In 2026 GitHub added defaults against it: actions/checkout refuses common forms of this checkout, and pull_request_target is blocked by default in public repositories. Neither protects this workflow, which lives in a private repository and fetches the code with git. To test untrusted code, use the pull_request event without secrets, and never execute PR code in a privileged workflow.",
+        "es": "Esto se conoce como pwn request. En 2026 GitHub agregó protecciones por defecto: actions/checkout rechaza las formas comunes de este checkout, y pull_request_target está bloqueado por defecto en repositorios públicos. Ninguna protege a este workflow, que está en un repositorio privado y trae el código con git. Para probar código no confiable se usa el evento pull_request sin secretos, y nunca se ejecuta código de un PR en un workflow con privilegios."
       }
     },
     {
