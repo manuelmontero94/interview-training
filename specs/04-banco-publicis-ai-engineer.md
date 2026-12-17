@@ -1,6 +1,6 @@
 # SPEC 04 — Banco de preguntas: AI Engineer (Publicis Re:Sources)
 
-> **Estado:** Aprobado
+> **Estado:** Implementada
 > **Depende de:** SPEC 01, SPEC 02
 > **Fecha:** 2026-12-17
 > **Objetivo:** Añadir un banco bilingüe de 60 preguntas verificadas contra documentación oficial para practicar la oferta de AI Engineer de Publicis Re:Sources.
