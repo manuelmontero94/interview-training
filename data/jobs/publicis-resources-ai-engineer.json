@@ -1260,8 +1260,8 @@
             "es": "StandardScaler solo funciona con modelos basados en árboles"
           },
           "why": {
-            "en": "Incorrect. Tree-based models are largely insensitive to feature scaling. Scaling matters for models such as SVMs or regularized linear models.",
-            "es": "Incorrecto. Los modelos de árboles son en gran medida insensibles a la escala. Escalar importa en modelos como SVM o los lineales con regularización."
+            "en": "Incorrect. It is not tied to trees. Standardization is especially relevant for models such as SVMs with an RBF kernel or linear models with L1 or L2 regularization.",
+            "es": "Incorrecto. No está atado a los árboles. La estandarización es especialmente relevante en modelos como SVM con kernel RBF o los lineales con regularización L1 o L2."
           }
         },
         {
@@ -1458,8 +1458,8 @@
       "difficulty": "intermediate",
       "kind": "concept",
       "prompt": {
-        "en": "Your vector index was built with embedding model A. You want to start embedding user queries with a different model, B. Both models output 768-dimensional vectors. What must you do?",
-        "es": "Tu índice vectorial se construyó con el modelo de embeddings A. Quieres empezar a generar los embeddings de las consultas con otro modelo, B. Ambos producen vectores de 768 dimensiones. ¿Qué tienes que hacer?"
+        "en": "Your vector index was built with embedding model A. You want to start embedding user queries with a different, unrelated model, B. Both models output 768-dimensional vectors. What must you do?",
+        "es": "Tu índice vectorial se construyó con el modelo de embeddings A. Quieres empezar a generar los embeddings de las consultas con otro modelo, B, que no tiene relación con A. Ambos producen vectores de 768 dimensiones. ¿Qué tienes que hacer?"
       },
       "options": [
         {
@@ -1630,7 +1630,7 @@
       "kind": "behavioral",
       "prompt": {
         "en": "A retrained recommendation model beats the current one on every offline metric. A stakeholder asks you to replace the production model for all users today. What do you propose?",
-        "es": "Un modelo de recomendación reentrenado supera al actual en todas las métricas offline. Te piden reemplazar hoy el modelo en producción para todos los usuarios. ¿Qué propones?"
+        "es": "Un modelo de recomendación reentrenado supera al actual en todas las métricas offline. Una persona interesada en el proyecto te pide reemplazar hoy el modelo en producción para todos los usuarios. ¿Qué propones?"
       },
       "options": [
         {
@@ -1858,8 +1858,8 @@
       "difficulty": "intermediate",
       "kind": "concept",
       "prompt": {
-        "en": "A client sends a request, the connection drops, and it does not know whether the server processed it. According to HTTP semantics, which request is safe to repeat automatically?",
-        "es": "Un cliente envía una solicitud, se corta la conexión y no sabe si el servidor la procesó. Según la semántica de HTTP, ¿qué solicitud se puede repetir automáticamente sin problema?"
+        "en": "A client sends a request, the connection drops, and it does not know whether the server processed it. According to HTTP semantics, which request can the client repeat automatically?",
+        "es": "Un cliente envía una solicitud, se corta la conexión y no sabe si el servidor la procesó. Según la semántica de HTTP, ¿qué solicitud puede el cliente repetir automáticamente?"
       },
       "options": [
         {
@@ -1905,8 +1905,8 @@
       ],
       "correct": 2,
       "explanation": {
-        "en": "A method is idempotent when the intended effect of several identical requests is the same as that of one. RFC 9110 classifies PUT, DELETE and the safe methods (such as GET) as idempotent. For POST, APIs often add an idempotency key.",
-        "es": "Un método es idempotente cuando el efecto pretendido de varias solicitudes idénticas es el mismo que el de una sola. El RFC 9110 clasifica como idempotentes a PUT, DELETE y los métodos seguros (como GET). Para POST, las APIs suelen agregar una clave de idempotencia."
+        "en": "A method is idempotent when the intended effect of several identical requests is the same as that of one. RFC 9110 classifies PUT, DELETE and the safe methods (such as GET) as idempotent. Idempotent is not the same as safe: a safe method is essentially read-only, while PUT and DELETE are idempotent but not safe. For POST, APIs often add an idempotency key.",
+        "es": "Un método es idempotente cuando el efecto pretendido de varias solicitudes idénticas es el mismo que el de una sola. El RFC 9110 clasifica como idempotentes a PUT, DELETE y los métodos seguros o safe (como GET). Idempotente no es lo mismo que seguro: un método seguro es esencialmente de solo lectura, mientras que PUT y DELETE son idempotentes pero no seguros. Para POST, las APIs suelen agregar una clave de idempotencia."
       }
     },
     {
@@ -2020,8 +2020,8 @@
       ],
       "correct": 0,
       "explanation": {
-        "en": "An idempotent load leaves the target in the same state whether it runs once or several times. Common techniques are MERGE (upsert) by a unique key and atomically overwriting the partition for the processed day.",
-        "es": "Una carga idempotente deja el destino en el mismo estado si corre una vez o varias. Las técnicas habituales son MERGE (upsert) por una clave única y sobrescribir de forma atómica la partición del día procesado."
+        "en": "An idempotent load leaves the target in the same state whether it runs once or several times. Common techniques are MERGE (upsert) by a unique key and atomically overwriting the data for the processed day. MERGE alone is not enough if the incoming batch repeats a key: deduplicate the batch first.",
+        "es": "Una carga idempotente deja el destino en el mismo estado si corre una vez o varias. Las técnicas habituales son MERGE (upsert) por una clave única y sobrescribir de forma atómica los datos del día procesado. MERGE por sí solo no alcanza si el lote entrante repite una clave: primero hay que deduplicar el lote."
       }
     },
     {
@@ -2088,8 +2088,8 @@
       "difficulty": "intermediate",
       "kind": "code",
       "prompt": {
-        "en": "Both objects are applied in the same namespace and the pods are running and ready. Requests to the api Service get no response. Why?",
-        "es": "Ambos objetos se aplican en el mismo namespace y los pods están corriendo y listos. Las solicitudes al Service api no obtienen respuesta. ¿Por qué?"
+        "en": "Both objects are applied in the same namespace and the pods are running and ready. Requests to the api Service fail. Why?",
+        "es": "Ambos objetos se aplican en el mismo namespace y los pods están corriendo y listos. Las solicitudes al Service api fallan. ¿Por qué?"
       },
       "code": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: api\nspec:\n  replicas: 2\n  selector:\n    matchLabels:\n      app: api\n  template:\n    metadata:\n      labels:\n        app: api\n    spec:\n      containers:\n        - name: api\n          image: example/api:1.4.2\n          ports:\n            - containerPort: 8000\n---\napiVersion: v1\nkind: Service\nmetadata:\n  name: api\nspec:\n  selector:\n    app: api-server\n  ports:\n    - port: 80\n      targetPort: 8000",
       "options": [
