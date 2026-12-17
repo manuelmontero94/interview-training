@@ -325,8 +325,8 @@
             "es": "Hacer fine-tuning del LLM una vez con las políticas y desplegarlo"
           },
           "why": {
-            "en": "Incorrect. The knowledge would be stale within a week, and fine-tuning is not a reliable way to store exact facts.",
-            "es": "Incorrecto. El conocimiento quedaría desactualizado en una semana, y el fine-tuning no es una forma fiable de guardar datos exactos."
+            "en": "Incorrect. That puts the knowledge into the model weights: it would be stale within a week, and updating it would mean training the model again.",
+            "es": "Incorrecto. Eso mete el conocimiento en los pesos del modelo: quedaría desactualizado en una semana y para actualizarlo habría que volver a entrenar."
           }
         },
         {
@@ -430,7 +430,7 @@
       "kind": "behavioral",
       "prompt": {
         "en": "A colleague asks you to reproduce the model they trained three months ago, and the result you get is noticeably different. What do you propose for the team?",
-        "es": "Te piden reproducir el modelo que otra persona del equipo entrenó hace tres meses, y obtienes un resultado bastante distinto. ¿Qué le propones al equipo?"
+        "es": "Alguien de tu equipo te pide reproducir el modelo que entrenó hace tres meses, y obtienes un resultado bastante distinto. ¿Qué le propones al equipo?"
       },
       "options": [
         {
@@ -543,8 +543,8 @@
       "difficulty": "beginner",
       "kind": "behavioral",
       "prompt": {
-        "en": "An endpoint you maintain started returning 500 for some users in production. What do you do first?",
-        "es": "Un endpoint que mantienes empezó a devolver 500 a algunos usuarios en producción. ¿Qué haces primero?"
+        "en": "An endpoint you maintain started returning 500 for a small share of requests in production. It is not an outage and the cause is unknown. What do you do first?",
+        "es": "Un endpoint que mantienes empezó a devolver 500 en una parte pequeña de las solicitudes en producción. No es una caída del servicio y no se conoce la causa. ¿Qué haces primero?"
       },
       "options": [
         {
@@ -590,8 +590,8 @@
       ],
       "correct": 2,
       "explanation": {
-        "en": "Debugging starts from evidence: errors, logs and recent changes. If the impact is severe and it lines up with a deploy, rolling back is a valid mitigation while you investigate.",
-        "es": "Depurar empieza por la evidencia: errores, logs y cambios recientes. Si el impacto es grave y coincide con un despliegue, revertir es una mitigación válida mientras investigas."
+        "en": "When the impact is limited, start from the evidence: errors, logs and recent changes. In a major outage the order changes: mitigate first (for example, roll back the deploy that caused it) and look for the root cause afterwards.",
+        "es": "Cuando el impacto es acotado, se empieza por la evidencia: errores, logs y cambios recientes. En una caída grave el orden cambia: primero se mitiga (por ejemplo, revirtiendo el despliegue que la causó) y después se busca la causa raíz."
       }
     },
     {
@@ -688,8 +688,8 @@
             "es": "302 Found"
           },
           "why": {
-            "en": "Incorrect. 302 is a temporary redirect.",
-            "es": "Incorrecto. 302 es una redirección temporal."
+            "en": "Incorrect. 302 Found means the target resource resides temporarily under a different URI; it does not signal that a resource was created.",
+            "es": "Incorrecto. 302 Found significa que el recurso solicitado está temporalmente en otra URI; no indica que se haya creado un recurso."
           }
         },
         {
