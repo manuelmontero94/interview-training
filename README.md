@@ -20,10 +20,11 @@ La sesión vive solo en memoria: no hay cuentas ni base de datos. Lo único que 
 
 Cada oferta es un archivo JSON en `data/jobs/<slug>.json`. Las preguntas no se generan en runtime: se escriben con un modelo de IA a partir de la oferta y se revisan antes de añadirlas.
 
-Bancos actuales, cada uno con 45 preguntas (15 por dificultad):
+Bancos actuales, con las preguntas repartidas en partes iguales entre las tres dificultades:
 
-- **Frontend Software Engineer II, Sumo Logic**: 8 temas: React, TypeScript, Testing, GraphQL, Build tooling y CI/CD, UX/UI y analítica de uso, Full-stack y AWS, y Behavioral.
-- **Gestor de proyectos informáticos, INEC** (Concurso Mixto N° 246-2026): 7 temas, con 60 % de gestión (liderazgo y coordinación de equipos; gestión de proyectos ágil y tradicional; riesgos, decisiones e impedimentos) y 40 % técnico (.NET 8+, arquitecturas y Web APIs; Android y UI/UX; SQL Server y PostgreSQL; Git, Azure DevOps y seguridad). Es práctica basada en los requisitos publicados, no una réplica de la prueba oficial.
+- **Frontend Software Engineer II, Sumo Logic** (45 preguntas): 8 temas: React, TypeScript, Testing, GraphQL, Build tooling y CI/CD, UX/UI y analítica de uso, Full-stack y AWS, y Behavioral.
+- **Gestor de proyectos informáticos, INEC** (Concurso Mixto N° 246-2026, 45 preguntas): 7 temas, con 60 % de gestión (liderazgo y coordinación de equipos; gestión de proyectos ágil y tradicional; riesgos, decisiones e impedimentos) y 40 % técnico (.NET 8+, arquitecturas y Web APIs; Android y UI/UX; SQL Server y PostgreSQL; Git, Azure DevOps y seguridad). Es práctica basada en los requisitos publicados, no una réplica de la prueba oficial.
+- **Ingeniero(a) de IA, Publicis Re:Sources** (60 preguntas): 10 temas, con más peso en IA (machine learning; LLMs, embeddings e IA generativa; MLOps), además de Python y backend; React y APIs REST; ETL, Databricks, data warehouses y BI; bases de datos SQL y NoSQL; cloud, Docker y Kubernetes; CI/CD y DevOps; y microservicios. Las preguntas se contrastaron con documentación oficial y otras fuentes reconocidas.
 
 Para añadir una oferta:
 
