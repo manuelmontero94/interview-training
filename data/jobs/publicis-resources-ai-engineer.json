@@ -1223,6 +1223,1151 @@
         "en": "The API Gateway pattern gives clients one entry point and hides how the system is split into services. It is a common place for routing, authentication and rate limiting.",
         "es": "El patrón API Gateway les da a los clientes un solo punto de entrada y oculta cómo está dividido el sistema en servicios. Es un lugar habitual para enrutamiento, autenticación y rate limiting."
       }
+    },
+    {
+      "id": "ml-frameworks-004",
+      "topic": "ml-frameworks",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": {
+        "en": "A colleague fits a StandardScaler on the whole dataset and then runs 5-fold cross-validation on the scaled data. What is the problem?",
+        "es": "Alguien de tu equipo ajusta (fit) un StandardScaler con todo el dataset y después corre validación cruzada de 5 folds sobre los datos ya escalados. ¿Cuál es el problema?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Cross-validation cannot be used with scaled features",
+            "es": "La validación cruzada no se puede usar con variables escaladas"
+          },
+          "why": {
+            "en": "Incorrect. It can. What matters is where the scaler is fitted.",
+            "es": "Incorrecto. Sí se puede. Lo que importa es con qué datos se ajusta el escalador."
+          }
+        },
+        {
+          "text": {
+            "en": "Information from each validation fold leaks into preprocessing; the scaler belongs inside a Pipeline",
+            "es": "Se filtra información de cada fold de validación al preprocesamiento; el escalador debe ir dentro de un Pipeline"
+          },
+          "why": {
+            "en": "Correct. The mean and variance were computed using rows that later act as unseen data. A Pipeline refits the scaler on each training fold.",
+            "es": "Correcto. La media y la varianza se calcularon con filas que después hacen de datos no vistos. Un Pipeline vuelve a ajustar el escalador en cada fold de entrenamiento."
+          }
+        },
+        {
+          "text": {
+            "en": "StandardScaler only works with tree-based models",
+            "es": "StandardScaler solo funciona con modelos basados en árboles"
+          },
+          "why": {
+            "en": "Incorrect. Tree-based models are largely insensitive to feature scaling. Scaling matters for models such as SVMs or regularized linear models.",
+            "es": "Incorrecto. Los modelos de árboles son en gran medida insensibles a la escala. Escalar importa en modelos como SVM o los lineales con regularización."
+          }
+        },
+        {
+          "text": {
+            "en": "Five folds are too few for the scaler to converge",
+            "es": "Cinco folds son muy pocos para que el escalador converja"
+          },
+          "why": {
+            "en": "Incorrect. StandardScaler computes a mean and a variance; there is no iterative convergence tied to the number of folds.",
+            "es": "Incorrecto. StandardScaler calcula una media y una varianza; no hay una convergencia iterativa que dependa del número de folds."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Any step that learns from data (scaling, imputation, feature selection) must be fitted on the training portion only. In scikit-learn, putting it in a Pipeline and cross-validating the Pipeline does this for every fold.",
+        "es": "Todo paso que aprende de los datos (escalado, imputación, selección de variables) debe ajustarse solo con la parte de entrenamiento. En scikit-learn, meterlo en un Pipeline y hacer validación cruzada sobre el Pipeline lo resuelve en cada fold."
+      }
+    },
+    {
+      "id": "ml-frameworks-005",
+      "topic": "ml-frameworks",
+      "difficulty": "intermediate",
+      "kind": "concept",
+      "prompt": {
+        "en": "In a standard PyTorch training loop, why is optimizer.zero_grad() called on every iteration?",
+        "es": "En un loop de entrenamiento estándar de PyTorch, ¿por qué se llama a optimizer.zero_grad() en cada iteración?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Because it resets the model weights to their initial values",
+            "es": "Porque devuelve los pesos del modelo a sus valores iniciales"
+          },
+          "why": {
+            "en": "Incorrect. It acts on the gradients of the parameters; the weights are not reset.",
+            "es": "Incorrecto. Actúa sobre los gradientes de los parámetros; los pesos no se reinician."
+          }
+        },
+        {
+          "text": {
+            "en": "Because it switches the model from evaluation mode to training mode",
+            "es": "Porque pasa el modelo de modo evaluación a modo entrenamiento"
+          },
+          "why": {
+            "en": "Incorrect. That is model.train().",
+            "es": "Incorrecto. Eso lo hace model.train()."
+          }
+        },
+        {
+          "text": {
+            "en": "Because it computes the gradients of the loss",
+            "es": "Porque calcula los gradientes de la función de pérdida"
+          },
+          "why": {
+            "en": "Incorrect. Gradients are computed by loss.backward().",
+            "es": "Incorrecto. Los gradientes los calcula loss.backward()."
+          }
+        },
+        {
+          "text": {
+            "en": "Because PyTorch accumulates gradients across backward() calls by default",
+            "es": "Porque PyTorch acumula por defecto los gradientes entre llamadas a backward()"
+          },
+          "why": {
+            "en": "Correct. Without clearing them, each step would use the sum of the current and previous gradients.",
+            "es": "Correcto. Si no se limpian, cada paso usaría la suma de los gradientes actuales y los anteriores."
+          }
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "backward() adds new gradients to whatever is already stored in .grad. A typical step clears the gradients, runs the forward pass, calls loss.backward() and then optimizer.step(). Accumulating on purpose is a valid technique to simulate a larger batch.",
+        "es": "backward() suma los gradientes nuevos a lo que ya haya en .grad. Un paso típico limpia los gradientes, hace el forward, llama a loss.backward() y luego a optimizer.step(). Acumular a propósito es una técnica válida para simular un batch más grande."
+      }
+    },
+    {
+      "id": "ml-frameworks-006",
+      "topic": "ml-frameworks",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": {
+        "en": "While training a Keras model, training loss keeps falling, but validation loss reached its minimum at epoch 12 and has risen steadily since. What is the most appropriate response?",
+        "es": "Al entrenar un modelo en Keras, la pérdida de entrenamiento sigue bajando, pero la de validación llegó a su mínimo en la época 12 y desde entonces sube de forma sostenida. ¿Cuál es la respuesta más adecuada?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Use early stopping on validation loss and restore the best weights",
+            "es": "Usar early stopping sobre la pérdida de validación y restaurar los mejores pesos"
+          },
+          "why": {
+            "en": "Correct. The pattern indicates overfitting. EarlyStopping with restore_best_weights=True keeps the model from the best epoch.",
+            "es": "Correcto. El patrón indica sobreajuste. EarlyStopping con restore_best_weights=True conserva el modelo de la mejor época."
+          }
+        },
+        {
+          "text": {
+            "en": "Train for many more epochs until validation loss matches training loss",
+            "es": "Entrenar muchas más épocas hasta que la pérdida de validación iguale a la de entrenamiento"
+          },
+          "why": {
+            "en": "Incorrect. More epochs under this pattern usually deepen the overfitting.",
+            "es": "Incorrecto. Con este patrón, más épocas suelen agravar el sobreajuste."
+          }
+        },
+        {
+          "text": {
+            "en": "Add more layers so the model has more capacity",
+            "es": "Agregar más capas para que el modelo tenga más capacidad"
+          },
+          "why": {
+            "en": "Incorrect. More capacity helps with underfitting; here it tends to make overfitting worse.",
+            "es": "Incorrecto. Más capacidad ayuda ante subajuste; aquí tiende a empeorar el sobreajuste."
+          }
+        },
+        {
+          "text": {
+            "en": "Remove the validation set, since it is producing the increase",
+            "es": "Quitar el conjunto de validación, porque es el que produce la subida"
+          },
+          "why": {
+            "en": "Incorrect. The validation set only measures the problem. Removing it hides the problem.",
+            "es": "Incorrecto. El conjunto de validación solo mide el problema. Quitarlo lo oculta."
+          }
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Falling training loss with rising validation loss is the classic sign of overfitting. Early stopping is a direct remedy; regularization, dropout or more data are others.",
+        "es": "Que baje la pérdida de entrenamiento mientras sube la de validación es la señal clásica de sobreajuste. El early stopping es un remedio directo; la regularización, el dropout o más datos son otros."
+      }
+    },
+    {
+      "id": "genai-llm-003",
+      "topic": "genai-llm",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": {
+        "en": "A RAG assistant gives a wrong answer about a refund policy, even though the correct policy document is in the knowledge base. What do you check first?",
+        "es": "Un asistente con RAG responde mal sobre una política de reembolsos, aunque el documento correcto está en la base de conocimiento. ¿Qué revisas primero?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Whether a model with more parameters gives a different answer",
+            "es": "Si un modelo con más parámetros da otra respuesta"
+          },
+          "why": {
+            "en": "Incorrect. Changing the generator will not help if the right text never reached the prompt, and you do not know that yet.",
+            "es": "Incorrecto. Cambiar el generador no ayuda si el texto correcto nunca llegó al prompt, y eso todavía no lo sabes."
+          }
+        },
+        {
+          "text": {
+            "en": "Whether the maximum number of output tokens is high enough",
+            "es": "Si el máximo de tokens de salida es suficientemente alto"
+          },
+          "why": {
+            "en": "Incorrect. An output limit can truncate an answer, but the reported problem is wrong content.",
+            "es": "Incorrecto. Un límite de salida puede cortar una respuesta, pero el problema reportado es de contenido equivocado."
+          }
+        },
+        {
+          "text": {
+            "en": "Whether the chunks retrieved for that query actually contain the policy",
+            "es": "Si los fragmentos recuperados para esa consulta contienen realmente la política"
+          },
+          "why": {
+            "en": "Correct. It separates a retrieval failure from a generation failure, which need different fixes.",
+            "es": "Correcto. Separa una falla de recuperación de una falla de generación, que se arreglan de forma distinta."
+          }
+        },
+        {
+          "text": {
+            "en": "Whether the model needs to be fine-tuned on the whole knowledge base",
+            "es": "Si hay que hacer fine-tuning del modelo con toda la base de conocimiento"
+          },
+          "why": {
+            "en": "Incorrect. That is an expensive intervention to consider before the failure has been located.",
+            "es": "Incorrecto. Es una intervención costosa para plantearla antes de haber ubicado la falla."
+          }
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "A RAG system has two stages. If the right chunk was not retrieved, look at chunking, embeddings, filters or top-k. If it was retrieved and the answer is still wrong, look at the prompt and the generation. Evaluate both stages separately.",
+        "es": "Un sistema RAG tiene dos etapas. Si el fragmento correcto no se recuperó, se revisan el chunking, los embeddings, los filtros o el top-k. Si se recuperó y la respuesta sigue mal, se revisan el prompt y la generación. Conviene evaluar las dos etapas por separado."
+      }
+    },
+    {
+      "id": "genai-llm-004",
+      "topic": "genai-llm",
+      "difficulty": "intermediate",
+      "kind": "concept",
+      "prompt": {
+        "en": "Your vector index was built with embedding model A. You want to start embedding user queries with a different model, B. Both models output 768-dimensional vectors. What must you do?",
+        "es": "Tu índice vectorial se construyó con el modelo de embeddings A. Quieres empezar a generar los embeddings de las consultas con otro modelo, B. Ambos producen vectores de 768 dimensiones. ¿Qué tienes que hacer?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Re-embed the indexed documents with model B",
+            "es": "Volver a generar los embeddings de los documentos indexados con el modelo B"
+          },
+          "why": {
+            "en": "Correct. Each model defines its own vector space, so queries and documents must be embedded in the same one.",
+            "es": "Correcto. Cada modelo define su propio espacio vectorial, así que consultas y documentos deben estar en el mismo."
+          }
+        },
+        {
+          "text": {
+            "en": "Nothing, because the dimensions match",
+            "es": "Nada, porque las dimensiones coinciden"
+          },
+          "why": {
+            "en": "Incorrect. Equal length only means the computation will run. It does not make the two spaces comparable.",
+            "es": "Incorrecto. Que tengan el mismo largo solo significa que el cálculo va a correr. No hace comparables los dos espacios."
+          }
+        },
+        {
+          "text": {
+            "en": "Normalize model B's vectors to unit length",
+            "es": "Normalizar los vectores del modelo B a longitud 1"
+          },
+          "why": {
+            "en": "Incorrect. Normalization changes a vector's magnitude; it does not map it into model A's space.",
+            "es": "Incorrecto. Normalizar cambia la magnitud de un vector; no lo traslada al espacio del modelo A."
+          }
+        },
+        {
+          "text": {
+            "en": "Switch the similarity metric from cosine to dot product",
+            "es": "Cambiar la métrica de similitud de coseno a producto punto"
+          },
+          "why": {
+            "en": "Incorrect. No choice of metric aligns vectors produced by two independent models.",
+            "es": "Incorrecto. Ninguna métrica alinea vectores producidos por dos modelos independientes."
+          }
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Similarity between embeddings is meaningful within the space of the model that produced them. Changing the embedding model generally means re-indexing the corpus, even when the dimensionality is the same.",
+        "es": "La similitud entre embeddings tiene sentido dentro del espacio del modelo que los produjo. Cambiar de modelo de embeddings implica, en general, reindexar el corpus, incluso si la dimensión es la misma."
+      }
+    },
+    {
+      "id": "genai-llm-005",
+      "topic": "genai-llm",
+      "difficulty": "intermediate",
+      "kind": "behavioral",
+      "prompt": {
+        "en": "Two weeks before launch, you find that your LLM feature sometimes invents contract terms when summarizing client agreements. Leadership wants to launch on schedule. What do you do?",
+        "es": "Dos semanas antes del lanzamiento, descubres que tu funcionalidad con un LLM a veces inventa cláusulas al resumir contratos de clientes. La dirección quiere lanzar en la fecha prevista. ¿Qué haces?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Launch as planned and wait to see whether any client complains",
+            "es": "Lanzar según lo previsto y esperar a ver si algún cliente se queja"
+          },
+          "why": {
+            "en": "Incorrect. It exposes clients to a known risk, and an invented term may be acted on before anyone notices.",
+            "es": "Incorrecto. Expone a los clientes a un riesgo conocido, y alguien puede actuar sobre una cláusula inventada antes de que se note."
+          }
+        },
+        {
+          "text": {
+            "en": "Add \"do not hallucinate\" to the prompt and consider it fixed",
+            "es": "Agregar \"no alucines\" al prompt y darlo por resuelto"
+          },
+          "why": {
+            "en": "Incorrect. An instruction does not guarantee the behavior, and nothing here measures whether it worked.",
+            "es": "Incorrecto. Una instrucción no garantiza el comportamiento, y nada de esto mide si funcionó."
+          }
+        },
+        {
+          "text": {
+            "en": "Refuse to take part in the launch until the model never makes mistakes",
+            "es": "Negarte a participar en el lanzamiento hasta que el modelo nunca se equivoque"
+          },
+          "why": {
+            "en": "Incorrect. Zero errors is not an achievable bar for an LLM, and this offers leadership no path forward.",
+            "es": "Incorrecto. Cero errores no es una vara alcanzable con un LLM, y esto no le ofrece a la dirección ningún camino."
+          }
+        },
+        {
+          "text": {
+            "en": "Show the measured risk with examples and propose options, such as a smaller scope with citations and human review",
+            "es": "Mostrar el riesgo medido con ejemplos y proponer opciones, como un alcance menor con citas y revisión humana"
+          },
+          "why": {
+            "en": "Correct. It gives decision-makers evidence and realistic mitigations, so the date and the risk can be weighed together.",
+            "es": "Correcto. Les da a quienes deciden evidencia y mitigaciones realistas, para que puedan sopesar juntos la fecha y el riesgo."
+          }
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Confabulation is one of the risks listed in NIST's Generative AI Profile (AI 600-1). The engineering response is to measure it, constrain where it can cause harm and make the trade-off explicit to whoever owns the decision.",
+        "es": "La confabulación es uno de los riesgos que enumera el perfil de IA generativa del NIST (AI 600-1). La respuesta de ingeniería es medirla, acotar dónde puede causar daño y hacer explícito el trade-off ante quien toma la decisión."
+      }
+    },
+    {
+      "id": "mlops-003",
+      "topic": "mlops",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": {
+        "en": "A model scores well offline but poorly in production from the first day. You discover that training computed \"average purchase\" over 90 days, while the production service computes it over 30. What is this problem called?",
+        "es": "Un modelo puntúa bien offline pero mal en producción desde el primer día. Descubres que en el entrenamiento la \"compra promedio\" se calculaba sobre 90 días, y el servicio en producción la calcula sobre 30. ¿Cómo se llama este problema?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Concept drift",
+            "es": "Concept drift"
+          },
+          "why": {
+            "en": "Incorrect. Concept drift is a change over time in the relationship between inputs and target. Here the mismatch existed from day one.",
+            "es": "Incorrecto. El concept drift es un cambio en el tiempo de la relación entre entradas y variable objetivo. Aquí la diferencia existía desde el primer día."
+          }
+        },
+        {
+          "text": {
+            "en": "Training-serving skew",
+            "es": "Training-serving skew"
+          },
+          "why": {
+            "en": "Correct. The same feature is computed differently in training and in serving, so the model receives inputs it was not trained on.",
+            "es": "Correcto. La misma variable se calcula distinto en entrenamiento y en servicio, así que el modelo recibe entradas con las que no fue entrenado."
+          }
+        },
+        {
+          "text": {
+            "en": "Underfitting",
+            "es": "Subajuste (underfitting)"
+          },
+          "why": {
+            "en": "Incorrect. An underfit model also scores poorly offline.",
+            "es": "Incorrecto. Un modelo subajustado también puntúa mal offline."
+          }
+        },
+        {
+          "text": {
+            "en": "Catastrophic forgetting",
+            "es": "Olvido catastrófico"
+          },
+          "why": {
+            "en": "Incorrect. That is a model losing earlier capabilities when it is trained further on new data.",
+            "es": "Incorrecto. Eso es un modelo que pierde capacidades previas al seguir entrenándose con datos nuevos."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Training-serving skew is a difference between performance during training and during serving, often caused by different feature code in the two paths. Sharing the transformation code or using a feature store reduces it.",
+        "es": "El training-serving skew es una diferencia entre el rendimiento en entrenamiento y en servicio, a menudo causada por código de variables distinto en cada camino. Compartir el código de transformación o usar un feature store lo reduce."
+      }
+    },
+    {
+      "id": "mlops-004",
+      "topic": "mlops",
+      "difficulty": "intermediate",
+      "kind": "behavioral",
+      "prompt": {
+        "en": "A retrained recommendation model beats the current one on every offline metric. A stakeholder asks you to replace the production model for all users today. What do you propose?",
+        "es": "Un modelo de recomendación reentrenado supera al actual en todas las métricas offline. Te piden reemplazar hoy el modelo en producción para todos los usuarios. ¿Qué propones?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Replace it for everyone, since offline metrics already prove it is better",
+            "es": "Reemplazarlo para todos, porque las métricas offline ya demuestran que es mejor"
+          },
+          "why": {
+            "en": "Incorrect. Offline gains do not guarantee gains with real traffic, latency and user behavior.",
+            "es": "Incorrecto. Una mejora offline no garantiza una mejora con tráfico, latencia y comportamiento de usuarios reales."
+          }
+        },
+        {
+          "text": {
+            "en": "Keep the current model indefinitely, because any change is a risk",
+            "es": "Mantener el modelo actual indefinidamente, porque todo cambio es un riesgo"
+          },
+          "why": {
+            "en": "Incorrect. It gives up a likely improvement when there are safe ways to test it.",
+            "es": "Incorrecto. Renuncia a una mejora probable cuando hay formas seguras de probarla."
+          }
+        },
+        {
+          "text": {
+            "en": "Release it to a small share of traffic, compare online metrics and keep a rollback ready",
+            "es": "Liberarlo a una parte pequeña del tráfico, comparar métricas online y tener listo el rollback"
+          },
+          "why": {
+            "en": "Correct. A canary limits the impact of a bad model and produces evidence from real use.",
+            "es": "Correcto. Un canary limita el impacto de un modelo malo y produce evidencia del uso real."
+          }
+        },
+        {
+          "text": {
+            "en": "Replace it for everyone and delete the old model so nobody uses it by mistake",
+            "es": "Reemplazarlo para todos y borrar el modelo anterior para que nadie lo use por error"
+          },
+          "why": {
+            "en": "Incorrect. Deleting the previous version removes the fastest way to recover.",
+            "es": "Incorrecto. Borrar la versión anterior elimina la forma más rápida de recuperarse."
+          }
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Progressive rollouts (canary releases or A/B tests) validate a model on live traffic while bounding the damage if it underperforms. Versioning the previous model is what makes the rollback possible.",
+        "es": "Los despliegues progresivos (canary o pruebas A/B) validan un modelo con tráfico real y acotan el daño si rinde peor. Conservar versionado el modelo anterior es lo que hace posible el rollback."
+      }
+    },
+    {
+      "id": "python-backend-003",
+      "topic": "python-backend",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": {
+        "en": "A FastAPI endpoint declared with async def calls a synchronous library function that takes 3 seconds. Under load, unrelated async endpoints in the same worker also become slow. Why?",
+        "es": "Un endpoint de FastAPI declarado con async def llama a una función síncrona de una librería que tarda 3 segundos. Con carga, otros endpoints async del mismo worker, sin relación con él, también se vuelven lentos. ¿Por qué?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "async def creates a new process per request, which exhausts memory",
+            "es": "async def crea un proceso nuevo por solicitud, lo que agota la memoria"
+          },
+          "why": {
+            "en": "Incorrect. Coroutines run on an event loop; they do not create a process per request.",
+            "es": "Incorrecto. Las corrutinas corren en un event loop; no crean un proceso por solicitud."
+          }
+        },
+        {
+          "text": {
+            "en": "Python allows only one open HTTP connection per worker",
+            "es": "Python permite una sola conexión HTTP abierta por worker"
+          },
+          "why": {
+            "en": "Incorrect. An async server can hold many connections open at once.",
+            "es": "Incorrecto. Un servidor async puede mantener muchas conexiones abiertas a la vez."
+          }
+        },
+        {
+          "text": {
+            "en": "The function should have been called with await, which makes any function non-blocking",
+            "es": "La función debió llamarse con await, que vuelve no bloqueante a cualquier función"
+          },
+          "why": {
+            "en": "Incorrect. await works on awaitables and does not convert blocking code into non-blocking code.",
+            "es": "Incorrecto. await funciona con objetos awaitable y no convierte código bloqueante en no bloqueante."
+          }
+        },
+        {
+          "text": {
+            "en": "The synchronous call blocks the event loop, so no other coroutine can run until it returns",
+            "es": "La llamada síncrona bloquea el event loop, así que ninguna otra corrutina puede correr hasta que termine"
+          },
+          "why": {
+            "en": "Correct. The loop can switch tasks only when the running coroutine yields, and a blocking call does not yield.",
+            "es": "Correcto. El loop solo puede cambiar de tarea cuando la corrutina en curso cede el control, y una llamada bloqueante no lo cede."
+          }
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Blocking code inside a coroutine stalls every task on that event loop. Use an async client, move the call to a thread (asyncio.to_thread) or declare the path operation with def so FastAPI runs it in a threadpool.",
+        "es": "El código bloqueante dentro de una corrutina frena todas las tareas de ese event loop. Usa un cliente async, pasa la llamada a un hilo (asyncio.to_thread) o declara la ruta con def para que FastAPI la corra en un threadpool."
+      }
+    },
+    {
+      "id": "python-backend-004",
+      "topic": "python-backend",
+      "difficulty": "intermediate",
+      "kind": "behavioral",
+      "prompt": {
+        "en": "A Node.js service crashes about once a week in production, and you cannot reproduce it locally. What is the most productive next step?",
+        "es": "Un servicio en Node.js se cae más o menos una vez por semana en producción, y no logras reproducirlo en local. ¿Cuál es el siguiente paso más productivo?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Add the missing context to logs and metrics, then correlate the next crash with inputs, memory and recent changes",
+            "es": "Agregar el contexto que falta a logs y métricas, y correlacionar la próxima caída con entradas, memoria y cambios recientes"
+          },
+          "why": {
+            "en": "Correct. When a failure cannot be reproduced, improving observability is how you get the evidence to test hypotheses.",
+            "es": "Correcto. Cuando una falla no se puede reproducir, mejorar la observabilidad es la forma de conseguir evidencia para probar hipótesis."
+          }
+        },
+        {
+          "text": {
+            "en": "Schedule an automatic restart every night and close the ticket",
+            "es": "Programar un reinicio automático cada noche y cerrar el ticket"
+          },
+          "why": {
+            "en": "Incorrect. It may hide the symptom for a while, but the cause remains unknown.",
+            "es": "Incorrecto. Puede ocultar el síntoma por un tiempo, pero la causa sigue sin conocerse."
+          }
+        },
+        {
+          "text": {
+            "en": "Add an uncaughtException handler that ignores the error and keeps the process running",
+            "es": "Agregar un handler de uncaughtException que ignore el error y deje el proceso corriendo"
+          },
+          "why": {
+            "en": "Incorrect. The Node.js documentation warns that it is not safe to resume normal operation after an uncaught exception.",
+            "es": "Incorrecto. La documentación de Node.js advierte que no es seguro retomar la operación normal después de una excepción no capturada."
+          }
+        },
+        {
+          "text": {
+            "en": "Upgrade every dependency at once to see whether the crash disappears",
+            "es": "Actualizar todas las dependencias a la vez para ver si la caída desaparece"
+          },
+          "why": {
+            "en": "Incorrect. It changes many variables at once and can introduce new failures; with a weekly crash you would learn little.",
+            "es": "Incorrecto. Cambia muchas variables a la vez y puede introducir fallas nuevas; con una caída semanal aprenderías poco."
+          }
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Intermittent failures are investigated by collecting evidence and changing one thing at a time. Structured logs, stack traces and resource metrics turn the next occurrence into usable data.",
+        "es": "Las fallas intermitentes se investigan reuniendo evidencia y cambiando una cosa a la vez. Los logs estructurados, los stack traces y las métricas de recursos convierten la próxima ocurrencia en datos útiles."
+      }
+    },
+    {
+      "id": "frontend-apis-003",
+      "topic": "frontend-apis",
+      "difficulty": "intermediate",
+      "kind": "code",
+      "prompt": {
+        "en": "userId changes from 1 to 2 quickly. The response for user 1 arrives after the response for user 2. What does the component end up showing?",
+        "es": "userId cambia rápidamente de 1 a 2. La respuesta del usuario 1 llega después que la del usuario 2. ¿Qué termina mostrando el componente?"
+      },
+      "code": "function Profile({ userId }: { userId: number }) {\n  const [user, setUser] = useState<User | null>(null);\n\n  useEffect(() => {\n    fetch(`/api/users/${userId}`)\n      .then((res) => res.json())\n      .then(setUser);\n  }, [userId]);\n\n  return <h1>{user?.name}</h1>;\n}",
+      "options": [
+        {
+          "text": {
+            "en": "User 2, because React cancels the requests of previous effects automatically",
+            "es": "El usuario 2, porque React cancela automáticamente las solicitudes de los efectos anteriores"
+          },
+          "why": {
+            "en": "Incorrect. React does not cancel a fetch. That needs a cleanup function, for example one that uses an AbortController.",
+            "es": "Incorrecto. React no cancela un fetch. Para eso hace falta una función de limpieza, por ejemplo con un AbortController."
+          }
+        },
+        {
+          "text": {
+            "en": "User 1, because nothing stops the stale response from setting state",
+            "es": "El usuario 1, porque nada impide que la respuesta obsoleta actualice el estado"
+          },
+          "why": {
+            "en": "Correct. Both requests call setUser, and the last one to resolve wins. This is a race condition.",
+            "es": "Correcto. Las dos solicitudes llaman a setUser, y gana la última en resolverse. Es una condición de carrera."
+          }
+        },
+        {
+          "text": {
+            "en": "User 2, because userId is in the dependency array",
+            "es": "El usuario 2, porque userId está en el arreglo de dependencias"
+          },
+          "why": {
+            "en": "Incorrect. The dependency array decides when the effect runs again. It does not order or discard responses.",
+            "es": "Incorrecto. El arreglo de dependencias decide cuándo vuelve a correr el efecto. No ordena ni descarta respuestas."
+          }
+        },
+        {
+          "text": {
+            "en": "Nothing, because an effect cannot start a fetch",
+            "es": "Nada, porque un efecto no puede iniciar un fetch"
+          },
+          "why": {
+            "en": "Incorrect. Fetching inside an effect is allowed; it just needs to handle cleanup.",
+            "es": "Incorrecto. Hacer fetch dentro de un efecto está permitido; solo hay que manejar la limpieza."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Responses can arrive in a different order than the requests. The React docs recommend a cleanup function that sets an ignore flag (or aborts the request) so only the result for the current userId is applied.",
+        "es": "Las respuestas pueden llegar en un orden distinto al de las solicitudes. La documentación de React recomienda una función de limpieza que active un flag ignore (o aborte la solicitud) para aplicar solo el resultado del userId actual."
+      }
+    },
+    {
+      "id": "frontend-apis-004",
+      "topic": "frontend-apis",
+      "difficulty": "intermediate",
+      "kind": "concept",
+      "prompt": {
+        "en": "A client sends a request, the connection drops, and it does not know whether the server processed it. According to HTTP semantics, which request is safe to repeat automatically?",
+        "es": "Un cliente envía una solicitud, se corta la conexión y no sabe si el servidor la procesó. Según la semántica de HTTP, ¿qué solicitud se puede repetir automáticamente sin problema?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "POST /payments, because POST is idempotent",
+            "es": "POST /payments, porque POST es idempotente"
+          },
+          "why": {
+            "en": "Incorrect. POST is not idempotent: repeating it could create a second payment.",
+            "es": "Incorrecto. POST no es idempotente: repetirlo podría crear un segundo pago."
+          }
+        },
+        {
+          "text": {
+            "en": "POST /emails/send, because it does not return a body",
+            "es": "POST /emails/send, porque no devuelve cuerpo"
+          },
+          "why": {
+            "en": "Incorrect. Whether a response has a body is unrelated to idempotency. Repeating it could send the email twice.",
+            "es": "Incorrecto. Que la respuesta tenga o no cuerpo no tiene relación con la idempotencia. Repetirla podría enviar el correo dos veces."
+          }
+        },
+        {
+          "text": {
+            "en": "PUT /users/42 with the full new representation of the user",
+            "es": "PUT /users/42 con la representación completa y nueva del usuario"
+          },
+          "why": {
+            "en": "Correct. PUT is idempotent: sending it twice has the same intended effect as sending it once.",
+            "es": "Correcto. PUT es idempotente: enviarlo dos veces tiene el mismo efecto pretendido que enviarlo una."
+          }
+        },
+        {
+          "text": {
+            "en": "None, because no HTTP method is idempotent",
+            "es": "Ninguna, porque ningún método HTTP es idempotente"
+          },
+          "why": {
+            "en": "Incorrect. RFC 9110 defines PUT, DELETE and the safe methods as idempotent.",
+            "es": "Incorrecto. El RFC 9110 define como idempotentes a PUT, DELETE y los métodos seguros."
+          }
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "A method is idempotent when the intended effect of several identical requests is the same as that of one. RFC 9110 classifies PUT, DELETE and the safe methods (such as GET) as idempotent. For POST, APIs often add an idempotency key.",
+        "es": "Un método es idempotente cuando el efecto pretendido de varias solicitudes idénticas es el mismo que el de una sola. El RFC 9110 clasifica como idempotentes a PUT, DELETE y los métodos seguros (como GET). Para POST, las APIs suelen agregar una clave de idempotencia."
+      }
+    },
+    {
+      "id": "data-pipelines-003",
+      "topic": "data-pipelines",
+      "difficulty": "intermediate",
+      "kind": "code",
+      "prompt": {
+        "en": "The table has several rows per customer_id, each with a different updated_at. What does this query return?",
+        "es": "La tabla tiene varias filas por customer_id, cada una con un updated_at distinto. ¿Qué devuelve esta consulta?"
+      },
+      "code": "SELECT customer_id, email, updated_at\nFROM (\n  SELECT *,\n         ROW_NUMBER() OVER (\n           PARTITION BY customer_id\n           ORDER BY updated_at DESC\n         ) AS rn\n  FROM customer_events\n) t\nWHERE rn = 1;",
+      "options": [
+        {
+          "text": {
+            "en": "The oldest row of each customer",
+            "es": "La fila más antigua de cada cliente"
+          },
+          "why": {
+            "en": "Incorrect. That would require ORDER BY updated_at ASC.",
+            "es": "Incorrecto. Para eso haría falta ORDER BY updated_at ASC."
+          }
+        },
+        {
+          "text": {
+            "en": "Only the single most recent row in the whole table",
+            "es": "Solo la fila más reciente de toda la tabla"
+          },
+          "why": {
+            "en": "Incorrect. PARTITION BY restarts the numbering for each customer_id, so there is a row 1 per customer.",
+            "es": "Incorrecto. PARTITION BY reinicia la numeración en cada customer_id, así que hay una fila 1 por cliente."
+          }
+        },
+        {
+          "text": {
+            "en": "One row per customer with the average of its values",
+            "es": "Una fila por cliente con el promedio de sus valores"
+          },
+          "why": {
+            "en": "Incorrect. ROW_NUMBER numbers rows; it computes no average and does not merge rows.",
+            "es": "Incorrecto. ROW_NUMBER numera filas; no calcula promedios ni fusiona filas."
+          }
+        },
+        {
+          "text": {
+            "en": "The most recent row of each customer",
+            "es": "La fila más reciente de cada cliente"
+          },
+          "why": {
+            "en": "Correct. Within each customer the newest row gets rn = 1, and the outer filter keeps only those.",
+            "es": "Correcto. Dentro de cada cliente, la fila más nueva recibe rn = 1, y el filtro externo conserva solo esas."
+          }
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "ROW_NUMBER() OVER (PARTITION BY key ORDER BY timestamp DESC) with a filter on 1 is a standard way to deduplicate to the latest record per key. The subquery is needed because window functions cannot be used in WHERE.",
+        "es": "ROW_NUMBER() OVER (PARTITION BY clave ORDER BY fecha DESC) con un filtro en 1 es una forma estándar de deduplicar quedándose con el último registro por clave. La subconsulta es necesaria porque las funciones de ventana no se pueden usar en WHERE."
+      }
+    },
+    {
+      "id": "data-pipelines-004",
+      "topic": "data-pipelines",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": {
+        "en": "A daily job appends yesterday's sales to a warehouse table. It failed halfway, someone re-ran it, and now some sales appear twice. Which design change prevents this?",
+        "es": "Un job diario agrega (append) las ventas de ayer a una tabla del data warehouse. Falló a la mitad, alguien lo volvió a correr y ahora hay ventas duplicadas. ¿Qué cambio de diseño lo previene?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Make the load idempotent, for example with a MERGE on the sale id",
+            "es": "Hacer idempotente la carga, por ejemplo con un MERGE por el id de la venta"
+          },
+          "why": {
+            "en": "Correct. Rows that were already loaded are matched by key, so a re-run does not insert them again.",
+            "es": "Correcto. Las filas ya cargadas coinciden por clave, así que volver a correr el job no las inserta de nuevo."
+          }
+        },
+        {
+          "text": {
+            "en": "Increase the number of automatic retries of the job",
+            "es": "Aumentar la cantidad de reintentos automáticos del job"
+          },
+          "why": {
+            "en": "Incorrect. With a plain append, every extra retry is another chance to duplicate rows.",
+            "es": "Incorrecto. Con un append simple, cada reintento adicional es otra oportunidad de duplicar filas."
+          }
+        },
+        {
+          "text": {
+            "en": "Run the job on a larger cluster",
+            "es": "Correr el job en un clúster más grande"
+          },
+          "why": {
+            "en": "Incorrect. A faster job can still fail halfway and be re-run.",
+            "es": "Incorrecto. Un job más rápido también puede fallar a la mitad y volver a correrse."
+          }
+        },
+        {
+          "text": {
+            "en": "Add a dashboard that shows the daily row count",
+            "es": "Agregar un dashboard con el conteo diario de filas"
+          },
+          "why": {
+            "en": "Incorrect. It may help detect the problem afterwards, but it does not prevent it.",
+            "es": "Incorrecto. Puede ayudar a detectar el problema después, pero no lo previene."
+          }
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "An idempotent load leaves the target in the same state whether it runs once or several times. Common techniques are MERGE (upsert) by a unique key and atomically overwriting the partition for the processed day.",
+        "es": "Una carga idempotente deja el destino en el mismo estado si corre una vez o varias. Las técnicas habituales son MERGE (upsert) por una clave única y sobrescribir de forma atómica la partición del día procesado."
+      }
+    },
+    {
+      "id": "databases-003",
+      "topic": "databases",
+      "difficulty": "intermediate",
+      "kind": "code",
+      "prompt": {
+        "en": "customers has ids 1, 2 and 3. orders has two rows, with customer_id values 1 and NULL. What does this query return?",
+        "es": "customers tiene los ids 1, 2 y 3. orders tiene dos filas, con valores de customer_id 1 y NULL. ¿Qué devuelve esta consulta?"
+      },
+      "code": "SELECT id\nFROM customers\nWHERE id NOT IN (SELECT customer_id FROM orders);",
+      "options": [
+        {
+          "text": {
+            "en": "2 and 3",
+            "es": "2 y 3"
+          },
+          "why": {
+            "en": "Incorrect. That is the intuitive answer, but the NULL in the list makes the comparison unknown for both.",
+            "es": "Incorrecto. Es la respuesta intuitiva, pero el NULL en la lista hace que la comparación sea desconocida para ambos."
+          }
+        },
+        {
+          "text": {
+            "en": "1, 2 and 3",
+            "es": "1, 2 y 3"
+          },
+          "why": {
+            "en": "Incorrect. 1 is present in the subquery result, so it is excluded in any case.",
+            "es": "Incorrecto. El 1 está en el resultado de la subconsulta, así que queda excluido en cualquier caso."
+          }
+        },
+        {
+          "text": {
+            "en": "No rows",
+            "es": "Ninguna fila"
+          },
+          "why": {
+            "en": "Correct. For 2 and 3, NOT IN evaluates to NULL because of the NULL in the list, and WHERE keeps only rows where the condition is true.",
+            "es": "Correcto. Para 2 y 3, NOT IN se evalúa como NULL por el NULL de la lista, y WHERE solo conserva las filas donde la condición es verdadera."
+          }
+        },
+        {
+          "text": {
+            "en": "A single row containing NULL",
+            "es": "Una sola fila con NULL"
+          },
+          "why": {
+            "en": "Incorrect. The query selects ids from customers, and no customer has a NULL id.",
+            "es": "Incorrecto. La consulta selecciona ids de customers, y ningún cliente tiene id NULL."
+          }
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "SQL uses three-valued logic. x NOT IN (1, NULL) is false when x = 1 and NULL otherwise, so no row passes. Use NOT EXISTS, or filter out NULLs in the subquery.",
+        "es": "SQL usa lógica de tres valores. x NOT IN (1, NULL) es falso cuando x = 1 y NULL en los demás casos, así que ninguna fila pasa. Usa NOT EXISTS o excluye los NULL en la subconsulta."
+      }
+    },
+    {
+      "id": "cloud-containers-003",
+      "topic": "cloud-containers",
+      "difficulty": "intermediate",
+      "kind": "code",
+      "prompt": {
+        "en": "Both objects are applied in the same namespace and the pods are running and ready. Requests to the api Service get no response. Why?",
+        "es": "Ambos objetos se aplican en el mismo namespace y los pods están corriendo y listos. Las solicitudes al Service api no obtienen respuesta. ¿Por qué?"
+      },
+      "code": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: api\nspec:\n  replicas: 2\n  selector:\n    matchLabels:\n      app: api\n  template:\n    metadata:\n      labels:\n        app: api\n    spec:\n      containers:\n        - name: api\n          image: example/api:1.4.2\n          ports:\n            - containerPort: 8000\n---\napiVersion: v1\nkind: Service\nmetadata:\n  name: api\nspec:\n  selector:\n    app: api-server\n  ports:\n    - port: 80\n      targetPort: 8000",
+      "options": [
+        {
+          "text": {
+            "en": "A Service must have the same number of replicas as the Deployment",
+            "es": "Un Service debe tener la misma cantidad de réplicas que el Deployment"
+          },
+          "why": {
+            "en": "Incorrect. A Service has no replicas. It sends traffic to the pods its selector matches.",
+            "es": "Incorrecto. Un Service no tiene réplicas. Envía tráfico a los pods que coinciden con su selector."
+          }
+        },
+        {
+          "text": {
+            "en": "The Service selector does not match the pod labels, so it has no endpoints",
+            "es": "El selector del Service no coincide con las labels de los pods, así que no tiene endpoints"
+          },
+          "why": {
+            "en": "Correct. The pods are labeled app: api and the Service selects app: api-server.",
+            "es": "Correcto. Los pods tienen la label app: api y el Service selecciona app: api-server."
+          }
+        },
+        {
+          "text": {
+            "en": "port and targetPort must always be the same number",
+            "es": "port y targetPort siempre tienen que ser el mismo número"
+          },
+          "why": {
+            "en": "Incorrect. They can differ: port is exposed by the Service and targetPort is the port on the pod.",
+            "es": "Incorrecto. Pueden ser distintos: port es el que expone el Service y targetPort es el puerto del pod."
+          }
+        },
+        {
+          "text": {
+            "en": "A Deployment cannot be exposed without a Service of type LoadBalancer",
+            "es": "Un Deployment no se puede exponer sin un Service de tipo LoadBalancer"
+          },
+          "why": {
+            "en": "Incorrect. The default type, ClusterIP, exposes the pods inside the cluster.",
+            "es": "Incorrecto. El tipo por defecto, ClusterIP, expone los pods dentro del clúster."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "A Service finds its pods by matching its selector against pod labels. If nothing matches, the Service exists but has no endpoints. kubectl get endpointslices is a quick way to confirm it.",
+        "es": "Un Service encuentra sus pods comparando su selector con las labels de los pods. Si nada coincide, el Service existe pero no tiene endpoints. kubectl get endpointslices permite confirmarlo rápido."
+      }
+    },
+    {
+      "id": "cloud-containers-004",
+      "topic": "cloud-containers",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": {
+        "en": "An application running on Amazon EC2 needs to read files from one S3 bucket. What is the recommended way to give it access?",
+        "es": "Una aplicación que corre en Amazon EC2 necesita leer archivos de un bucket de S3. ¿Cuál es la forma recomendada de darle acceso?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Put an IAM user's access key in the source code",
+            "es": "Poner la access key de un usuario de IAM en el código fuente"
+          },
+          "why": {
+            "en": "Incorrect. A long-term secret in code can leak through the repository and is hard to rotate.",
+            "es": "Incorrecto. Un secreto de larga duración en el código se puede filtrar por el repositorio y es difícil de rotar."
+          }
+        },
+        {
+          "text": {
+            "en": "Make the bucket public so no credentials are needed",
+            "es": "Hacer público el bucket para que no se necesiten credenciales"
+          },
+          "why": {
+            "en": "Incorrect. It grants access to people and systems that have nothing to do with the application.",
+            "es": "Incorrecto. Les da acceso a personas y sistemas que no tienen nada que ver con la aplicación."
+          }
+        },
+        {
+          "text": {
+            "en": "Use the credentials of the AWS account root user",
+            "es": "Usar las credenciales del usuario root de la cuenta de AWS"
+          },
+          "why": {
+            "en": "Incorrect. The root user has full access to the account and should not be used by applications.",
+            "es": "Incorrecto. El usuario root tiene acceso total a la cuenta y no debe usarse desde aplicaciones."
+          }
+        },
+        {
+          "text": {
+            "en": "Attach an IAM role to the instance with read-only permission on that bucket",
+            "es": "Asociar a la instancia un rol de IAM con permiso de solo lectura sobre ese bucket"
+          },
+          "why": {
+            "en": "Correct. The application receives temporary credentials that rotate automatically, limited to what it needs.",
+            "es": "Correcto. La aplicación recibe credenciales temporales que rotan automáticamente, limitadas a lo que necesita."
+          }
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "AWS recommends temporary credentials through IAM roles for workloads, combined with least privilege. Azure managed identities and service accounts in Google Cloud address the same need.",
+        "es": "AWS recomienda credenciales temporales mediante roles de IAM para las cargas de trabajo, junto con el principio de mínimo privilegio. Las identidades administradas de Azure y las cuentas de servicio de Google Cloud cubren la misma necesidad."
+      }
+    },
+    {
+      "id": "cicd-devops-002",
+      "topic": "cicd-devops",
+      "difficulty": "intermediate",
+      "kind": "code",
+      "prompt": {
+        "en": "In this GitHub Actions workflow, the team expects deploy to run only if test passes. What actually happens?",
+        "es": "En este workflow de GitHub Actions, el equipo espera que deploy corra solo si test pasa. ¿Qué ocurre en realidad?"
+      },
+      "code": "on:\n  push:\n    branches: [main]\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm ci\n      - run: npm test\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: ./deploy.sh",
+      "options": [
+        {
+          "text": {
+            "en": "deploy waits for test, because jobs run in the order they are written",
+            "es": "deploy espera a test, porque los jobs corren en el orden en que están escritos"
+          },
+          "why": {
+            "en": "Incorrect. The order in the file does not create a dependency between jobs.",
+            "es": "Incorrecto. El orden en el archivo no crea una dependencia entre jobs."
+          }
+        },
+        {
+          "text": {
+            "en": "The workflow is invalid, because a workflow can have only one job",
+            "es": "El workflow es inválido, porque un workflow solo puede tener un job"
+          },
+          "why": {
+            "en": "Incorrect. A workflow can contain many jobs.",
+            "es": "Incorrecto. Un workflow puede contener muchos jobs."
+          }
+        },
+        {
+          "text": {
+            "en": "Both jobs can run in parallel, so deploy may run even if test fails",
+            "es": "Ambos jobs pueden correr en paralelo, así que deploy puede ejecutarse aunque test falle"
+          },
+          "why": {
+            "en": "Correct. Without needs, jobs have no dependency on each other. Adding needs: test to deploy fixes it.",
+            "es": "Correcto. Sin needs, los jobs no dependen uno del otro. Se arregla agregando needs: test en deploy."
+          }
+        },
+        {
+          "text": {
+            "en": "deploy never runs, because it has no if condition",
+            "es": "deploy nunca corre, porque no tiene una condición if"
+          },
+          "why": {
+            "en": "Incorrect. A job without an if condition is not skipped for that reason.",
+            "es": "Incorrecto. Un job sin condición if no se omite por esa razón."
+          }
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "GitHub Actions runs jobs in parallel by default. To run them in sequence, declare the dependency with needs; a job is then skipped by default if a job it needs fails.",
+        "es": "GitHub Actions corre los jobs en paralelo por defecto. Para que corran en secuencia se declara la dependencia con needs; así, por defecto, un job se omite si falla alguno de los que necesita."
+      }
+    },
+    {
+      "id": "cicd-devops-003",
+      "topic": "cicd-devops",
+      "difficulty": "intermediate",
+      "kind": "behavioral",
+      "prompt": {
+        "en": "An integration test fails randomly about one run in five, and the team has started re-running the pipeline until it turns green. What do you propose?",
+        "es": "Una prueba de integración falla al azar más o menos una de cada cinco veces, y el equipo se acostumbró a relanzar el pipeline hasta que salga verde. ¿Qué propones?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Configure the pipeline to retry it up to ten times",
+            "es": "Configurar el pipeline para que la reintente hasta diez veces"
+          },
+          "why": {
+            "en": "Incorrect. It institutionalizes the problem and can let a real intermittent bug reach production.",
+            "es": "Incorrecto. Institucionaliza el problema y puede dejar pasar a producción un bug intermitente real."
+          }
+        },
+        {
+          "text": {
+            "en": "Quarantine it with a ticket and an owner, find the cause and bring it back once fixed",
+            "es": "Ponerla en cuarentena con un ticket y una persona responsable, encontrar la causa y reincorporarla ya arreglada"
+          },
+          "why": {
+            "en": "Correct. It restores trust in the pipeline without forgetting what the test was meant to protect.",
+            "es": "Correcto. Devuelve la confianza en el pipeline sin olvidar lo que la prueba debía proteger."
+          }
+        },
+        {
+          "text": {
+            "en": "Delete the test, since an unreliable test has no value",
+            "es": "Borrar la prueba, porque una prueba poco fiable no tiene valor"
+          },
+          "why": {
+            "en": "Incorrect. The coverage is lost, and the flakiness may be revealing a real race condition.",
+            "es": "Incorrecto. Se pierde la cobertura, y la inestabilidad puede estar revelando una condición de carrera real."
+          }
+        },
+        {
+          "text": {
+            "en": "Run the pipeline only before major releases",
+            "es": "Correr el pipeline solo antes de los lanzamientos grandes"
+          },
+          "why": {
+            "en": "Incorrect. It delays all feedback and makes failures harder to attribute to a change.",
+            "es": "Incorrecto. Retrasa toda la retroalimentación y hace más difícil atribuir una falla a un cambio."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Flaky tests teach a team to ignore red builds. A common practice is to take them out of the blocking path temporarily, with ownership, and fix the cause (shared state, timing, external dependencies).",
+        "es": "Las pruebas inestables le enseñan al equipo a ignorar los builds en rojo. Una práctica habitual es sacarlas temporalmente del camino bloqueante, con alguien a cargo, y arreglar la causa (estado compartido, tiempos, dependencias externas)."
+      }
+    },
+    {
+      "id": "microservices-003",
+      "topic": "microservices",
+      "difficulty": "intermediate",
+      "kind": "concept",
+      "prompt": {
+        "en": "The payments service is down. Every call to it from the orders service waits 30 seconds before failing, and orders is running out of connections. Which pattern is designed for this?",
+        "es": "El servicio de pagos está caído. Cada llamada que le hace el servicio de pedidos espera 30 segundos antes de fallar, y pedidos se está quedando sin conexiones. ¿Qué patrón está diseñado para esto?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Circuit breaker",
+            "es": "Circuit breaker"
+          },
+          "why": {
+            "en": "Correct. After repeated failures it opens and makes calls fail immediately, then lets a few through to test recovery.",
+            "es": "Correcto. Tras fallas repetidas se abre y hace que las llamadas fallen de inmediato; después deja pasar unas pocas para comprobar si el servicio se recuperó."
+          }
+        },
+        {
+          "text": {
+            "en": "Database per service",
+            "es": "Base de datos por servicio"
+          },
+          "why": {
+            "en": "Incorrect. It decouples data ownership; it does nothing about calls to a service that is down.",
+            "es": "Incorrecto. Desacopla la propiedad de los datos; no hace nada con las llamadas a un servicio caído."
+          }
+        },
+        {
+          "text": {
+            "en": "Retrying immediately and without a limit",
+            "es": "Reintentar de inmediato y sin límite"
+          },
+          "why": {
+            "en": "Incorrect. That multiplies the load on a failing service and ties up even more connections.",
+            "es": "Incorrecto. Eso multiplica la carga sobre un servicio que está fallando y ocupa todavía más conexiones."
+          }
+        },
+        {
+          "text": {
+            "en": "Service discovery",
+            "es": "Service discovery"
+          },
+          "why": {
+            "en": "Incorrect. It helps a caller find where a service is running; it does not stop calls to an unhealthy dependency by itself.",
+            "es": "Incorrecto. Ayuda a encontrar dónde corre un servicio; por sí solo no detiene las llamadas a una dependencia que está mal."
+          }
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "A circuit breaker has three states: closed (calls pass), open (calls fail fast) and half-open (a limited number of calls test whether the dependency recovered). It is usually combined with sensible timeouts.",
+        "es": "Un circuit breaker tiene tres estados: cerrado (las llamadas pasan), abierto (las llamadas fallan rápido) y semiabierto (un número limitado de llamadas comprueba si la dependencia se recuperó). Suele combinarse con timeouts razonables."
+      }
     }
   ]
 }
