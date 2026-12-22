@@ -12,24 +12,25 @@
 
 | Tiempo | Bloque | Material |
 | --- | --- | --- |
-| 0:20 | Diagnóstico | Este archivo |
+| 0:10 | Diagnóstico | Este archivo |
 | 1:40 | LLMs, embeddings e IA en producción | [`01-llms-y-funcionalidades-ia.md`](01-llms-y-funcionalidades-ia.md) |
-| 1:00 | Live coding en Python (ejercicios 1 a 5) | [`05-live-coding.md`](05-live-coding.md) |
+| 1:35 | Live coding en Python (ejercicios 1 a 5) | [`05-live-coding.md`](05-live-coding.md) |
 | 1:20 | Datos y analítica | [`03-datos-y-analitica.md`](03-datos-y-analitica.md) |
-| 1:00 | Live coding en SQL (ejercicios 6 a 9) | [`05-live-coding.md`](05-live-coding.md) |
-| 0:40 | Quiz: banco actual de Publicis, temas de IA y datos | App, `/practice/publicis-resources-ai-engineer/` |
+| 1:15 | Live coding en SQL (ejercicios 6 a 9) | [`05-live-coding.md`](05-live-coding.md) |
 
 ## Día 2 (6 horas)
 
 | Tiempo | Bloque | Material |
 | --- | --- | --- |
-| 1:00 | MLOps | [`02-mlops.md`](02-mlops.md) |
-| 0:50 | Microservicios | [`04-microservicios.md`](04-microservicios.md) |
-| 1:20 | Diseño de sistemas (3 casos) | [`06-diseno-de-sistemas.md`](06-diseno-de-sistemas.md) |
-| 0:30 | Live coding en TypeScript (ejercicios 10 a 12) | [`05-live-coding.md`](05-live-coding.md) |
+| 0:50 | MLOps | [`02-mlops.md`](02-mlops.md) |
+| 0:40 | Microservicios | [`04-microservicios.md`](04-microservicios.md) |
+| 1:10 | Diseño de sistemas (3 casos) | [`06-diseno-de-sistemas.md`](06-diseno-de-sistemas.md) |
+| 1:10 | Live coding en TypeScript (ejercicios 10 a 12) | [`05-live-coding.md`](05-live-coding.md) |
 | 0:40 | Quiz: banco nuevo de 36 preguntas | App, `/practice/publicis-resources-ai-engineer-tecnica/` |
 | 1:20 | Dos simulacros | [`07-simulacros.md`](07-simulacros.md) |
-| 0:20 | Repaso final | Lista al final de este archivo |
+| 0:10 | Repaso final | Lista al final de este archivo |
+
+**Si te sobra tiempo:** practica con el banco actual de Publicis en la app, en `/practice/publicis-resources-ai-engineer/`.
 
 **Si te atrasas:** no recortes los simulacros ni los casos de diseño. Recorta los conceptos del final de cada tabla del diagnóstico, que son los menos probables.
 
