@@ -20,11 +20,12 @@ La sesión vive solo en memoria: no hay cuentas ni base de datos. Lo único que 
 
 Cada oferta es un archivo JSON en `data/jobs/<slug>.json`. Las preguntas no se generan en runtime: se escriben con un modelo de IA a partir de la oferta y se revisan antes de añadirlas.
 
-Bancos actuales, con las preguntas repartidas en partes iguales entre las tres dificultades:
+Bancos actuales. Salvo que se indique otra cosa, las preguntas se reparten en partes iguales entre las tres dificultades:
 
 - **Frontend Software Engineer II, Sumo Logic** (45 preguntas): 8 temas: React, TypeScript, Testing, GraphQL, Build tooling y CI/CD, UX/UI y analítica de uso, Full-stack y AWS, y Behavioral.
 - **Gestor de proyectos informáticos, INEC** (Concurso Mixto N° 246-2026, 45 preguntas): 7 temas, con 60 % de gestión (liderazgo y coordinación de equipos; gestión de proyectos ágil y tradicional; riesgos, decisiones e impedimentos) y 40 % técnico (.NET 8+, arquitecturas y Web APIs; Android y UI/UX; SQL Server y PostgreSQL; Git, Azure DevOps y seguridad). Es práctica basada en los requisitos publicados, no una réplica de la prueba oficial.
 - **Ingeniero(a) de IA, Publicis Re:Sources** (60 preguntas): 10 temas, con más peso en IA (machine learning; LLMs, embeddings e IA generativa; MLOps), además de Python y backend; React y APIs REST; ETL, Databricks, data warehouses y BI; bases de datos SQL y NoSQL; cloud, Docker y Kubernetes; CI/CD y DevOps; y microservicios. Las preguntas se contrastaron con documentación oficial y otras fuentes reconocidas.
+- **Ingeniero(a) de IA: entrevista técnica, Publicis Re:Sources** (36 preguntas, solo `intermediate` y `advanced`): 6 temas con 6 preguntas cada uno: funcionalidades de IA en producción; Databricks, data warehouses y BI; MLOps; LLMs y embeddings; microservicios; y plataformas intensivas en datos.
 
 Para añadir una oferta:
 
@@ -34,6 +35,10 @@ Para añadir una oferta:
 El título, las etiquetas de tema, los enunciados, las opciones, los `why` y las explicaciones llevan los dos idiomas (`{ "en": "…", "es": "…" }`). El código no se traduce. Los textos de la interfaz están en `lib/i18n/messages.ts`.
 
 `validateBank()` comprueba al cargar: texto en `en` y `es` en cada campo traducible, ids únicos, tema existente, 4 opciones con `text` y `why`, `correct` entre 0 y 3, y `code` solo cuando `kind` es `code`.
+
+### Guía de estudio
+
+[`docs/guia-publicis-etapa-2/`](docs/guia-publicis-etapa-2/00-plan.md) prepara la entrevista técnica de Publicis Re:Sources: plan de 2 días con diagnóstico, conceptos, 12 ejercicios de live coding (Python, SQL y TypeScript), 3 casos de diseño de sistemas y 2 simulacros. Se lee como Markdown; la app no la muestra.
 
 ### Desarrollo
 
