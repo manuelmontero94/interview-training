@@ -1,0 +1,1086 @@
+{
+  "slug": "publicis-resources-ai-engineer-tecnica",
+  "title": {
+    "en": "AI Engineer: technical interview",
+    "es": "Ingeniero(a) de IA: entrevista técnica"
+  },
+  "company": "Publicis Re:Sources",
+  "location": "Hybrid",
+  "sourceUrl": "",
+  "generatedAt": "2026-12-21",
+  "topics": [
+    {
+      "id": "ai-production",
+      "label": {
+        "en": "AI features in production",
+        "es": "Funcionalidades de IA en producción"
+      }
+    },
+    {
+      "id": "data-platforms",
+      "label": {
+        "en": "Databricks, warehouses & BI",
+        "es": "Databricks, data warehouses y BI"
+      }
+    },
+    {
+      "id": "mlops",
+      "label": {
+        "en": "MLOps",
+        "es": "MLOps"
+      }
+    },
+    {
+      "id": "genai-llm",
+      "label": {
+        "en": "LLMs, embeddings & generative AI",
+        "es": "LLMs, embeddings e IA generativa"
+      }
+    },
+    {
+      "id": "microservices",
+      "label": {
+        "en": "Microservices",
+        "es": "Microservicios"
+      }
+    },
+    {
+      "id": "data-intensive",
+      "label": {
+        "en": "Data-intensive platforms",
+        "es": "Plataformas intensivas en datos"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "ai-production-001",
+      "topic": "ai-production",
+      "difficulty": "intermediate",
+      "kind": "concept",
+      "prompt": {
+        "en": "Your chat feature feels slow and you turn on response streaming. What does this mainly improve?",
+        "es": "Tu chat se siente lento y activas el streaming de la respuesta. ¿Qué mejora principalmente?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "The time until the user starts seeing the answer",
+            "es": "El tiempo hasta que el usuario empieza a ver la respuesta"
+          },
+          "why": {
+            "en": "Correct. Text is shown as it is generated instead of at the end.",
+            "es": "Correcto. El texto se muestra a medida que se genera, no al final."
+          }
+        },
+        {
+          "text": {
+            "en": "The total number of tokens the model generates",
+            "es": "La cantidad total de tokens que genera el modelo"
+          },
+          "why": {
+            "en": "Incorrect. Streaming changes delivery, not what is generated.",
+            "es": "Incorrecto. El streaming cambia la entrega, no lo que se genera."
+          }
+        },
+        {
+          "text": {
+            "en": "The factual accuracy of the model's answer",
+            "es": "La exactitud de los hechos en la respuesta del modelo"
+          },
+          "why": {
+            "en": "Incorrect. The model produces the same kind of answer either way.",
+            "es": "Incorrecto. El modelo produce el mismo tipo de respuesta en ambos casos."
+          }
+        },
+        {
+          "text": {
+            "en": "The price per token charged by the provider",
+            "es": "El precio por token que cobra el proveedor"
+          },
+          "why": {
+            "en": "Incorrect. Pricing does not depend on how you receive the output.",
+            "es": "Incorrecto. El precio no depende de cómo recibes la salida."
+          }
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Streaming sends the response incrementally. It improves perceived latency; measure time to first token and total time separately.",
+        "es": "El streaming envía la respuesta por partes. Mejora la latencia percibida; mide por separado el tiempo al primer token y el tiempo total."
+      }
+    },
+    {
+      "id": "ai-production-002",
+      "topic": "ai-production",
+      "difficulty": "intermediate",
+      "kind": "code",
+      "prompt": {
+        "en": "What is the main problem with this retry logic around a model call?",
+        "es": "¿Cuál es el problema principal de esta lógica de reintentos en una llamada a un modelo?"
+      },
+      "code": "def ask(prompt):\n    for _ in range(5):\n        try:\n            return client.generate(prompt)\n        except Exception:\n            pass\n    return None",
+      "options": [
+        {
+          "text": {
+            "en": "It stops after the first error because return is inside try",
+            "es": "Se detiene tras el primer error porque return está dentro de try"
+          },
+          "why": {
+            "en": "Incorrect. return only runs when the call succeeds; errors go to except.",
+            "es": "Incorrecto. return solo se ejecuta si la llamada funciona; los errores van a except."
+          }
+        },
+        {
+          "text": {
+            "en": "It calls the model five times even when the first call succeeds",
+            "es": "Llama al modelo cinco veces aunque la primera funcione"
+          },
+          "why": {
+            "en": "Incorrect. return exits the function on the first success.",
+            "es": "Incorrecto. return sale de la función en el primer éxito."
+          }
+        },
+        {
+          "text": {
+            "en": "It raises a syntax error because a for loop cannot contain try",
+            "es": "Produce un error de sintaxis porque un for no puede contener try"
+          },
+          "why": {
+            "en": "Incorrect. A try statement inside a loop is valid Python.",
+            "es": "Incorrecto. Un try dentro de un ciclo es Python válido."
+          }
+        },
+        {
+          "text": {
+            "en": "It retries every error immediately, including ones that can never succeed",
+            "es": "Reintenta todo error de inmediato, incluso los que nunca van a funcionar"
+          },
+          "why": {
+            "en": "Correct. An invalid request fails five times, and rate limits get hit again with no pause.",
+            "es": "Correcto. Una solicitud inválida falla cinco veces y los límites de tasa se vuelven a golpear sin pausa."
+          }
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Retry only transient errors (429, 5xx, timeouts), wait with exponential backoff and jitter, and re-raise the last error.",
+        "es": "Reintenta solo errores temporales (429, 5xx, timeouts), espera con backoff exponencial y jitter, y relanza el último error."
+      }
+    },
+    {
+      "id": "ai-production-003",
+      "topic": "ai-production",
+      "difficulty": "intermediate",
+      "kind": "behavioral",
+      "prompt": {
+        "en": "A teammate wants to ship a prompt change after it looked better on three examples they tried. What do you propose?",
+        "es": "Alguien de tu equipo quiere publicar un cambio de prompt porque se veía mejor en tres ejemplos que probó. ¿Qué propones?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Ship it now to all users and wait for them to report anything that got worse",
+            "es": "Publicarlo ya a todos los usuarios y esperar a que reporten lo que haya empeorado"
+          },
+          "why": {
+            "en": "Incorrect. Users become the test set and many failures are never reported.",
+            "es": "Incorrecto. Los usuarios pasan a ser las pruebas y muchos fallos nunca se reportan."
+          }
+        },
+        {
+          "text": {
+            "en": "Reject every prompt change until the underlying model is replaced by a newer one",
+            "es": "Rechazar todo cambio de prompt hasta que se reemplace el modelo por uno más nuevo"
+          },
+          "why": {
+            "en": "Incorrect. This blocks improvement without reducing risk.",
+            "es": "Incorrecto. Esto frena las mejoras sin reducir el riesgo."
+          }
+        },
+        {
+          "text": {
+            "en": "Compare old and new prompts on a versioned set of representative and hard cases",
+            "es": "Comparar el prompt anterior y el nuevo en un conjunto versionado de casos representativos y difíciles"
+          },
+          "why": {
+            "en": "Correct. It shows gains and regressions that three examples cannot.",
+            "es": "Correcto. Muestra mejoras y regresiones que tres ejemplos no pueden."
+          }
+        },
+        {
+          "text": {
+            "en": "Ask two more teammates whether the new answers read nicely",
+            "es": "Preguntar a dos personas más del equipo si las respuestas nuevas se leen bien"
+          },
+          "why": {
+            "en": "Incorrect. Opinions on a few outputs do not measure correctness across cases.",
+            "es": "Incorrecto. Opinar sobre pocas salidas no mide la corrección en distintos casos."
+          }
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Treat prompts like code: an evaluation set with clear criteria, run before every change, that grows with each production failure.",
+        "es": "Trata los prompts como código: un conjunto de evaluación con criterios claros, ejecutado antes de cada cambio, que crece con cada fallo en producción."
+      }
+    },
+    {
+      "id": "data-platforms-001",
+      "topic": "data-platforms",
+      "difficulty": "intermediate",
+      "kind": "concept",
+      "prompt": {
+        "en": "In a dimensional model, what does the grain of a fact table define?",
+        "es": "En un modelo dimensional, ¿qué define el grano de una tabla de hechos?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "How many dimension tables can be joined to it",
+            "es": "Cuántas tablas de dimensiones se le pueden unir"
+          },
+          "why": {
+            "en": "Incorrect. The grain limits which dimensions make sense, but it is not a count.",
+            "es": "Incorrecto. El grano limita qué dimensiones tienen sentido, pero no es un conteo."
+          }
+        },
+        {
+          "text": {
+            "en": "What a single row of the table represents",
+            "es": "Qué representa una sola fila de la tabla"
+          },
+          "why": {
+            "en": "Correct. For example, one row per order line or per ad per day.",
+            "es": "Correcto. Por ejemplo, una fila por línea de pedido o por anuncio por día."
+          }
+        },
+        {
+          "text": {
+            "en": "The file size the engine uses to store each partition",
+            "es": "El tamaño de archivo que usa el motor para cada partición"
+          },
+          "why": {
+            "en": "Incorrect. That is physical storage, not the meaning of the data.",
+            "es": "Incorrecto. Eso es almacenamiento físico, no el significado de los datos."
+          }
+        },
+        {
+          "text": {
+            "en": "How often the table is refreshed from its sources",
+            "es": "Cada cuánto se actualiza la tabla desde sus fuentes"
+          },
+          "why": {
+            "en": "Incorrect. That is freshness, a separate decision.",
+            "es": "Incorrecto. Eso es frescura, otra decisión distinta."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Declare the grain first. Mixing grains in one table, or joining across grains carelessly, leads to double counting.",
+        "es": "Declara primero el grano. Mezclar granos en una tabla, o unirlos sin cuidado, produce sumas duplicadas."
+      }
+    },
+    {
+      "id": "data-platforms-002",
+      "topic": "data-platforms",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": {
+        "en": "A customer moved from the Standard to the Premium segment. Reports must keep attributing past sales to Standard. How do you model the customer dimension?",
+        "es": "Un cliente pasó del segmento Standard al Premium. Los reportes deben seguir atribuyendo las ventas pasadas a Standard. ¿Cómo modelas la dimensión de clientes?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Add a new row with validity dates and keep the old one (SCD type 2)",
+            "es": "Agregar una fila nueva con fechas de vigencia y conservar la anterior (SCD tipo 2)"
+          },
+          "why": {
+            "en": "Correct. Each sale can point to the version that was valid when it happened.",
+            "es": "Correcto. Cada venta puede apuntar a la versión vigente cuando ocurrió."
+          }
+        },
+        {
+          "text": {
+            "en": "Overwrite the segment in the existing row (SCD type 1)",
+            "es": "Sobrescribir el segmento en la fila existente (SCD tipo 1)"
+          },
+          "why": {
+            "en": "Incorrect. Past sales would then appear as Premium.",
+            "es": "Incorrecto. Las ventas pasadas aparecerían como Premium."
+          }
+        },
+        {
+          "text": {
+            "en": "Delete the customer and insert them again with the new segment",
+            "es": "Borrar el cliente y volver a insertarlo con el segmento nuevo"
+          },
+          "why": {
+            "en": "Incorrect. The old version is lost and old facts may point to nothing.",
+            "es": "Incorrecto. Se pierde la versión anterior y los hechos viejos pueden quedar huérfanos."
+          }
+        },
+        {
+          "text": {
+            "en": "Store only the latest segment and filter old sales out of reports",
+            "es": "Guardar solo el último segmento y excluir las ventas viejas de los reportes"
+          },
+          "why": {
+            "en": "Incorrect. Hiding history gives wrong totals.",
+            "es": "Incorrecto. Ocultar la historia produce totales incorrectos."
+          }
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "A type 2 slowly changing dimension keeps history by versioning rows with a surrogate key and validity range.",
+        "es": "Una dimensión de cambio lento tipo 2 conserva la historia versionando filas con clave sustituta y rango de vigencia."
+      }
+    },
+    {
+      "id": "data-platforms-003",
+      "topic": "data-platforms",
+      "difficulty": "intermediate",
+      "kind": "code",
+      "prompt": {
+        "en": "No caching is configured. How many times does Spark compute the filter over the source data?",
+        "es": "No hay caché configurada. ¿Cuántas veces calcula Spark el filtro sobre los datos de origen?"
+      },
+      "code": "paid = spark.read.table(\"orders\").filter(\"status = 'paid'\")\n\nprint(paid.count())\npaid.write.saveAsTable(\"paid_orders\")",
+      "options": [
+        {
+          "text": {
+            "en": "Once, when filter is called",
+            "es": "Una vez, cuando se llama a filter"
+          },
+          "why": {
+            "en": "Incorrect. filter is a lazy transformation; nothing runs at that line.",
+            "es": "Incorrecto. filter es una transformación perezosa; en esa línea no se ejecuta nada."
+          }
+        },
+        {
+          "text": {
+            "en": "Zero times, because filter is lazy",
+            "es": "Ninguna, porque filter es perezoso"
+          },
+          "why": {
+            "en": "Incorrect. It is lazy until an action asks for a result.",
+            "es": "Incorrecto. Es perezoso hasta que una acción pide un resultado."
+          }
+        },
+        {
+          "text": {
+            "en": "Once, and Spark reuses the result for the write",
+            "es": "Una vez, y Spark reutiliza el resultado al escribir"
+          },
+          "why": {
+            "en": "Incorrect. Reuse requires cache() or persist().",
+            "es": "Incorrecto. Reutilizar requiere cache() o persist()."
+          }
+        },
+        {
+          "text": {
+            "en": "Twice, once for each action",
+            "es": "Dos veces, una por cada acción"
+          },
+          "why": {
+            "en": "Correct. count() and write are both actions, and each one runs the plan.",
+            "es": "Correcto. count() y write son acciones, y cada una ejecuta el plan."
+          }
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Transformations are lazy and actions trigger execution. Cache a DataFrame only when you reuse it and recomputing is expensive.",
+        "es": "Las transformaciones son perezosas y las acciones disparan la ejecución. Cachea un DataFrame solo si lo reutilizas y recalcular es caro."
+      }
+    },
+    {
+      "id": "mlops-001",
+      "topic": "mlops",
+      "difficulty": "intermediate",
+      "kind": "concept",
+      "prompt": {
+        "en": "What characterizes a shadow deployment of a new model?",
+        "es": "¿Qué caracteriza a un despliegue shadow de un modelo nuevo?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "It serves a small share of users and the share grows over time",
+            "es": "Atiende a una parte pequeña de usuarios y esa parte crece con el tiempo"
+          },
+          "why": {
+            "en": "Incorrect. That describes a canary release.",
+            "es": "Incorrecto. Eso describe un despliegue canary."
+          }
+        },
+        {
+          "text": {
+            "en": "It replaces the old model at once in a second identical environment",
+            "es": "Reemplaza de golpe al modelo anterior en un segundo entorno idéntico"
+          },
+          "why": {
+            "en": "Incorrect. That describes blue-green deployment.",
+            "es": "Incorrecto. Eso describe un despliegue blue-green."
+          }
+        },
+        {
+          "text": {
+            "en": "It receives real traffic, but its predictions are not used to respond",
+            "es": "Recibe tráfico real, pero sus predicciones no se usan para responder"
+          },
+          "why": {
+            "en": "Correct. You can compare it with the current model without affecting users.",
+            "es": "Correcto. Puedes compararlo con el modelo actual sin afectar a los usuarios."
+          }
+        },
+        {
+          "text": {
+            "en": "It is tested only on a stored dataset before being registered",
+            "es": "Se prueba solo con un dataset guardado antes de registrarlo"
+          },
+          "why": {
+            "en": "Incorrect. That is offline evaluation.",
+            "es": "Incorrecto. Eso es evaluación offline."
+          }
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Shadow mode tests latency, errors and prediction differences on real inputs. It cannot measure how users would react.",
+        "es": "El modo shadow prueba latencia, errores y diferencias de predicción con entradas reales. No mide cómo reaccionarían los usuarios."
+      }
+    },
+    {
+      "id": "mlops-002",
+      "topic": "mlops",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": {
+        "en": "A marketing team emails customers once a week and needs a churn score for each one. Scores may be a day old. How do you serve the model?",
+        "es": "Un equipo de marketing envía correos una vez por semana y necesita un puntaje de abandono por cliente. El puntaje puede tener un día. ¿Cómo sirves el modelo?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "A low-latency REST endpoint that scores each customer on demand",
+            "es": "Un endpoint REST de baja latencia que puntúa cada cliente bajo demanda"
+          },
+          "why": {
+            "en": "Incorrect. It adds availability and scaling work that nothing here requires.",
+            "es": "Incorrecto. Agrega disponibilidad y escalado que aquí nada exige."
+          }
+        },
+        {
+          "text": {
+            "en": "A scheduled batch job that writes scores to a table",
+            "es": "Un job batch programado que escribe los puntajes en una tabla"
+          },
+          "why": {
+            "en": "Correct. It meets the freshness need with the least infrastructure.",
+            "es": "Correcto. Cumple la frescura requerida con la menor infraestructura."
+          }
+        },
+        {
+          "text": {
+            "en": "A streaming job that rescores customers on every click",
+            "es": "Un job de streaming que repuntúa clientes con cada clic"
+          },
+          "why": {
+            "en": "Incorrect. Far more complex and costly than a weekly email needs.",
+            "es": "Incorrecto. Mucho más complejo y caro de lo que requiere un correo semanal."
+          }
+        },
+        {
+          "text": {
+            "en": "The model embedded in the email client of each marketer",
+            "es": "El modelo embebido en el cliente de correo de cada persona de marketing"
+          },
+          "why": {
+            "en": "Incorrect. It makes versioning and monitoring very hard.",
+            "es": "Incorrecto. Hace muy difícil versionar y monitorear."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Choose batch when the business tolerates delay. Online serving is justified when decisions depend on data available only at request time.",
+        "es": "Elige batch cuando el negocio tolera la demora. Servir en línea se justifica cuando la decisión depende de datos que solo existen al momento de la solicitud."
+      }
+    },
+    {
+      "id": "mlops-003",
+      "topic": "mlops",
+      "difficulty": "intermediate",
+      "kind": "behavioral",
+      "prompt": {
+        "en": "An automatic weekly retraining produced a much worse model because a source column arrived empty. What change do you propose first?",
+        "es": "Un reentrenamiento semanal automático produjo un modelo mucho peor porque una columna llegó vacía. ¿Qué cambio propones primero?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Validate data before training and require the new model to pass a quality gate before promotion",
+            "es": "Validar los datos antes de entrenar y exigir que el modelo nuevo pase una puerta de calidad antes de promoverlo"
+          },
+          "why": {
+            "en": "Correct. It stops bad data early and blocks a worse model from reaching production.",
+            "es": "Correcto. Frena los datos malos a tiempo e impide que un modelo peor llegue a producción."
+          }
+        },
+        {
+          "text": {
+            "en": "Turn off automatic retraining permanently and keep serving the current model from now on",
+            "es": "Desactivar para siempre el reentrenamiento automático y seguir sirviendo el modelo actual"
+          },
+          "why": {
+            "en": "Incorrect. The model will age and the root problem stays.",
+            "es": "Incorrecto. El modelo envejecerá y el problema de fondo sigue."
+          }
+        },
+        {
+          "text": {
+            "en": "Retrain every day so that a bad model is replaced sooner",
+            "es": "Reentrenar cada día para que un modelo malo se reemplace antes"
+          },
+          "why": {
+            "en": "Incorrect. Without checks, bad models are just produced more often.",
+            "es": "Incorrecto. Sin controles, solo se producen modelos malos con más frecuencia."
+          }
+        },
+        {
+          "text": {
+            "en": "Ask the data team to promise that columns will never be empty",
+            "es": "Pedir al equipo de datos que prometa que no habrá columnas vacías"
+          },
+          "why": {
+            "en": "Incorrect. An agreement helps, but the pipeline still needs to verify it.",
+            "es": "Incorrecto. Un acuerdo ayuda, pero el pipeline igual debe verificarlo."
+          }
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Automated training needs automated checks: schema and data validation on the way in, and comparison with the current model on the way out.",
+        "es": "El entrenamiento automático necesita controles automáticos: validar esquema y datos al entrar y comparar con el modelo actual al salir."
+      }
+    },
+    {
+      "id": "genai-llm-001",
+      "topic": "genai-llm",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": {
+        "en": "Your semantic search finds paraphrases well but misses exact product codes such as XR-4471. What do you add?",
+        "es": "Tu búsqueda semántica encuentra bien las paráfrasis, pero falla con códigos exactos de producto como XR-4471. ¿Qué agregas?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "A higher temperature on the model that writes the answer",
+            "es": "Una temperatura más alta en el modelo que redacta la respuesta"
+          },
+          "why": {
+            "en": "Incorrect. Temperature affects generation, not what is retrieved.",
+            "es": "Incorrecto. La temperatura afecta la generación, no lo que se recupera."
+          }
+        },
+        {
+          "text": {
+            "en": "Much larger chunks so that each one holds more codes",
+            "es": "Fragmentos mucho más grandes para que cada uno tenga más códigos"
+          },
+          "why": {
+            "en": "Incorrect. Large chunks dilute the vector and make matching harder.",
+            "es": "Incorrecto. Los fragmentos grandes diluyen el vector y dificultan la coincidencia."
+          }
+        },
+        {
+          "text": {
+            "en": "Fine-tuning the answering model on the product catalog",
+            "es": "Hacer fine-tuning del modelo que responde con el catálogo"
+          },
+          "why": {
+            "en": "Incorrect. It does not fix retrieval, and the catalog changes.",
+            "es": "Incorrecto. No arregla la recuperación, y el catálogo cambia."
+          }
+        },
+        {
+          "text": {
+            "en": "Keyword search combined with the vector search",
+            "es": "Búsqueda por palabras combinada con la búsqueda vectorial"
+          },
+          "why": {
+            "en": "Correct. Lexical matching finds exact identifiers; this is hybrid search.",
+            "es": "Correcto. La coincidencia léxica encuentra identificadores exactos; es búsqueda híbrida."
+          }
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Vector search captures meaning; keyword ranking such as BM25 captures exact terms. Combining them covers both.",
+        "es": "La búsqueda vectorial capta el significado; un ranking por palabras como BM25 capta términos exactos. Combinarlas cubre ambos."
+      }
+    },
+    {
+      "id": "genai-llm-002",
+      "topic": "genai-llm",
+      "difficulty": "intermediate",
+      "kind": "concept",
+      "prompt": {
+        "en": "In tool use (function calling), who actually executes a tool that you defined yourself?",
+        "es": "En tool use (function calling), ¿quién ejecuta realmente una herramienta que tú definiste?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "The model, which runs your function inside its own weights",
+            "es": "El modelo, que ejecuta tu función dentro de sus propios pesos"
+          },
+          "why": {
+            "en": "Incorrect. A model only produces output; it cannot run your code.",
+            "es": "Incorrecto. Un modelo solo produce salida; no puede ejecutar tu código."
+          }
+        },
+        {
+          "text": {
+            "en": "The end user, who must copy the call and run it by hand",
+            "es": "El usuario final, que debe copiar la llamada y ejecutarla a mano"
+          },
+          "why": {
+            "en": "Incorrect. The application automates this step.",
+            "es": "Incorrecto. La aplicación automatiza este paso."
+          }
+        },
+        {
+          "text": {
+            "en": "Your application, using the arguments the model proposed",
+            "es": "Tu aplicación, usando los argumentos que propuso el modelo"
+          },
+          "why": {
+            "en": "Correct. The model returns a request; your code runs it and sends back the result.",
+            "es": "Correcto. El modelo devuelve una solicitud; tu código la ejecuta y devuelve el resultado."
+          }
+        },
+        {
+          "text": {
+            "en": "The vector database that stores the tool description",
+            "es": "La base vectorial que guarda la descripción de la herramienta"
+          },
+          "why": {
+            "en": "Incorrect. Tool definitions are sent with the request; no database runs them.",
+            "es": "Incorrecto. Las definiciones van en la solicitud; ninguna base las ejecuta."
+          }
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Because your code executes the tool, that is where you validate arguments, check permissions and set limits.",
+        "es": "Como tu código ejecuta la herramienta, ahí validas argumentos, revisas permisos y pones límites."
+      }
+    },
+    {
+      "id": "genai-llm-003",
+      "topic": "genai-llm",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": {
+        "en": "A summary endpoint sometimes returns text cut off mid-sentence, and the API reports that the output token limit was reached. What is the right response?",
+        "es": "Un endpoint de resúmenes a veces devuelve texto cortado a mitad de frase, y la API informa que se alcanzó el límite de tokens de salida. ¿Qué corresponde hacer?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Lower the temperature so that the model finishes its sentences",
+            "es": "Bajar la temperatura para que el modelo termine sus frases"
+          },
+          "why": {
+            "en": "Incorrect. Temperature does not change the token limit.",
+            "es": "Incorrecto. La temperatura no cambia el límite de tokens."
+          }
+        },
+        {
+          "text": {
+            "en": "Check the stop reason, then raise the output limit or ask for a shorter summary",
+            "es": "Revisar el motivo de término y luego subir el límite de salida o pedir un resumen más corto"
+          },
+          "why": {
+            "en": "Correct. It detects truncation and fixes its cause.",
+            "es": "Correcto. Detecta el corte y corrige su causa."
+          }
+        },
+        {
+          "text": {
+            "en": "Trim the last unfinished sentence and add a period before showing the text to the user",
+            "es": "Quitar la última frase incompleta y agregar un punto antes de mostrar el texto al usuario"
+          },
+          "why": {
+            "en": "Incorrect. It hides missing content.",
+            "es": "Incorrecto. Oculta que falta contenido."
+          }
+        },
+        {
+          "text": {
+            "en": "Send the same request again until a complete answer appears",
+            "es": "Repetir la misma solicitud hasta que salga completa"
+          },
+          "why": {
+            "en": "Incorrect. It costs more and the limit still applies.",
+            "es": "Incorrecto. Cuesta más y el límite sigue ahí."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Always read the stop reason. A truncated answer must not be treated as complete, especially if it is JSON.",
+        "es": "Lee siempre el motivo de término. Una respuesta cortada no debe tratarse como completa, sobre todo si es JSON."
+      }
+    },
+    {
+      "id": "microservices-001",
+      "topic": "microservices",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": {
+        "en": "A request to analyze 500 documents with an LLM takes several minutes and the HTTP call times out. What design fits best?",
+        "es": "Analizar 500 documentos con un LLM tarda varios minutos y la llamada HTTP expira. ¿Qué diseño encaja mejor?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Queue a job, answer 202 with a job id and let workers process it",
+            "es": "Encolar un trabajo, responder 202 con un id y dejar que workers lo procesen"
+          },
+          "why": {
+            "en": "Correct. The client checks status later and workers scale on their own.",
+            "es": "Correcto. El cliente consulta el estado después y los workers escalan por separado."
+          }
+        },
+        {
+          "text": {
+            "en": "Raise every timeout in the chain to thirty minutes",
+            "es": "Subir todos los timeouts de la cadena a treinta minutos"
+          },
+          "why": {
+            "en": "Incorrect. Connections stay open and any restart loses the work.",
+            "es": "Incorrecto. Las conexiones quedan abiertas y cualquier reinicio pierde el trabajo."
+          }
+        },
+        {
+          "text": {
+            "en": "Answer 200 immediately and keep processing in memory",
+            "es": "Responder 200 de inmediato y seguir procesando en memoria"
+          },
+          "why": {
+            "en": "Incorrect. A restart loses the job and the client cannot track it.",
+            "es": "Incorrecto. Un reinicio pierde el trabajo y el cliente no puede seguirlo."
+          }
+        },
+        {
+          "text": {
+            "en": "Make the browser call the model provider once per document",
+            "es": "Hacer que el navegador llame al proveedor una vez por documento"
+          },
+          "why": {
+            "en": "Incorrect. It exposes the API key and depends on the tab staying open.",
+            "es": "Incorrecto. Expone la clave de API y depende de que la pestaña siga abierta."
+          }
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Long work belongs in an asynchronous flow: persist the job, acknowledge it with 202 Accepted and expose its status.",
+        "es": "El trabajo largo va en un flujo asíncrono: guarda el trabajo, confírmalo con 202 Accepted y expón su estado."
+      }
+    },
+    {
+      "id": "microservices-002",
+      "topic": "microservices",
+      "difficulty": "intermediate",
+      "kind": "concept",
+      "prompt": {
+        "en": "What is a dead-letter queue used for?",
+        "es": "¿Para qué sirve una dead-letter queue?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "To permanently delete old messages and save storage",
+            "es": "Para borrar definitivamente mensajes viejos y ahorrar espacio"
+          },
+          "why": {
+            "en": "Incorrect. That is retention, and a dead-letter queue keeps messages.",
+            "es": "Incorrecto. Eso es retención; una dead-letter queue conserva los mensajes."
+          }
+        },
+        {
+          "text": {
+            "en": "To deliver urgent messages ahead of the normal ones",
+            "es": "Para entregar mensajes urgentes antes que los normales"
+          },
+          "why": {
+            "en": "Incorrect. That is a priority queue.",
+            "es": "Incorrecto. Eso es una cola de prioridad."
+          }
+        },
+        {
+          "text": {
+            "en": "To guarantee that every message is processed exactly once",
+            "es": "Para garantizar que cada mensaje se procese exactamente una vez"
+          },
+          "why": {
+            "en": "Incorrect. It gives no delivery guarantee.",
+            "es": "Incorrecto. No ofrece ninguna garantía de entrega."
+          }
+        },
+        {
+          "text": {
+            "en": "To set aside messages that keep failing so they can be inspected",
+            "es": "Para apartar mensajes que fallan repetidamente y poder revisarlos"
+          },
+          "why": {
+            "en": "Correct. They stop blocking or looping and are not lost.",
+            "es": "Correcto. Dejan de bloquear o repetirse y no se pierden."
+          }
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "After a maximum number of attempts, a message moves to the dead-letter queue. Alert on it and have a way to reprocess.",
+        "es": "Tras un máximo de intentos, el mensaje pasa a la dead-letter queue. Alerta sobre ella y ten una forma de reprocesar."
+      }
+    },
+    {
+      "id": "microservices-003",
+      "topic": "microservices",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": {
+        "en": "A pod needs 90 seconds to load a model. It must not receive traffic before that. What do you configure in Kubernetes?",
+        "es": "Un pod tarda 90 segundos en cargar un modelo. No debe recibir tráfico antes. ¿Qué configuras en Kubernetes?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "A liveness probe that fails until the model is loaded",
+            "es": "Una liveness probe que falle hasta que cargue el modelo"
+          },
+          "why": {
+            "en": "Incorrect. It would restart the container and loading would start over.",
+            "es": "Incorrecto. Reiniciaría el contenedor y la carga empezaría de nuevo."
+          }
+        },
+        {
+          "text": {
+            "en": "A larger memory request on the container",
+            "es": "Una solicitud de memoria mayor en el contenedor"
+          },
+          "why": {
+            "en": "Incorrect. Requests affect scheduling, not when traffic arrives.",
+            "es": "Incorrecto. Las requests afectan la programación, no cuándo llega el tráfico."
+          }
+        },
+        {
+          "text": {
+            "en": "A readiness probe that passes only once the model is loaded",
+            "es": "Una readiness probe que pase solo cuando el modelo esté cargado"
+          },
+          "why": {
+            "en": "Correct. Until it passes, the pod is left out of the Service endpoints.",
+            "es": "Correcto. Mientras no pase, el pod queda fuera de los endpoints del Service."
+          }
+        },
+        {
+          "text": {
+            "en": "A second replica with exactly the same settings",
+            "es": "Una segunda réplica con la misma configuración"
+          },
+          "why": {
+            "en": "Incorrect. The new replica would also get traffic too early.",
+            "es": "Incorrecto. La réplica nueva también recibiría tráfico antes de tiempo."
+          }
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Readiness controls traffic and liveness controls restarts. A startup probe can also protect slow starts from liveness checks.",
+        "es": "Readiness controla el tráfico y liveness los reinicios. Una startup probe además protege arranques lentos de las revisiones de liveness."
+      }
+    },
+    {
+      "id": "data-intensive-001",
+      "topic": "data-intensive",
+      "difficulty": "intermediate",
+      "kind": "scenario",
+      "prompt": {
+        "en": "An events table is queried mostly by date range. Someone proposes partitioning it by user_id, which has millions of values. What do you recommend?",
+        "es": "Una tabla de eventos se consulta sobre todo por rango de fechas. Alguien propone particionarla por user_id, con millones de valores. ¿Qué recomiendas?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "Partition by user_id, because more partitions are always faster",
+            "es": "Particionar por user_id, porque más particiones siempre es más rápido"
+          },
+          "why": {
+            "en": "Incorrect. It creates a huge number of small files.",
+            "es": "Incorrecto. Crea una enorme cantidad de archivos pequeños."
+          }
+        },
+        {
+          "text": {
+            "en": "Partition by date, which matches the filters and has few values",
+            "es": "Particionar por fecha, que coincide con los filtros y tiene pocos valores"
+          },
+          "why": {
+            "en": "Correct. Queries skip whole days and files stay a reasonable size.",
+            "es": "Correcto. Las consultas saltan días completos y los archivos quedan de un tamaño razonable."
+          }
+        },
+        {
+          "text": {
+            "en": "Partition by event_id, so that every file holds a single row",
+            "es": "Particionar por event_id, para que cada archivo tenga una fila"
+          },
+          "why": {
+            "en": "Incorrect. This is the worst case for file overhead.",
+            "es": "Incorrecto. Es el peor caso de sobrecarga por archivos."
+          }
+        },
+        {
+          "text": {
+            "en": "Store the table as one uncompressed CSV file",
+            "es": "Guardar la tabla como un único archivo CSV sin comprimir"
+          },
+          "why": {
+            "en": "Incorrect. Every query would read everything.",
+            "es": "Incorrecto. Cada consulta leería todo."
+          }
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Partition on columns used in filters with limited cardinality. Some platforms offer clustering as an alternative.",
+        "es": "Particiona por columnas usadas en filtros y de cardinalidad limitada. Algunas plataformas ofrecen clustering como alternativa."
+      }
+    },
+    {
+      "id": "data-intensive-002",
+      "topic": "data-intensive",
+      "difficulty": "intermediate",
+      "kind": "concept",
+      "prompt": {
+        "en": "Why do columnar formats such as Parquet suit analytical queries?",
+        "es": "¿Por qué los formatos columnares como Parquet convienen para consultas analíticas?"
+      },
+      "options": [
+        {
+          "text": {
+            "en": "A query can read only the columns it needs, and they compress well",
+            "es": "Una consulta puede leer solo las columnas que necesita, y comprimen bien"
+          },
+          "why": {
+            "en": "Correct. Less data is read from storage.",
+            "es": "Correcto. Se leen menos datos del almacenamiento."
+          }
+        },
+        {
+          "text": {
+            "en": "Updating a single row is cheaper than in a row-based database",
+            "es": "Actualizar una sola fila es más barato que en una base por filas"
+          },
+          "why": {
+            "en": "Incorrect. Single-row updates are a weak point of columnar files.",
+            "es": "Incorrecto. Actualizar filas sueltas es un punto débil de los archivos columnares."
+          }
+        },
+        {
+          "text": {
+            "en": "They remove duplicate records automatically when written",
+            "es": "Eliminan registros duplicados automáticamente al escribir"
+          },
+          "why": {
+            "en": "Incorrect. Deduplication is up to the pipeline.",
+            "es": "Incorrecto. Deduplicar es tarea del pipeline."
+          }
+        },
+        {
+          "text": {
+            "en": "They can be read directly in any text editor",
+            "es": "Se pueden leer directamente en cualquier editor de texto"
+          },
+          "why": {
+            "en": "Incorrect. Parquet is a binary format.",
+            "es": "Incorrecto. Parquet es un formato binario."
+          }
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Analytics usually aggregates a few columns over many rows, which is exactly what column storage optimizes.",
+        "es": "La analítica suele agregar pocas columnas sobre muchas filas, justo lo que optimiza el almacenamiento columnar."
+      }
+    },
+    {
+      "id": "data-intensive-003",
+      "topic": "data-intensive",
+      "difficulty": "intermediate",
+      "kind": "code",
+      "prompt": {
+        "en": "A sale made on March 1 arrives a day late. Which result does this query return?",
+        "es": "Una venta hecha el 1 de marzo llega un día tarde. ¿Qué resultado devuelve esta consulta?"
+      },
+      "code": "-- sales(sold_at, loaded_at, amount)\n-- ('2026-03-01', '2026-03-01', 10)\n-- ('2026-03-01', '2026-03-02', 20)\n-- ('2026-03-02', '2026-03-02', 5)\n\nSELECT sold_at, SUM(amount)\nFROM sales\nGROUP BY sold_at\nORDER BY sold_at;",
+      "options": [
+        {
+          "text": {
+            "en": "2026-03-01: 10 and 2026-03-02: 25",
+            "es": "2026-03-01: 10 y 2026-03-02: 25"
+          },
+          "why": {
+            "en": "Incorrect. That would be grouping by loaded_at, the processing date.",
+            "es": "Incorrecto. Eso sería agrupar por loaded_at, la fecha de procesamiento."
+          }
+        },
+        {
+          "text": {
+            "en": "2026-03-01: 10 and 2026-03-02: 5",
+            "es": "2026-03-01: 10 y 2026-03-02: 5"
+          },
+          "why": {
+            "en": "Incorrect. No row is dropped; there is no filter on loaded_at.",
+            "es": "Incorrecto. No se descarta ninguna fila; no hay filtro por loaded_at."
+          }
+        },
+        {
+          "text": {
+            "en": "A single row with a total of 35",
+            "es": "Una sola fila con un total de 35"
+          },
+          "why": {
+            "en": "Incorrect. GROUP BY returns one row per sold_at value.",
+            "es": "Incorrecto. GROUP BY devuelve una fila por cada valor de sold_at."
+          }
+        },
+        {
+          "text": {
+            "en": "2026-03-01: 30 and 2026-03-02: 5",
+            "es": "2026-03-01: 30 y 2026-03-02: 5"
+          },
+          "why": {
+            "en": "Correct. It groups by when the sale happened, so the late row counts on March 1.",
+            "es": "Correcto. Agrupa por cuándo ocurrió la venta, así que la fila tardía cuenta el 1 de marzo."
+          }
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Event time is when something happened; processing time is when it arrived. Late data changes past totals if you report by event time.",
+        "es": "Event time es cuándo ocurrió algo; processing time es cuándo llegó. Los datos tardíos cambian totales pasados si reportas por event time."
+      }
+    }
+  ]
+}
