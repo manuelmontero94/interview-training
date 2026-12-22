@@ -1,6 +1,7 @@
 import { LOCALES, type LocalizedText } from "@/lib/i18n/locales";
 import inecGestorProyectos from "@/data/jobs/inec-gestor-proyectos-informaticos.json";
 import publicisResourcesAiEngineer from "@/data/jobs/publicis-resources-ai-engineer.json";
+import publicisResourcesAiEngineerTecnica from "@/data/jobs/publicis-resources-ai-engineer-tecnica.json";
 import sumologicFrontendSeIi from "@/data/jobs/sumologic-frontend-se-ii.json";
 import type { JobBank } from "./types";
 
@@ -11,6 +12,7 @@ const rawBanks = [
   sumologicFrontendSeIi as unknown as JobBank,
   inecGestorProyectos as unknown as JobBank,
   publicisResourcesAiEngineer as unknown as JobBank,
+  publicisResourcesAiEngineerTecnica as unknown as JobBank,
 ];
 
 const DIFFICULTIES = ["beginner", "intermediate", "advanced"];
